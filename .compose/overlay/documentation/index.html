@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoldForm — Documentation</title>
+<style>
+:root{
+  --ink:#1b1f24; --ink-soft:#5a6472; --rule:#e3e7ec; --bg:#ffffff; --panel:#f7f9fb;
+  --accent:#1f6feb; --accent-soft:#eaf2fe; --warn:#8a5a00; --warn-bg:#fff6e5;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;
+  max-width:1120px;margin:0 auto;padding:40px 24px 96px}
+nav{position:sticky;top:32px;align-self:start;font-size:14px;max-height:calc(100vh - 64px);overflow:auto}
+nav strong{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-soft);margin:22px 0 8px}
+nav strong:first-child{margin-top:0}
+nav a{display:block;padding:3px 0;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--accent)}
+header.title{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:36px}
+header.title h1{margin:0;font-size:34px;letter-spacing:-.02em}
+header.title p{margin:8px 0 0;color:var(--ink-soft)}
+h2{font-size:24px;margin:52px 0 14px;padding-top:14px;border-top:1px solid var(--rule);letter-spacing:-.01em}
+h2:first-of-type{border-top:0;margin-top:0;padding-top:0}
+h3{font-size:17px;margin:30px 0 8px}
+p,li{max-width:68ch}
+code{font-family:var(--mono);font-size:.88em;background:var(--panel);
+  border:1px solid var(--rule);border-radius:4px;padding:1px 5px}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.55}
+pre code{background:none;border:0;padding:0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--panel);font-weight:600;white-space:nowrap}
+td code{white-space:nowrap}
+.note,.warn{border-radius:8px;padding:14px 18px;margin:18px 0;font-size:15px}
+.note{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.warn{background:var(--warn-bg);border-left:3px solid var(--warn);color:var(--warn)}
+.note p,.warn p{margin:0;max-width:none}
+.note p+p,.warn p+p{margin-top:8px}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--rule);
+  color:var(--ink-soft);font-size:14px}
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr;gap:28px;padding:24px 18px 64px}
+  nav{position:static;max-height:none;border-bottom:1px solid var(--rule);padding-bottom:16px}
+}
+@media (prefers-color-scheme:dark){
+  :root{--ink:#e6edf3;--ink-soft:#9aa4b2;--rule:#2b313a;--bg:#14171c;--panel:#1c2128;
+        --accent:#6aa8ff;--accent-soft:#16233a;--warn:#f0c674;--warn-bg:#2a2314}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <strong>Getting started</strong>
+  <a href="#requirements">Requirements</a>
+  <a href="#install">Installation</a>
+  <a href="#migrating">Moving from the free plugin</a>
+  <strong>Building forms</strong>
+  <a href="#first-form">Your first form</a>
+  <a href="#fields">Field reference</a>
+  <a href="#logic">Conditional logic</a>
+  <a href="#multipage">Multi-page forms</a>
+  <a href="#display">Displaying a form</a>
+  <strong>Features</strong>
+  <a href="#payments">Payments</a>
+  <a href="#notifications">Notifications &amp; email</a>
+  <a href="#entries">Entries</a>
+  <a href="#integrations">Integrations &amp; webhooks</a>
+  <a href="#protection">Spam &amp; access control</a>
+  <a href="#analytics">Analytics</a>
+  <strong>Reference</strong>
+  <a href="#modules">Feature modules</a>
+  <a href="#settings">Settings</a>
+  <a href="#developers">For developers</a>
+  <a href="#external-services">External services &amp; privacy</a>
+  <a href="#credits">Licence &amp; credits</a>
+  <a href="#troubleshooting">Troubleshooting</a>
+  <a href="#support">Support</a>
+</nav>
+
+<main>
+<header class="title">
+  <h1>BoldForm</h1>
+  <p>Drag-and-drop form builder for WordPress. Documentation for version 1.0.0.</p>
+</header>
+
+<h2 id="requirements">Requirements</h2>
+<table>
+  <tr><th>WordPress</th><td>6.5 or newer</td></tr>
+  <tr><th>PHP</th><td>7.4 or newer (tested through 8.3)</td></tr>
+  <tr><th>MySQL</th><td>5.6 or newer, or MariaDB 10.1+</td></tr>
+  <tr><th>Themes</th><td>Works with both block (FSE) and classic themes</td></tr>
+</table>
+
+<h2 id="install">Installation</h2>
+<ol>
+  <li>In WordPress, go to <strong>Plugins → Add New → Upload Plugin</strong>.</li>
+  <li>Choose <code>boldform.zip</code> and select <strong>Install Now</strong>.</li>
+  <li>Select <strong>Activate</strong>.</li>
+</ol>
+<p>You can also unzip the file into <code>wp-content/plugins/</code> and activate from
+the Plugins screen. A <strong>BoldForm</strong> item appears in the admin menu.</p>
+
+<div class="note">
+  <p><strong>Every feature is available immediately.</strong> There is no licence
+  key to enter, no activation step, no free tier and no locked feature. Install it,
+  activate it, and everything in this guide is available.</p>
+</div>
+
+<h2 id="migrating">Moving from the free plugin</h2>
+<p>If you were running the free BoldForm plugin — with or without its paid add-on —
+BoldForm replaces both.</p>
+<ol>
+  <li><strong>Deactivate</strong> the free plugin and the add-on.</li>
+  <li>Install and activate BoldForm.</li>
+</ol>
+<p>Your forms, entries and settings carry over automatically: BoldForm reads the same
+database tables, and copies your settings across the first time it runs. Nothing is
+deleted from the old plugins, so you can go back if you need to.</p>
+
+<div class="warn">
+  <p><strong>Do not run them at the same time.</strong> BoldForm contains everything
+  both of those plugins provide, so loading them together would conflict. BoldForm
+  detects this, stands down with an explanation, and leaves your site working — but
+  the two must not be active together.</p>
+  <p><strong>Custom CSS needs updating.</strong> <!-- compose:allow-legacy-name --> If you styled forms with CSS targeting class names containing <code>boldform-lite-</code>, those class names have changed — <code>boldform-lite-form</code> is now <code>boldform-form</code>, and so on throughout. Search your theme's custom CSS for <code>boldform-lite-</code> and remove that middle word.</p>
+</div>
+
+<h2 id="first-form">Your first form</h2>
+<ol>
+  <li>Go to <strong>BoldForm → Forms</strong> and select <strong>Add New</strong>, or
+      start from one of the ready-made templates.</li>
+  <li>Drag fields from the palette on the left onto the canvas. Drop a field beside
+      another to put them in the same row — each row can hold several columns, and
+      you can set each column's width.</li>
+  <li>Select a field to edit its label, placeholder, default value, whether it is
+      required, and its own settings.</li>
+  <li>Open the form's settings to set the confirmation message, notification
+      recipients and anything else that applies to the whole form.</li>
+  <li><strong>Save</strong>, then use <strong>Preview</strong> to see it as a visitor
+      would.</li>
+</ol>
+<p>Thirty-nine templates ship with the plugin, grouped into eight categories &mdash;
+general, payment and calculation, multi-step, business, events, health, education, and
+HR and surveys. Importing one creates a normal form you can edit freely.</p>
+
+<h2 id="fields">Field reference</h2>
+
+<h3>Everyday fields</h3>
+<table>
+  <tr><th>Field</th><th>Notes</th></tr>
+  <tr><td>Text, Textarea</td><td>Single and multi-line free text</td></tr>
+  <tr><td>Name</td><td>Combined name input</td></tr>
+  <tr><td>Email</td><td>Validated as an email address</td></tr>
+  <tr><td>Phone</td><td>Telephone input</td></tr>
+  <tr><td>Number, Numeric</td><td>Numeric input with optional range</td></tr>
+  <tr><td>URL</td><td>Validated as a web address</td></tr>
+  <tr><td>Address, Country</td><td>Postal address and country selector</td></tr>
+  <tr><td>Select, Multi-select</td><td>Dropdown, single or multiple choice</td></tr>
+  <tr><td>Checkbox, Radio</td><td>Choice lists; can be shown inline or stacked</td></tr>
+  <tr><td>Date, Time</td><td>Date and time pickers</td></tr>
+  <tr><td>File upload</td><td>Attach files to a submission</td></tr>
+  <tr><td>Star rating, Slider</td><td>Rating and range inputs</td></tr>
+  <tr><td>Input mask</td><td>Enforces a format as the visitor types</td></tr>
+  <tr><td>Rich text editor</td><td>Formatted text input</td></tr>
+  <tr><td>Paragraph, Section break</td><td>Static content and visual grouping</td></tr>
+  <tr><td>Terms &amp; conditions</td><td>Consent checkbox with linked terms</td></tr>
+  <tr><td>Captcha</td><td>Built-in maths captcha, or reCAPTCHA</td></tr>
+</table>
+
+<h3>Advanced fields</h3>
+<table>
+  <tr><th>Field</th><th>Notes</th></tr>
+  <tr><td>Page break</td><td>Splits the form into steps — see <a href="#multipage">Multi-page forms</a></td></tr>
+  <tr><td>Product, Quantity, Custom amount</td><td>Priced items — see <a href="#payments">Payments</a></td></tr>
+  <tr><td>Order summary</td><td>Live total of everything selected</td></tr>
+  <tr><td>Calculation</td><td>A value computed from other fields</td></tr>
+  <tr><td>Repeater</td><td>A group of fields the visitor can add more of</td></tr>
+  <tr><td>Signature</td><td>Drawn signature, stored with the entry</td></tr>
+  <tr><td>Image choice</td><td>Pick from images instead of radio buttons</td></tr>
+  <tr><td>Matrix</td><td>Grid of questions sharing one set of answers</td></tr>
+  <tr><td>NPS</td><td>Net Promoter Score scale</td></tr>
+  <tr><td>Date range</td><td>Start and end date in one field</td></tr>
+  <tr><td>Colour picker</td><td>Swatch, hue map and hex input</td></tr>
+  <tr><td>Lookup</td><td>Values pulled from existing site content</td></tr>
+  <tr><td>Geolocation</td><td>Captures the visitor's location</td></tr>
+  <tr><td>Password</td><td>Masked input</td></tr>
+  <tr><td>Hidden field</td><td>Carries a value the visitor never sees</td></tr>
+</table>
+
+<h2 id="logic">Conditional logic</h2>
+<p>Any field can be shown or hidden based on what the visitor has already answered.
+Select the field, open its conditional logic settings, and add one or more rules
+against another field's value.</p>
+<p>Logic also applies to whole pages in a multi-page form, and to notification
+routing — so one form can send different emails to different people depending on the
+answers.</p>
+
+<h2 id="multipage">Multi-page forms</h2>
+<p>Drop a <strong>Page break</strong> field where you want a new step to begin. Each
+step gets its own Next and Previous controls, and a progress indicator.</p>
+<ul>
+  <li>Validation runs per step, so a visitor cannot skip past a required field.</li>
+  <li>Conditional logic can skip an entire page.</li>
+  <li>Pair with <a href="#entries">Save &amp; Resume</a> so long forms can be
+      finished later.</li>
+</ul>
+
+<h2 id="display">Displaying a form</h2>
+<table>
+  <tr><th>Where</th><th>How</th></tr>
+  <tr><td>Any post or page</td><td>Shortcode <code>[boldform id=12]</code></td></tr>
+  <tr><td>Block editor</td><td>The <strong>BoldForm</strong> block, then pick a form</td></tr>
+  <tr><td>Elementor</td><td>The <strong>BoldForm</strong> widget</td></tr>
+  <tr><td>Theme template</td><td><code>echo do_shortcode( '[boldform id=12]' );</code></td></tr>
+</table>
+<p>The form's ID is shown on the Forms list and in the builder.</p>
+
+<h2 id="payments">Payments</h2>
+<p>BoldForm collects payments through <strong>Stripe</strong> and
+<strong>PayPal</strong>.</p>
+
+<h3>Setting up</h3>
+<ol>
+  <li>Go to <strong>BoldForm → Advanced → Payments</strong>.</li>
+  <li>Choose <strong>Test</strong> or <strong>Live</strong> mode.</li>
+  <li>Enter the publishable and secret keys for the gateways you want, and set your
+      currency.</li>
+</ol>
+
+<h3>Building a paid form</h3>
+<p>Add <strong>Product</strong> fields for fixed-price items, <strong>Quantity</strong>
+to let visitors choose how many, <strong>Custom amount</strong> for
+pay-what-you-want, and <strong>Order summary</strong> to show a running total. Add the
+payment field last so the visitor sees the total before paying.</p>
+
+<div class="note">
+  <p><strong>The amount charged is always calculated on your server</strong> from the
+  form's own configuration — never taken from the browser. A visitor cannot alter what
+  they are charged by editing the page.</p>
+</div>
+
+<h3>Testing before you go live</h3>
+<p>In Test mode, use Stripe's test cards (for example <code>4242 4242 4242 4242</code>
+with any future expiry and any CVC). Test payments appear in your Stripe dashboard's
+test view and never move money. Switch to Live mode and re-enter your live keys when
+you are ready.</p>
+
+<h2 id="notifications">Notifications &amp; email</h2>
+<p>Every form can send an email to you and a confirmation to the visitor. Set the
+recipients, subject and message in the form's settings, and insert answers using merge
+tags.</p>
+<ul>
+  <li><strong>Custom email editor</strong> — write your own subject and HTML body.</li>
+  <li><strong>Conditional routing</strong> — send to different people based on the
+      answers, so sales enquiries and support requests reach different inboxes.</li>
+  <li><strong>PDF attachment</strong> — attach a formatted PDF of the submission.</li>
+  <li><strong>Custom thank-you</strong> — personalise the on-screen confirmation with
+      the visitor's own answers.</li>
+</ul>
+
+<h3>If emails do not arrive</h3>
+<p>WordPress sends mail through your web server by default, which many hosts and most
+mailbox providers treat as spam. Configure SMTP under
+<strong>BoldForm → Settings → SMTP</strong> and use the test-send button to confirm it
+works. See also <a href="#troubleshooting">Troubleshooting</a>.</p>
+
+<h2 id="entries">Entries</h2>
+<p>Every submission is stored under <strong>BoldForm → Entries</strong>, where you can
+filter by form, status and date, and open any entry in full.</p>
+<table>
+  <tr><th>Approval workflow</th><td>Hold submissions for review before notifications and integrations run</td></tr>
+  <tr><td>Entry editing</td><td>Correct the stored values of a submission</td></tr>
+  <tr><td>Entry notes</td><td>Private, admin-only notes on any submission</td></tr>
+  <tr><td>Export</td><td>CSV, Excel (<code>.xlsx</code>) and print-ready PDF</td></tr>
+  <tr><td>Import</td><td>Load entries from a BoldForm export onto a chosen form</td></tr>
+  <tr><td>Save &amp; Resume</td><td>Visitors save progress and continue later via a private link</td></tr>
+  <tr><td>Draft auto-save</td><td>Visitors resume an in-progress form from their own browser</td></tr>
+</table>
+<p>Exports respect whatever filters are active on screen, so you can export one form,
+one date range, or a selection of entries.</p>
+
+<h2 id="integrations">Integrations &amp; webhooks</h2>
+<p><strong>BoldForm → Integrations</strong> connects forms to external services.
+Connect an account once, then map form fields to that service's fields per form.</p>
+<p><strong>Webhooks</strong> send each successful submission to any URL you choose as
+JSON — useful for automation tools and anything without a dedicated integration.
+Failed deliveries are retried.</p>
+
+<h2 id="protection">Spam &amp; access control</h2>
+<table>
+  <tr><th>Captcha</th><td>Built-in maths captcha, or reCAPTCHA</td></tr>
+  <tr><td>Akismet</td><td>Checks submissions against Akismet and blocks spam (needs an Akismet API key)</td></tr>
+  <tr><td>Honeypot</td><td>Always on — an invisible field that catches simple bots</td></tr>
+  <tr><td>Entry limit &amp; cooldown</td><td>Cap total submissions per form, and throttle repeat submissions per visitor</td></tr>
+  <tr><td>Form locking</td><td>Require a password before the form can be viewed or submitted</td></tr>
+  <tr><td>Scheduling</td><td>Open and close a form on a schedule</td></tr>
+</table>
+
+<h2 id="analytics">Analytics</h2>
+<p><strong>BoldForm → Reports</strong> shows views, submissions and conversion rate per
+form over time, so you can see which forms are being abandoned.</p>
+
+<h2 id="modules">Feature modules</h2>
+<p>Every feature below can be switched off under
+<strong>BoldForm → Advanced → Features</strong> if you do not use it. Turning one off
+removes its admin UI and stops its code running; turning it back on restores it.
+Nothing you have already built is deleted.</p>
+<table>
+  <tr><th>Module</th><th>What it does</th></tr>
+  <tr><td>Multi-Page Forms</td><td>Step-based forms with page breaks</td></tr>
+  <tr><td>Payment Integration</td><td>PayPal and Stripe payment collection</td></tr>
+  <tr><td>Color Picker Field</td><td>Colour-picker field storing a hex colour</td></tr>
+  <tr><td>Form Locking</td><td>Password-protect a form</td></tr>
+  <tr><td>Akismet Spam Protection</td><td>Block spam via Akismet</td></tr>
+  <tr><td>Entry Limit &amp; Cooldown</td><td>Cap and throttle submissions</td></tr>
+  <tr><td>Auto-Populate</td><td>Pre-fill from the URL, the logged-in user, or the current post</td></tr>
+  <tr><td>Draft Auto-Save</td><td>Resume an in-progress form from the same browser</td></tr>
+  <tr><td>Save &amp; Resume</td><td>Save progress and continue later via a private link</td></tr>
+  <tr><td>Custom Email Editor</td><td>Custom subject and HTML body with merge tags</td></tr>
+  <tr><td>PDF Attachment</td><td>Attach a PDF of each submission to the notification</td></tr>
+  <tr><td>Conditional Email Routing</td><td>Route notifications based on the answers</td></tr>
+  <tr><td>Custom Thank-You</td><td>Personalise the confirmation with merge tags</td></tr>
+  <tr><td>Webhooks</td><td>Send submissions to external URLs</td></tr>
+  <tr><td>Integrations</td><td>Send submissions to connected CRMs and marketing tools</td></tr>
+  <tr><td>Entry Approval Workflow</td><td>Hold submissions for review</td></tr>
+  <tr><td>Entry Editing</td><td>Edit stored submission values</td></tr>
+  <tr><td>Entry Notes</td><td>Private admin-only notes</td></tr>
+  <tr><td>Entry Import</td><td>Import entries from an export</td></tr>
+  <tr><td>Excel &amp; PDF Export</td><td>Export entries as Excel or PDF</td></tr>
+  <tr><td>Analytics</td><td>Form views and conversion reports</td></tr>
+</table>
+
+<h2 id="settings">Settings</h2>
+<table>
+  <tr><th>BoldForm → Settings</th><td>General options, SMTP, and Tools (import/export of forms and entries)</td></tr>
+  <tr><td>BoldForm → Advanced → Features</td><td>Turn feature modules on or off</td></tr>
+  <tr><td>BoldForm → Advanced → Payments</td><td>Gateway keys, mode and currency</td></tr>
+  <tr><td>BoldForm → Advanced → Data</td><td>Whether to delete your data if the plugin is uninstalled</td></tr>
+</table>
+<div class="warn">
+  <p><strong>Uninstalling.</strong> Deleting the plugin removes your forms and entries
+  only if you have explicitly opted in under <strong>Data</strong>. It is off by
+  default, so deactivating or deleting the plugin never destroys your submissions by
+  accident.</p>
+</div>
+
+<h2 id="developers">For developers</h2>
+<p>BoldForm exposes a large set of actions and filters. The most commonly used:</p>
+<table>
+  <tr><th>Hook</th><th>Purpose</th></tr>
+  <tr><td><code>boldform_form_output</code></td><td>Filter a form's rendered HTML</td></tr>
+  <tr><td><code>boldform_validate_field</code></td><td>Add your own validation to any field</td></tr>
+  <tr><td><code>boldform_allowed_field_types</code></td><td>Register an additional field type</td></tr>
+  <tr><td><code>boldform_field_library</code></td><td>Add an entry to the builder palette</td></tr>
+  <tr><td><code>boldform_admin_email_to</code></td><td>Change who the admin notification goes to</td></tr>
+  <tr><td><code>boldform_admin_email_subject</code> / <code>_content</code></td><td>Change the admin notification</td></tr>
+  <tr><td><code>boldform_user_email_subject</code> / <code>_content</code></td><td>Change the visitor confirmation</td></tr>
+  <tr><td><code>boldform_entry_created</code></td><td>Fires after an entry is stored</td></tr>
+</table>
+<p>Data is stored in custom tables — <code>{prefix}boldform_forms</code> and
+<code>{prefix}boldform_entries</code>, plus tables for payments, analytics, saved
+progress, entry notes and the edit log. Forms are not a custom post type.</p>
+<div class="note">
+  <p><!-- compose:allow-legacy-name --> If you are upgrading code written against the free plugin, note that the deprecated <code>boldform_lite_form_output</code> filter is not present in BoldForm. Use <code>boldform_form_output</code>, which has always been the real extension point.</p>
+</div>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+
+<h3>The form does not appear</h3>
+<p>Check the shortcode ID matches a form that is published. If your theme caches
+pages, clear the cache after changing a form.</p>
+
+<h3>Emails are not arriving</h3>
+<p>Almost always a sending problem rather than a BoldForm one. Configure SMTP under
+<strong>BoldForm → Settings → SMTP</strong> and use the test-send button. Check the
+recipient's spam folder, and confirm the From address uses your own domain — mailbox
+providers reject mail claiming to be from a domain the server is not authorised to
+send for.</p>
+
+<h3>Payments are not going through</h3>
+<p>Confirm you are in the right mode, and that the keys match it — live keys in test
+mode will not work. Check your gateway dashboard for the declined charge, which
+usually states the reason.</p>
+
+<h3>Styling looks wrong after switching from the free plugin</h3>
+<p>Custom CSS written against the old class names needs updating — see
+<a href="#migrating">Moving from the free plugin</a>.</p>
+
+<h3>BoldForm says it could not start</h3>
+<p>The free BoldForm plugin or its add-on is still active. Deactivate both, then
+activate BoldForm again. Your data is untouched.</p>
+
+<h2 id="external-services">External services &amp; privacy</h2>
+<p>BoldForm sends nothing anywhere on its own. It has no telemetry, no analytics SDK and
+no &ldquo;phone home&rdquo; on activation. Its own scripts, styles and fonts are served from
+your own site, never a CDN. Three features &mdash; two of the captcha providers and the
+Geolocation field &mdash; do load an asset from a third party, because that is how those
+services work; they are named in the table below, and none of them loads unless you
+switch that feature on.</p>
+<p>This is the complete list of outbound requests. Each happens only after <em>you</em>
+configure that feature and a visitor uses it.</p>
+
+<table>
+  <tr><th>Service</th><th>When it is contacted</th><th>What is sent</th><th>Their terms</th></tr>
+  <tr>
+    <td>Stripe</td>
+    <td>A visitor pays on a form with the Stripe gateway enabled</td>
+    <td>Payment amount, currency and the card details the visitor enters</td>
+    <td><a href="https://stripe.com/privacy" rel="noopener" target="_blank">Privacy</a></td>
+  </tr>
+  <tr>
+    <td>PayPal</td>
+    <td>A visitor pays on a form with the PayPal gateway enabled</td>
+    <td>Order amount, currency and line items</td>
+    <td><a href="https://www.paypal.com/webapps/mpp/ua/privacy-full" rel="noopener" target="_blank">Privacy</a></td>
+  </tr>
+  <tr>
+    <td>Akismet</td>
+    <td>A form is submitted, with the Akismet module on and a key saved</td>
+    <td>Submission content, plus the visitor&rsquo;s IP and user agent, for the spam check</td>
+    <td><a href="https://automattic.com/privacy/" rel="noopener" target="_blank">Privacy</a></td>
+  </tr>
+  <tr>
+    <td>Google reCAPTCHA</td>
+    <td>reCAPTCHA is the selected captcha provider, and a form with a captcha field is displayed or submitted</td>
+    <td>Loads <code>api.js</code> from google.com; sends the challenge token and the visitor&rsquo;s IP</td>
+    <td><a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Privacy</a></td>
+  </tr>
+  <tr>
+    <td>hCaptcha</td>
+    <td>hCaptcha is the selected captcha provider, and a form with a captcha field is displayed or submitted</td>
+    <td>Loads <code>api.js</code> from js.hcaptcha.com; sends the challenge token and the visitor&rsquo;s IP</td>
+    <td><a href="https://www.hcaptcha.com/privacy" rel="noopener" target="_blank">Privacy</a></td>
+  </tr>
+  <tr>
+    <td>Cloudflare Turnstile</td>
+    <td>Turnstile is the selected captcha provider, and a form with a captcha field is displayed or submitted</td>
+    <td>Loads <code>api.js</code> from challenges.cloudflare.com; sends the challenge token and the visitor&rsquo;s IP</td>
+    <td><a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">Privacy</a></td>
+  </tr>
+  <tr>
+    <td>OpenStreetMap</td>
+    <td>A form containing a Geolocation field is displayed and the visitor allows location access</td>
+    <td>Map tiles are fetched from tile.openstreetmap.org, and the detected coordinates are sent to nominatim.openstreetmap.org to resolve a street address &mdash; so the visitor&rsquo;s latitude and longitude reach OpenStreetMap. Leaflet itself is bundled and served from your site</td>
+    <td><a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener" target="_blank">Privacy</a></td>
+  </tr>
+  <tr>
+    <td>Your AI provider &mdash; Anthropic, OpenAI, Google Gemini or OpenRouter</td>
+    <td><strong>Admin only.</strong> You press <em>Create with AI</em> in the builder and submit a description</td>
+    <td>The description you typed and the list of field types this site supports. No form data, no entries and no visitor data are ever sent</td>
+    <td><a href="https://www.anthropic.com/legal/privacy" rel="noopener" target="_blank">Anthropic</a> &middot;
+        <a href="https://openai.com/policies/privacy-policy/" rel="noopener" target="_blank">OpenAI</a> &middot;
+        <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google</a> &middot;
+        <a href="https://openrouter.ai/privacy" rel="noopener" target="_blank">OpenRouter</a></td>
+  </tr>
+  <tr>
+    <td>Integrations you connect</td>
+    <td>A form with that integration mapped is submitted</td>
+    <td>Only the fields you map to that service</td>
+    <td>Varies by service</td>
+  </tr>
+  <tr>
+    <td>Webhook URLs you enter</td>
+    <td>A form with a webhook is submitted</td>
+    <td>The submission, as JSON, to the URL you chose</td>
+    <td>Yours to determine</td>
+  </tr>
+</table>
+
+<div class="note">
+  <p><strong>The AI builder is entirely optional and off until you supply a key.</strong>
+  BoldForm ships no API key and proxies nothing through our servers &mdash; the request
+  goes from your site straight to the provider you chose, using the key you entered
+  under <strong>BoldForm &rarr; Settings &rarr; AI</strong>. Leave that blank and no AI
+  provider is ever contacted.</p>
+</div>
+
+<h3>Data BoldForm stores on your site</h3>
+<p>Form submissions are stored in your own database, in BoldForm&rsquo;s tables. Depending
+on the features you enable, an entry can include the visitor&rsquo;s IP address, user
+agent and the page they submitted from. Under
+<strong>BoldForm &rarr; Advanced &rarr; Data</strong> you choose whether all of it is
+deleted when the plugin is uninstalled.</p>
+
+<h3>Choosing a captcha that contacts nobody</h3>
+<p>Only one captcha provider is active at a time. reCAPTCHA, hCaptcha and Turnstile
+each load a script from their own servers; the built-in <strong>Simple Math</strong>
+option runs entirely on your site and contacts no one. If you would rather no
+third-party captcha script ever loaded, pick Simple Math under
+<strong>BoldForm &rarr; Settings &rarr; Captcha</strong>, or leave the captcha field
+off the form.</p>
+
+<h2 id="credits">Licence &amp; credits</h2>
+<p>BoldForm is released under the <strong>GPL-2.0-or-later</strong>. It bundles the
+open-source libraries below, each under its own licence. The full licence text ships
+alongside every one of them inside the plugin, and none has been modified.</p>
+<table>
+  <tr><th>Library</th><th>Version</th><th>Licence</th><th>Used for</th></tr>
+  <tr><td><a href="https://github.com/dompdf/dompdf" rel="noopener" target="_blank">dompdf</a></td><td>2.0.8</td><td>LGPL-2.1</td><td>PDF entry export and PDF email attachments</td></tr>
+  <tr><td><a href="https://github.com/dompdf/php-font-lib" rel="noopener" target="_blank">phenx/php-font-lib</a></td><td>0.5.6</td><td>LGPL-2.1-or-later</td><td>Font handling inside dompdf</td></tr>
+  <tr><td><a href="https://github.com/dompdf/php-svg-lib" rel="noopener" target="_blank">phenx/php-svg-lib</a></td><td>0.5.4</td><td>LGPL-3.0-or-later</td><td>SVG rendering inside dompdf</td></tr>
+  <tr><td><a href="https://github.com/MyIntervals/PHP-CSS-Parser" rel="noopener" target="_blank">sabberworm/php-css-parser</a></td><td>8.9.0</td><td>MIT</td><td>CSS parsing inside dompdf</td></tr>
+  <tr><td><a href="https://github.com/Masterminds/html5-php" rel="noopener" target="_blank">masterminds/html5</a></td><td>2.10.1</td><td>MIT</td><td>HTML parsing inside dompdf</td></tr>
+  <tr><td><a href="https://github.com/openspout/openspout" rel="noopener" target="_blank">openspout/openspout</a></td><td>3.7.4</td><td>MIT</td><td>Excel (XLSX) entry export</td></tr>
+  <tr><td><a href="https://leafletjs.com" rel="noopener" target="_blank">Leaflet</a></td><td>1.9.4</td><td>BSD-2-Clause</td><td>Map preview on the Geolocation field</td></tr>
+  <tr><td><a href="https://flatpickr.js.org" rel="noopener" target="_blank">flatpickr</a></td><td>4.6.13</td><td>MIT</td><td>Date and time pickers</td></tr>
+</table>
+<p>Map tiles shown by the Geolocation field are &copy; OpenStreetMap contributors and
+are available under the
+<a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">Open Database Licence</a>.</p>
+
+<h2 id="support">Support</h2>
+<p>Have your purchase code to hand, along with your WordPress and PHP versions and a
+description of what you did and what happened.</p>
+<ul>
+  <li>Support — <a href="https://wpboldform.com/support/">wpboldform.com/support</a></li>
+  <li>Online documentation — <a href="https://documentation.themewant.com/docs/boldform-user-guide/">documentation.themewant.com</a></li>
+</ul>
+
+<footer>
+  BoldForm 1.0.0 — documentation bundled with the plugin.
+  This page needs no internet connection: every style and asset it uses is contained
+  in the file itself. The two links above open in your browser as normal.
+</footer>
+</main>
+</div>
+</body>
+</html>

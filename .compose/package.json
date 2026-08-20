@@ -1,0 +1,13 @@
+{
+  "name": "boldform-build",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Build tooling that composes the BoldForm plugin from the BoldForm Lite and BoldForm Pro sources. Holds no copy of either source.",
+  "scripts": {
+    "compose": "node bin/compose.mjs",
+    "verify": "node bin/verify.mjs",
+    "zip": "node bin/compose.mjs --zip",
+    "parity": "node bin/parity/diff.mjs"
+  }
+}

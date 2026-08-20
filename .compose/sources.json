@@ -1,0 +1,25 @@
+{
+  "lite": {
+    "repo": "../../boldform-lite",
+    "ref": "b03b408",
+    "tag": "v1.1.8",
+    "version": "1.1.8"
+  },
+  "pro": {
+    "repo": "../../boldform-pro",
+    "ref": "3a50725",
+    "tag": "v1.1.5",
+    "version": "1.1.5",
+    "worktreeDirs": [
+      "vendor",
+      "modules/advanced-fields/assets/vendor"
+    ],
+    "_worktreeDirsNote": "Pro's .gitignore contains a bare `vendor/`, which matches a directory of that name at ANY depth -- so BOTH the Composer tree at the repo root AND the bundled Leaflet build under modules/advanced-fields/assets/vendor/ are untracked. Neither can be reproduced from the pinned commit, so both are copied from the checkout. Leaflet was missed originally: the map-enabled geolocation field enqueued two files that were never composed in. Assertion A19 now fails the build if an enqueued local asset does not exist."
+  },
+  "product": {
+    "slug": "boldform",
+    "name": "BoldForm",
+    "textdomain": "boldform",
+    "version": "1.0.0"
+  }
+}
