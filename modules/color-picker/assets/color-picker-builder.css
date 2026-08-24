@@ -1,0 +1,40 @@
+/**
+ * BoldForm — Color Picker field (builder canvas).
+ *
+ * The `color` field has no bespoke Core builder.js preview (native-first build),
+ * so Core's generic field fallback renders a plain `<input type="color">` on the
+ * canvas. That input would otherwise inherit the canvas's full-width input rule
+ * (`.boldform-canvas-field-body input { width:100% }`) and show as a stretched
+ * bar. These rules — scoped to `input[type="color"]` so they beat that generic
+ * rule on specificity — shape it into a tidy, recognisable colour swatch that
+ * hints at the wp-color-picker widget shown on the front end.
+ *
+ * @package BoldFormExt
+ */
+
+.boldform-canvas-field-body input[type="color"] {
+	width: 64px;
+	max-width: 64px;
+	height: 38px;
+	padding: 4px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	background: #fff;
+	cursor: pointer;
+	box-sizing: border-box;
+}
+
+/* Normalise the native swatch chrome across engines so it reads as a clean chip. */
+.boldform-canvas-field-body input[type="color"]::-webkit-color-swatch-wrapper {
+	padding: 0;
+}
+
+.boldform-canvas-field-body input[type="color"]::-webkit-color-swatch {
+	border: none;
+	border-radius: 4px;
+}
+
+.boldform-canvas-field-body input[type="color"]::-moz-color-swatch {
+	border: none;
+	border-radius: 4px;
+}

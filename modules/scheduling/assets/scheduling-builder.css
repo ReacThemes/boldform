@@ -1,0 +1,56 @@
+/**
+ * Scheduling settings pane (Form Settings → Scheduling) builder styles.
+ *
+ * The pane's `.bfs-email-block` structure shipped with NO CSS, so the
+ * title/toggle header rendered as bare inline flow and the `.boldform-switch`
+ * sat misaligned (its 10px top margin is meant for stacked use). These rules
+ * give each control a clean card with a title-left / toggle-right header row,
+ * matching the rest of the builder's Form Settings panels.
+ *
+ * Scoped to the scheduling pane so nothing else is affected.
+ *
+ * @package BoldFormExt
+ */
+
+.bfs-stab-pane[data-pane="scheduling"] .bfs-email-block {
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	background: #fff;
+	padding: 14px 16px;
+	margin-bottom: 14px;
+}
+
+.bfs-stab-pane[data-pane="scheduling"] .bfs-email-block:last-child {
+	margin-bottom: 0;
+}
+
+.bfs-stab-pane[data-pane="scheduling"] .bfs-email-block__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 24px;
+}
+
+.bfs-stab-pane[data-pane="scheduling"] .bfs-email-block__title {
+	font-size: 13px;
+	font-weight: 600;
+	color: #1e293b;
+}
+
+.bfs-stab-pane[data-pane="scheduling"] .bfs-email-block__body {
+	margin-top: 12px;
+}
+
+/* The toggle is a standalone .boldform-switch whose 10px top margin is for
+   stacked layouts; in this header row it must sit inline-centered and never
+   compress. */
+.bfs-stab-pane[data-pane="scheduling"] .bfs-email-block__head .boldform-switch {
+	margin-top: 0;
+	flex-shrink: 0;
+}
+
+/* Helper note under a control (e.g. "All dates below are interpreted…"). */
+.bfs-stab-pane[data-pane="scheduling"] .bfs-email-block__body p {
+	color: #64748b;
+}

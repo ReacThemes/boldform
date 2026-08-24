@@ -1,0 +1,205 @@
+/**
+ * Conditional Email Routing — builder UI.
+ *
+ * Uses BoldForm's design tokens (#2271b1 accent, #e2e4e7 borders,
+ * #1d2327 / #646970 text) so the panel reads as part of the builder rather than
+ * as a bolted-on add-on. Every selector is scoped under .bf-er-* — the module
+ * paints into a Core-declared slot and must not restyle anything around it.
+ *
+ * @package BoldForm_Ext
+ */
+
+.bf-er-block {
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid #f0f0f1;
+}
+
+/* ── Enable toggle ── */
+.bf-er-toggle {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #1d2327;
+	cursor: pointer;
+}
+
+.bf-er-toggle input {
+	margin: 0;
+	flex-shrink: 0;
+}
+
+.bf-er-body {
+	margin-top: 12px;
+}
+
+.bf-er-intro,
+.bf-er-hint {
+	margin: 0 0 12px;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #646970;
+}
+
+/* A rule with no conditions always fires — worth flagging, since placing one
+   above other rules makes every rule below it unreachable. */
+.bf-er-hint--warn {
+	padding: 7px 10px;
+	border-left: 3px solid #dba617;
+	background: #fcf9e8;
+	color: #8a6d1a;
+}
+
+/* A rule whose conditions would all be discarded on save. Red rather than amber:
+   unlike the "always matches" hint this is not a valid configuration. */
+.bf-er-hint--error {
+	padding: 7px 10px;
+	border-left: 3px solid #b32d2e;
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.bf-er-cond--incomplete select.bf-er-cond-field {
+	border-color: #b32d2e;
+}
+
+/* Advisory under a multi-value (checkbox) condition. Full-width so it drops below
+   the row's controls, which wrap in a flex container. */
+.bf-er-cond-note {
+	flex-basis: 100%;
+	margin: 2px 0 0;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #646970;
+}
+
+/* ── Rule card ── */
+.bf-er-rule {
+	margin-bottom: 12px;
+	padding: 12px;
+	border: 1px solid #e2e4e7;
+	border-radius: 6px;
+	background: #fff;
+}
+
+.bf-er-rule__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 10px;
+}
+
+.bf-er-rule__title {
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+	color: #646970;
+}
+
+.bf-er-rule-remove {
+	padding: 0;
+	border: none;
+	background: none;
+	font-size: 12px;
+	color: #b32d2e;
+	cursor: pointer;
+}
+
+.bf-er-rule-remove:hover {
+	text-decoration: underline;
+}
+
+/* ── Fields ── */
+.bf-er-field {
+	margin-bottom: 10px;
+}
+
+.bf-er-field label {
+	display: block;
+	margin-bottom: 4px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.bf-er-field input[type="text"] {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+/* Cc and Bcc share a row until there is no longer room for two. */
+.bf-er-field--split {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 10px;
+}
+
+.bf-er-logic {
+	margin-bottom: 8px;
+}
+
+.bf-er-logic-select {
+	font-size: 12px;
+}
+
+/* ── Condition rows ── */
+.bf-er-cond {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 6px;
+}
+
+/* The three controls share the row and shrink together; the remove button keeps
+   its size so it never collapses to an untappable sliver. */
+.bf-er-cond select,
+.bf-er-cond input[type="text"] {
+	flex: 1 1 120px;
+	min-width: 0;
+	max-width: none;
+}
+
+.bf-er-cond-remove {
+	flex: 0 0 auto;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 1px solid #e2e4e7;
+	border-radius: 4px;
+	background: #fff;
+	font-size: 15px;
+	line-height: 1;
+	color: #646970;
+	cursor: pointer;
+}
+
+.bf-er-cond-remove:hover {
+	border-color: #b32d2e;
+	color: #b32d2e;
+}
+
+/* ── Add buttons ── */
+.bf-er-cond-add,
+.bf-er-rule-add {
+	padding: 5px 10px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+	font-size: 12px;
+	color: #2271b1;
+	cursor: pointer;
+}
+
+.bf-er-cond-add:hover,
+.bf-er-rule-add:hover {
+	border-color: #2271b1;
+	border-style: solid;
+}
+
+.bf-er-rule-add {
+	margin-top: 4px;
+}

@@ -1,0 +1,582 @@
+/**
+ * BoldForm settings page — Extended-specific additions only.
+ *
+ * The page reuses BoldForm's settings.css for the entire layout system
+ * (topbar, sidebar, cards, field rows, toggles, selectable cards) so the Extended
+ * page is visually identical to ?page=boldform-settings. This file only
+ * adds the few pieces Core doesn't ship, all using Core's design tokens
+ * (#2271b1 accent, #e2e4e7 borders, #1d2327/#646970 text).
+ *
+ * @package BoldFormExt
+ */
+
+/* Tab panels: a hidden section card collapses fully (JS tab switcher). */
+.boldform-ext-settings .boldform-card[hidden] {
+	display: none;
+}
+
+/* Style selects inside field controls to match Core's text inputs
+   (Core styles inputs/textarea but not selects). */
+.boldform-settings-content .boldform-field-control select {
+	min-width: 240px;
+	max-width: 400px;
+	padding: 7px 12px;
+	border: 1px solid #d0d5dd;
+	border-radius: 6px;
+	font-size: 13px;
+	color: #1d2327;
+	background-color: #fff;
+	line-height: 1.4;
+	box-sizing: border-box;
+}
+
+.boldform-settings-content .boldform-field-control select:focus {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	outline: none;
+}
+
+/* License key field stretches a bit wider. */
+.boldform-settings-content .boldform-field-control input.boldform-ext-license {
+	max-width: 460px;
+}
+
+/* ── License status pill ── */
+.boldform-ext-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 12px;
+	border-radius: 999px;
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.boldform-ext-pill .dashicons {
+	font-size: 15px;
+	width: 15px;
+	height: 15px;
+	line-height: 15px;
+}
+
+.boldform-ext-pill.is-valid {
+	background: #ecfdf3;
+	color: #166534;
+}
+
+.boldform-ext-pill.is-valid .dashicons {
+	color: #16a34a;
+}
+
+.boldform-ext-pill.is-invalid {
+	background: #fef3e2;
+	color: #9a3412;
+}
+
+.boldform-ext-pill.is-invalid .dashicons {
+	color: #ea580c;
+}
+
+.boldform-ext-pill.is-neutral {
+	background: #f0f0f1;
+	color: #3c434a;
+}
+
+/* Extended version badge shown beside the settings page title. */
+.boldform-ext-heading-version {
+	margin-left: 8px;
+	vertical-align: middle;
+}
+
+/* License row: input + pill on one line. */
+.boldform-ext-license-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.boldform-ext-license-row input {
+	flex: 1;
+	min-width: 240px;
+}
+
+/* ── Feature rows (reuse field-row, add an icon chip) ── */
+.boldform-ext-feature .boldform-field-label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding-top: 0;
+}
+
+.boldform-ext-feature .boldform-field-label .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	line-height: 18px;
+	color: #646970;
+	flex-shrink: 0;
+}
+
+.boldform-ext-feature.is-on .boldform-field-label .dashicons {
+	color: #2271b1;
+}
+
+/* ── Payment method switches ──
+   One card per registered gateway. Several may be on at once; when more than one
+   is, the customer picks at checkout. Mirrors the switch used in the form
+   builder so the two admin surfaces read as one product — the classes are
+   restated here because the builder stylesheet does not load on this screen. */
+.boldform-ext-gateway-toggles {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	max-width: 720px;
+}
+
+/* The card is the whole method: its switch, and — nested below — the keys that
+   method needs. Padding lives on the switch row rather than here so the key
+   panel can span the full card width and carry its own ground. */
+.boldform-ext-gateway-toggle {
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+	overflow: hidden;
+	transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.boldform-ext-gateway-toggle.is-enabled {
+	border-color: #0f766e;
+	box-shadow: 0 0 0 1px rgba(15, 118, 110, 0.18);
+}
+
+.boldform-ext-gateway-toggle .dashicons {
+	color: #64748b;
+	margin-right: 6px;
+	vertical-align: text-bottom;
+}
+
+.boldform-ext-gateway-toggle.is-enabled .dashicons {
+	color: #0f766e;
+}
+
+.boldform-ext-gateway-toggle__desc {
+	display: block;
+	font-weight: 400;
+	font-size: 11.5px;
+	color: #8c8f94;
+	margin-top: 3px;
+}
+
+.boldform-ext-gateway-toggle .boldform-switch__row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 14px;
+	cursor: pointer;
+	font-weight: 600;
+	font-size: 13px;
+	color: #334155;
+	margin: 0;
+}
+
+.boldform-ext-gateway-toggle .boldform-switch__text {
+	flex: 1;
+	min-width: 0;
+}
+
+.boldform-ext-gateway-toggle .boldform-switch__row input {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+
+.boldform-ext-gateway-toggle .boldform-switch__track {
+	position: relative;
+	display: inline-block;
+	width: 44px;
+	height: 24px;
+	flex-shrink: 0;
+	border-radius: 999px;
+	background: #cbd5e1;
+	transition: background 0.16s ease;
+}
+
+.boldform-ext-gateway-toggle .boldform-switch__row input:checked + .boldform-switch__track {
+	background: #0f766e;
+}
+
+.boldform-ext-gateway-toggle .boldform-switch__thumb {
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 18px;
+	height: 18px;
+	border-radius: 999px;
+	background: #fff;
+	box-shadow: 0 2px 4px rgba(15, 23, 42, 0.18);
+	transition: left 0.16s ease;
+}
+
+.boldform-ext-gateway-toggle .boldform-switch__row input:checked + .boldform-switch__track .boldform-switch__thumb {
+	left: 23px;
+}
+
+/* Keyboard focus has to be visible: the real checkbox is off-screen, so the
+   track stands in for it. */
+.boldform-ext-gateway-toggle .boldform-switch__row input:focus-visible + .boldform-switch__track {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+/* ── Gateway key panels ──
+   A method's credentials belong to that method, so they are nested inside its
+   own card and revealed with its switch — the same dependent-sub-setting
+   relationship the Akismet API key has with its module toggle. Collecting every
+   gateway's keys at the foot of the card instead made the admin match a heading
+   back to a switch several rows above it. */
+.boldform-ext-keys {
+	border-top: 1px solid #e6e8eb;
+	background: #f7f8fa;
+	padding: 14px;
+}
+
+/* Conditional payment fields: shown only for an enabled gateway, and — for the
+   credential rows — only for the selected Mode (Test vs Live). Hidden (not
+   removed) so the inputs stay in the form and keep their saved values on submit,
+   so switching Mode never wipes the other mode's saved keys. */
+.boldform-ext-keys.is-hidden,
+.boldform-ext-keys .is-hidden,
+[data-bfp-depends-on].is-hidden {
+	display: none;
+}
+
+/* Panel header: a quiet caption, not a section heading — the card's switch above
+   already names the method. The mode badge is what stops a Live key being pasted
+   into a Test field. */
+.boldform-ext-keys__title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+	padding: 0;
+	border: 0;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: #64748b;
+}
+
+.boldform-ext-keys__mode {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #e2e8f0;
+	color: #475569;
+	font-size: 10.5px;
+	letter-spacing: 0.03em;
+}
+
+/* Live keys move real money. Amber says so without shouting. */
+.boldform-ext-keys__mode.is-live {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+.boldform-ext-keys .description {
+	margin: 10px 0 0;
+	font-size: 11.5px;
+}
+
+/* A module sub-setting: a row that only matters while its module is on, revealed
+   and hidden with that module's toggle. Indented under an accent so it reads as
+   belonging to the feature above rather than as a standalone row. Written against
+   the attribute so a new dependent row inherits the look without a rule of its own. */
+[data-bfp-depends-on] {
+	margin-top: 12px;
+	padding-left: 14px;
+	border-left: 3px solid #2271b1;
+}
+
+/* Mode + Currency open the card and are separated from the method list below.
+   Core's `.boldform-field-row:last-child` rule drops Currency's own border, so
+   the rule lives on the wrapper. */
+.boldform-ext-payment-config {
+	padding-bottom: 14px;
+	margin-bottom: 4px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+/* ── Mode: the environment switch ──
+   A segmented control, not a select. The value decides which credentials every
+   method below uses and whether real money moves, so it has to be readable
+   without opening anything. One switch governs all methods: per-method modes
+   would allow a form where Stripe charges for real while PayPal quietly takes
+   sandbox payments. */
+.boldform-ext-modeswitch {
+	display: inline-flex;
+	gap: 3px;
+	padding: 3px;
+	border: 1px solid #dcdcde;
+	border-radius: 9px;
+	background: #f1f3f5;
+}
+
+.boldform-ext-modeswitch__opt {
+	position: relative;
+	margin: 0;
+}
+
+.boldform-ext-modeswitch__opt input {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+
+.boldform-ext-modeswitch__opt > span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 16px;
+	border-radius: 6px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #64748b;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.boldform-ext-modeswitch__opt input:checked + span {
+	background: #fff;
+	color: #0f766e;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+}
+
+/* Live carries the same amber as the credential badges, so selecting it changes
+   the colour of the whole block at once. */
+.boldform-ext-modeswitch__opt.is-live input:checked + span {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+/* The real radio is off-screen, so the segment stands in for its focus ring. */
+.boldform-ext-modeswitch__opt input:focus-visible + span {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.boldform-ext-modeswitch .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	line-height: 16px;
+}
+
+.boldform-ext-modenote.is-hidden {
+	display: none;
+}
+
+.boldform-ext-modenote--live {
+	color: #92400e;
+	font-weight: 600;
+}
+
+/* The methods row is the card's last child, so Core already removes its bottom
+   border; it only needs the breathing room the switch cards want above them. */
+.boldform-ext-methods-row {
+	padding-top: 16px;
+}
+
+/* Two-column grid for the mode's key pair. */
+.boldform-ext-keygrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 16px 24px;
+}
+
+.boldform-ext-keygrid .boldform-field-row {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 6px;
+	padding: 0;
+	border-bottom: none;
+}
+
+/* Scoped with .boldform-ext-settings purely to raise specificity to (0,3,0), so it
+   beats the (0,2,0) `.boldform-ext-settings .boldform-field-label` label-column rule
+   further down this file regardless of source order. Those rows are
+   flex-direction: column, where that rule's `flex: 0 0 200px` is read as a 200px
+   HEIGHT — it stranded every API-key label 200px above its own input. Keep the
+   specificity if this rule is ever moved or rewritten. */
+.boldform-ext-settings .boldform-ext-keygrid .boldform-field-label {
+	flex: none;
+	padding-top: 0;
+	font-size: 12px;
+	color: #475569;
+}
+
+.boldform-ext-keygrid .boldform-field-control input {
+	max-width: none;
+}
+
+/* ── Toggle switch hardening ──
+   On the Extended page our settings.css can load in a different order relative to
+   wp-admin's forms.css, so core's native checkbox styling (the dashicon
+   checkmark + knob geometry) bleeds through. These rules re-assert BoldForm's
+   switch with enough specificity (.boldform-ext-settings … = (0,3,x)) to beat
+   core's `input[type=checkbox]:checked::before` (0,2,2) — no !important needed.
+   Geometry matches Core's .boldform-toggle exactly. */
+.boldform-ext-settings .boldform-toggle {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	cursor: pointer;
+}
+
+.boldform-ext-settings .boldform-toggle input[type="checkbox"] {
+	-webkit-appearance: none;
+	appearance: none;
+	box-sizing: border-box;
+	width: 36px;
+	min-width: 36px;
+	height: 20px;
+	margin: 0;
+	padding: 0;
+	flex-shrink: 0;
+	position: relative;
+	background: #c3c4c7;
+	border: none;
+	border-radius: 10px;
+	box-shadow: none;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.boldform-ext-settings .boldform-toggle input[type="checkbox"]::before,
+.boldform-ext-settings .boldform-toggle input[type="checkbox"]:checked::before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	padding: 0;
+	background: #fff;
+	border-radius: 50%;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+	transition: transform 0.2s;
+	color: transparent;
+	font: inherit;
+}
+
+.boldform-ext-settings .boldform-toggle input[type="checkbox"]:checked {
+	background: #2271b1;
+}
+
+.boldform-ext-settings .boldform-toggle input[type="checkbox"]:checked::before {
+	transform: translateX(16px);
+}
+
+.boldform-ext-settings .boldform-toggle input[type="checkbox"]:focus {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(34, 113, 177, 0.4);
+	outline: none;
+}
+
+/* ── Danger / data card accent ── */
+.boldform-card--danger {
+	border-color: #f5c2c7;
+	background: #fef6f6;
+}
+
+.boldform-card--danger h3 {
+	color: #9a3412;
+}
+
+.boldform-ext-settings .boldform-card--danger .boldform-toggle input[type="checkbox"]:checked {
+	background: #dc2626;
+}
+
+/* Widen the label column so every module name (e.g. "Entry Approval Workflow",
+   "Conditional Email Routing") fits on one line — scoped to this page only so
+   Core's own settings screens, which share this same design-system class, keep
+   their narrower default.
+
+   CAUTION: `flex: 0 0 200px` is a basis, so it means 200px WIDE only while the
+   row runs in the default row direction. In a flex-direction: column row the
+   same declaration is a 200px HEIGHT. The API-key grid stacks its rows, so it
+   overrides this at (0,3,0) — see .boldform-ext-keygrid above. Any future
+   stacked row must do the same, or its label will float 200px above its input. */
+.boldform-ext-settings .boldform-field-label {
+	flex: 0 0 200px;
+}
+
+/* ── License-locked Features tab ── */
+.boldform-ext-feature-locked-note {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 14px;
+	margin: 0 0 16px;
+	background: #fef6e7;
+	border: 1px solid #f0c869;
+	border-radius: 6px;
+	color: #7a5b12;
+}
+
+.boldform-ext-feature-locked-note .dashicons {
+	color: #b58a1f;
+}
+
+.boldform-ext-feature.is-locked {
+	opacity: 0.65;
+}
+
+.boldform-ext-feature.is-locked .boldform-field-control {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.boldform-ext-feature.is-locked .boldform-field-control .boldform-toggle {
+	flex: 1;
+	min-width: 0;
+}
+
+.boldform-ext-locked-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 9px 3px 7px;
+	border-radius: 999px;
+	background: #fdf2d9;
+	border: 1px solid #f0c869;
+	color: #8a6510;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	white-space: nowrap;
+	cursor: help;
+}
+
+.boldform-ext-locked-badge .dashicons {
+	font-size: 12px;
+	width: 12px;
+	height: 12px;
+}
+
+.boldform-ext-feature.is-locked .boldform-toggle {
+	cursor: not-allowed;
+}
+
+.boldform-ext-settings .boldform-ext-feature.is-locked .boldform-toggle input[type="checkbox"]:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}

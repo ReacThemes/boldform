@@ -1,0 +1,30 @@
+{
+	"name": "boldform",
+	"version": "1.0.0",
+	"description": "BoldForm — drag-and-drop WordPress form builder.",
+	"private": true,
+	"license": "GPL-2.0-or-later",
+	"author": "Themewant",
+	"scripts": {
+		"zip": "wp-scripts plugin-zip"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0"
+	},
+	"files": [
+		"admin",
+		"assets",
+		"blocks",
+		"boldform.php",
+		"composer.json",
+		"documentation",
+		"includes",
+		"index.php",
+		"languages",
+		"modules",
+		"public",
+		"readme.txt",
+		"uninstall.php",
+		"vendor"
+	]
+}

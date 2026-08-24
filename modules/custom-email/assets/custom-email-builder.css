@@ -1,0 +1,242 @@
+/**
+ * Custom Email Editor — controls injected into Core's Email Notification tab.
+ * Scoped to the Extended slots so nothing leaks into Core's own settings markup.
+ */
+
+#boldform-form-settings-panel .boldform-email-ext-slot:empty {
+	display: none;
+}
+
+/* The custom-email control set is one more section inside the email block body,
+   sitting alongside the attachment (PDF) and routing slots. It mirrors their block
+   style — a top-border divider + top padding, and NO horizontal padding, so the
+   body's own 16px inset lines all three slots up flush (see .bf-pdf-block /
+   .bf-er-block). Core renders this slot inside .{email-block}__body, so the divider
+   is always wanted above it. */
+#boldform-form-settings-panel .bf-ce-block {
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid #f0f0f1;
+}
+
+/* "Customize this email" toggle row — reset the switch's inherited top margin so
+   spacing comes from the section padding alone. */
+#boldform-form-settings-panel .bf-ce-switch.boldform-switch {
+	margin-top: 0;
+}
+
+#boldform-form-settings-panel .bf-ce-switch__label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #334155;
+}
+
+#boldform-form-settings-panel .bf-ce-fields {
+	margin-top: 14px;
+}
+
+#boldform-form-settings-panel .bf-ce-fields .boldform-setting-group {
+	margin-bottom: 16px;
+}
+
+#boldform-form-settings-panel .bf-ce-fields .boldform-setting-group > label,
+#boldform-form-settings-panel .bf-ce-body-head > label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+	font-size: 13px;
+}
+
+#boldform-form-settings-panel .bf-ce-reply-to {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 8px 10px;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	font-size: 13px;
+}
+
+#boldform-form-settings-panel .bf-ce-reply-to:focus {
+	border-color: #6366f1;
+	outline: none;
+	box-shadow: 0 0 0 1px #6366f1;
+}
+
+/* Subject row — one control, not two. The row owns the border, the radius and
+   the focus ring; the input and its trigger sit inside sharing them, so the
+   trigger reads as part of the field instead of a button parked beside it. */
+#boldform-form-settings-panel .bf-ce-subject-row {
+	display: flex;
+	align-items: stretch;
+	background: #fff;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#boldform-form-settings-panel .bf-ce-subject-row:focus-within {
+	border-color: #6366f1;
+	box-shadow: 0 0 0 1px #6366f1;
+}
+
+#boldform-form-settings-panel .bf-ce-subject {
+	flex: 1 1 auto;
+	min-width: 0;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: 6px 0 0 6px;
+	background: transparent;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+/* The row draws the focus ring now, so the input must not draw its own. */
+#boldform-form-settings-panel .bf-ce-subject:focus {
+	border: 0;
+	outline: none;
+	box-shadow: none;
+}
+
+#boldform-form-settings-panel .bf-ce-body-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 6px;
+}
+
+#boldform-form-settings-panel .bf-ce-body-head > label {
+	margin-bottom: 0;
+}
+
+/* ── Body editor ───────────────────────────────────────────────────────────
+   wp.editor.initialize() builds its own wrap/tabs/toolbar inside .bf-ce-editor.
+   Re-skinned here to match the surrounding builder rather than the post editor
+   it normally lives in. */
+
+#boldform-form-settings-panel .bf-ce-editor .wp-editor-wrap {
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	overflow: hidden;
+}
+
+/* wp.editor.initialize() nests .wp-editor-container INSIDE .wp-editor-tools,
+   rather than beside it the way wp_editor()'s PHP markup does. So here
+   .wp-editor-tools wraps the WHOLE editor and must stay transparent — styling it
+   as a toolbar painted a band around everything. The tab strip is the bar. */
+#boldform-form-settings-panel .bf-ce-editor .wp-editor-tools {
+	padding: 0;
+	background: transparent;
+	border: 0;
+}
+
+/* Un-float the tabs. As floats they contributed no height to their parent, so
+   the strip above the toolbar collapsed into a dead band with the tabs left
+   hanging inside it. A flex row gives the bar real height and right-aligns them. */
+#boldform-form-settings-panel .bf-ce-editor .wp-editor-tabs {
+	float: none;
+	display: flex;
+	justify-content: flex-end;
+	gap: 4px;
+	padding: 6px 6px 0;
+	background: #f8fafc;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+#boldform-form-settings-panel .bf-ce-editor .wp-switch-editor {
+	float: none;
+	margin: 0;
+	border-radius: 5px 5px 0 0;
+	font-size: 12px;
+}
+
+#boldform-form-settings-panel .bf-ce-editor .wp-editor-container {
+	border: 0;
+}
+
+/* Core's builder sets `.boldform-setting-group input { width: 100% }`, and this
+   editor lives inside such a group. Quicktags builds its Code-view toolbar out of
+   <input type="button"> elements, so every button inherited full width and stacked
+   onto its own row. Scope the width back to the buttons' own content. */
+#boldform-form-settings-panel .bf-ce-editor input {
+	width: auto;
+}
+
+#boldform-form-settings-panel .bf-ce-editor .quicktags-toolbar {
+	padding: 5px 6px;
+	background: #f8fafc;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+/* Quicktags buttons ship in core's admin blue; restate them in the builder's
+   own slate so the Code view reads as part of this panel. */
+/* min-height matters as much as width here: Core floors every input in a settings
+   pane at 38px, which is right for a text field and far too tall for a toolbar
+   button. Overriding height alone left the floor in place. */
+#boldform-form-settings-panel .bf-ce-editor .quicktags-toolbar input.ed_button {
+	min-width: 0;
+	min-height: 0;
+	height: auto;
+	margin: 0 4px 0 0;
+	padding: 3px 9px;
+	border: 1px solid #d1d5db;
+	border-radius: 4px;
+	background: #fff;
+	color: #475569;
+	font-size: 12px;
+	line-height: 1.6;
+	text-decoration: none;
+	box-shadow: none;
+}
+
+#boldform-form-settings-panel .bf-ce-editor .quicktags-toolbar input.ed_button:hover {
+	background: #f1f5f9;
+	border-color: #94a3b8;
+	color: #1e293b;
+}
+
+/* The textarea is styled for both roles: raw markup in Code view, and the
+   pre-init state before TinyMCE has taken over. */
+#boldform-form-settings-panel .bf-ce-editor .bf-ce-body {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 10px;
+	border: 0;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+	line-height: 1.6;
+	resize: vertical;
+}
+
+#boldform-form-settings-panel .bf-ce-editor .mce-toolbar-grp {
+	border-bottom: 1px solid #e2e8f0;
+}
+
+/* ── Reply-To / hide-empty ─────────────────────────────────────────────── */
+
+#boldform-form-settings-panel .bf-ce-replyto {
+	margin-top: 16px;
+}
+
+#boldform-form-settings-panel .bf-ce-hint {
+	margin: 6px 0 0;
+	font-size: 12px;
+	color: #64748b;
+}
+
+#boldform-form-settings-panel .bf-ce-checkbox {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 14px;
+	font-size: 13px;
+	color: #334155;
+	cursor: pointer;
+}
+
+#boldform-form-settings-panel .bf-ce-checkbox input {
+	margin: 0;
+}

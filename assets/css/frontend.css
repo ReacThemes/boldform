@@ -1,0 +1,1687 @@
+/* ==========================================================================
+   BoldForm — Front-end Form Styles
+   ==========================================================================
+
+   Styles for forms rendered on the public site: layout, field controls,
+   choice groups, uploads, and per-field-type presentation.
+
+   TABLE OF CONTENTS
+   -----------------
+    1. Form container, fields and layout
+    2. Native select — custom arrow
+    3. Hide native select when custom dropdown is used
+    4. Flatpickr date/time customizations
+    5. Radio & Checkbox choice groups
+    6. Individual choice item
+    7. Checkbox "Style: Switch" variant
+    8. Gutenberg block style overrides via CSS custom properties
+    9. Name
+   10. Paragraph
+   11. Address
+   12. Star Rating
+   13. Slider Range
+   14. HTML Content Display
+   15. HTML Editor (unused on frontend — kept for legacy)
+   16. Custom Select Dropdown
+   17. Calculation field
+
+   Every numbered entry above corresponds to a section banner of the same
+   number and name, marking where that section opens in the file below.
+   ========================================================================== */
+/* ── 1. Form container, fields and layout ─────────────────────────────────────────── */
+.boldform-form {
+	max-width: var(--bf-form-mw, var(--bf-form-max-width, 100%));
+	margin-left: var(--bf-form-ml, 0);
+	margin-right: var(--bf-form-mr, 0);
+	padding: var(--bf-form-padding, 0);
+	border-width: var(--bf-form-border-width, 0);
+	border-style: var(--bf-form-border-style, solid);
+	border-color: var(--bf-form-border-color, transparent);
+	border-radius: var(--bf-form-radius, 0);
+	background: var(--bf-form-bg, transparent);
+	box-shadow: var(--bf-form-shadow, none);
+}
+
+.boldform-form:hover {
+	box-shadow: var(--bf-form-shadow-hover, var(--bf-form-shadow, none));
+}
+
+.boldform-form__title {
+	margin: 0 0 20px;
+	font-size: 28px;
+	line-height: 1.2;
+	color: #0f172a;
+}
+
+.boldform-form__fields {
+	display: grid;
+	gap: var(--bf-row-gap, 24px);
+}
+
+.boldform-form__row {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 0 calc(var(--bf-col-gap, 10px) * -1);
+}
+
+/*
+ * A conversational screen's background image.
+ *
+ * The renderer emits this figure for every row that carries one, on every
+ * render, so that conversational mode never has to re-render a form to reveal
+ * it. On an ordinary form it must not be seen — and the hide belongs HERE,
+ * in the stylesheet that always ships, rather than in conversational.css, which
+ * loads only when the mode is actually converting the form. With the rule over
+ * there, a form whose mode was switched off (or set to "Own page" and also
+ * embedded) painted the picture across the page with nothing loaded to stop it.
+ *
+ * conversational.css reveals it again, scoped to .boldform-cv.is-ready.
+ */
+.boldform-form__row-media {
+	display: none;
+}
+
+.boldform-form__column {
+	min-width: 0;
+	padding: 0 var(--bf-col-gap, 10px);
+	display: grid;
+	gap: 16px;
+	align-content: start;
+	box-sizing: border-box;
+}
+
+.boldform-form__field {
+	display: grid;
+	gap: 8px;
+	margin: var(--bf-field-margin, 0);
+}
+
+.boldform-form__label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: var(--bf-label-margin, 0);
+	font-family: var(--bf-label-ff, inherit);
+	font-weight: var(--bf-label-fw, 500);
+	line-height: var(--bf-label-lh, normal);
+	letter-spacing: var(--bf-label-ls, normal);
+	text-transform: var(--bf-label-tt, none);
+	color: var(--bf-label-color, #4b5563);
+	font-size: var(--bf-label-fs, var(--bf-label-font-size, 17px));
+}
+
+/* Highlight a field's label while that field is focused. Falls back to the normal
+   label colour so unset = no change. */
+.boldform-form__field:focus-within > .boldform-form__label {
+	color: var(--bf-label-focus-color, var(--bf-label-color, #4b5563));
+}
+
+/* Field control wrapper */
+.boldform-form__control {
+	min-width: 0;
+}
+
+/* Label placement: per-field */
+.boldform-form__field.boldform-label-left {
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 16px;
+}
+
+.boldform-form__field.boldform-label-left > .boldform-form__label {
+	text-align: right;
+	justify-content: flex-end;
+}
+
+.boldform-form__field.boldform-label-right {
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 16px;
+}
+
+.boldform-form__field.boldform-label-right > .boldform-form__label {
+	order: 2;
+	text-align: left;
+}
+
+.boldform-form__field.boldform-label-right > .boldform-form__control {
+	order: 1;
+}
+
+.boldform-form__field.boldform-label-bottom > .boldform-form__label {
+	order: 2;
+}
+
+.boldform-form__field.boldform-label-bottom > .boldform-form__control {
+	order: 1;
+}
+
+@media screen and (max-width: 480px) {
+	.boldform-form__field.boldform-label-left,
+	.boldform-form__field.boldform-label-right {
+		grid-template-columns: 1fr;
+		gap: 8px;
+	}
+
+	.boldform-form__field.boldform-label-left > .boldform-form__label,
+	.boldform-form__field.boldform-label-right > .boldform-form__label {
+		text-align: left;
+		justify-content: flex-start;
+		order: 0;
+	}
+
+	.boldform-form__field.boldform-label-right > .boldform-form__control {
+		order: 0;
+	}
+}
+
+.boldform-form__required {
+	color: var(--bf-required-color, var(--bf-error-color, #dc2626));
+}
+
+.boldform-form__field-error {
+	color: var(--bf-error-color, #dc2626);
+	font-family: var(--bf-error-ff, inherit);
+	font-size: var(--bf-error-fs, 13px);
+	font-weight: var(--bf-error-fw, normal);
+	line-height: var(--bf-error-lh, normal);
+	letter-spacing: var(--bf-error-ls, normal);
+	text-transform: var(--bf-error-tt, none);
+	margin-top: 4px;
+}
+
+.boldform-form__field.is-invalid input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.boldform-form__field.is-invalid textarea,
+.boldform-form__field.is-invalid select {
+	border-color: var(--bf-error-color, #dc2626);
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--bf-error-color, #dc2626) 12%, transparent);
+}
+
+.boldform-form__field.is-invalid .boldform-form__choice-control {
+	border-color: var(--bf-error-color, #dc2626);
+}
+
+.boldform-form__message {
+	display: none;
+	margin: 0 0 18px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	font-size: 14px;
+}
+
+.boldform-form__message.is-visible {
+	display: block;
+}
+
+.boldform-form__message.is-success {
+	margin: var(--bf-msg-success-margin, 0 0 18px);
+	padding: var(--bf-msg-success-padding, 12px 14px);
+	background: var(--bf-msg-success-bg, #ecfdf5);
+	color: var(--bf-msg-success-text, #166534);
+	border-width: var(--bf-msg-success-border-width, 1px);
+	border-style: var(--bf-msg-success-border-style, solid);
+	border-color: var(--bf-msg-success-border-color, #bbf7d0);
+	border-radius: var(--bf-msg-success-radius, 12px);
+	box-shadow: var(--bf-msg-success-shadow, none);
+	font-family: var(--bf-msg-success-ff, inherit);
+	font-size: var(--bf-msg-success-fs, 14px);
+	font-weight: var(--bf-msg-success-fw, normal);
+	line-height: var(--bf-msg-success-lh, normal);
+	letter-spacing: var(--bf-msg-success-ls, normal);
+	text-transform: var(--bf-msg-success-tt, none);
+}
+
+.boldform-form__message.is-error {
+	margin: var(--bf-msg-error-margin, 0 0 18px);
+	padding: var(--bf-msg-error-padding, 12px 14px);
+	background: var(--bf-msg-error-bg, #fef2f2);
+	color: var(--bf-msg-error-text, #b91c1c);
+	border-width: var(--bf-msg-error-border-width, 1px);
+	border-style: var(--bf-msg-error-border-style, solid);
+	border-color: var(--bf-msg-error-border-color, #fecaca);
+	border-radius: var(--bf-msg-error-radius, 12px);
+}
+
+/* The foot copy has neighbours on BOTH sides, unlike the message at the top of
+   the form, so it needs a gap above and below and nothing else supplies either:
+   `--bf-row-gap` only spaces rows INSIDE the fields wrapper and this element
+   sits outside it, and `.boldform-form__actions` carries `margin: 0`. A
+   one-sided margin welds the message either to the last field or to the button.
+
+   Margin only — colour, padding, radius and type stay shared, so a theme that
+   restyles the message restyles both.
+
+   MUST STAY BELOW `.is-error` AND `.is-success`. Those selectors carry the same
+   two-class weight as `--foot.is-error`, so the cascade is decided by source
+   order alone. Written above them this was silently overridden and the message
+   rendered flush against the field it followed, with its whole gap underneath. */
+.boldform-form__message--foot,
+.boldform-form__message--foot.is-error,
+.boldform-form__message--foot.is-success {
+	margin: var(--bf-msg-foot-margin, 18px 0);
+}
+
+.boldform-form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.boldform-form select,
+.boldform-form textarea {
+	width: 100%;
+	max-width: 100%;
+	margin: var(--bf-input-margin, 0);
+	padding: var(--bf-field-padding, var(--bf-field-padding-y, 10px) var(--bf-field-padding-x, 14px));
+	border: var(--bf-field-border-width, 1.5px) var(--bf-field-border-style, solid) var(--bf-field-border, #d1d5db);
+	border-radius: var(--bf-field-radius, 8px);
+	background: var(--bf-field-bg, #fff);
+	color: var(--bf-field-text, #111827);
+	font-family: var(--bf-field-ff, inherit);
+	font-size: var(--bf-field-fs, var(--bf-field-font-size, 14px));
+	font-weight: var(--bf-field-fw, normal);
+	line-height: var(--bf-field-lh, 1.5);
+	letter-spacing: var(--bf-field-ls, normal);
+	text-transform: var(--bf-field-tt, none);
+	box-shadow: var(--bf-field-shadow, none);
+	box-sizing: border-box;
+	transition: border-color 0.18s ease, box-shadow 0.18s ease;
+	height: var(--bf-field-height, auto);
+}
+
+.boldform-form input::placeholder,
+.boldform-form textarea::placeholder {
+	color: var(--bf-ph-color, #9ca3af);
+	font-family: var(--bf-ph-ff, inherit);
+	font-size: var(--bf-ph-fs, inherit);
+	font-weight: var(--bf-ph-fw, inherit);
+	font-style: var(--bf-ph-style, inherit);
+	letter-spacing: var(--bf-ph-ls, inherit);
+}
+
+/* ── 2. Native select — custom arrow ── */
+.boldform-form select {
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	background-color: var(--bf-field-bg, #fff);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 12px center;
+	background-size: 16px;
+	padding-right: 40px;
+	cursor: pointer;
+	color: var(--bf-field-text, #111827);
+}
+
+.boldform-form select::-ms-expand {
+	display: none;
+}
+
+.boldform-form select option {
+	background: #fff;
+	color: #111827;
+}
+
+/* ── 3. Hide native select when custom dropdown is used ── */
+.boldform-form select[data-boldform-select] {
+	display: none !important;
+}
+
+/* ── 4. Flatpickr date/time customizations ── */
+input[data-boldform-picker] {
+	cursor: pointer;
+}
+
+.boldform-form .flatpickr-input.active + input.form-control {
+	border-color: var(--bf-focus-color, #0f766e);
+	box-shadow: var(--bf-field-focus-shadow, none);
+}
+
+/* Match flatpickr alt input to our field styles */
+.boldform-form input.flatpickr-input + input {
+	width: 100%;
+	max-width: 100%;
+	padding: var(--bf-field-padding-y, 10px) var(--bf-field-padding-x, 12px);
+	border: var(--bf-field-border-width, 1px) var(--bf-field-border-style, solid) var(--bf-field-border, #d1d5db);
+	border-radius: var(--bf-field-radius, 6px);
+	background: var(--bf-field-bg, #fff);
+	color: var(--bf-field-text, #111827);
+	font-size: var(--bf-field-font-size, 14px);
+	line-height: 1.5;
+	box-sizing: border-box;
+	cursor: pointer;
+	transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.boldform-form input.flatpickr-input + input:focus {
+	border-color: var(--bf-focus-color, #0f766e);
+	box-shadow: var(--bf-field-focus-shadow, none);
+	outline: none;
+}
+
+/* Hover — declared before :focus (equal specificity) so focus wins when both apply.
+   Defaults fall back to the normal field border/bg, so unset = no visible change. */
+.boldform-form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):hover,
+.boldform-form select:hover,
+.boldform-form textarea:hover {
+	border-width: var(--bf-field-hover-border-width, var(--bf-field-border-width, 1.5px));
+	border-style: var(--bf-field-hover-border-style, var(--bf-field-border-style, solid));
+	border-color: var(--bf-field-hover-border, var(--bf-field-border, #d1d5db));
+	background-color: var(--bf-field-hover-bg, var(--bf-field-bg, #fff));
+	color: var(--bf-field-hover-text, var(--bf-field-text, #111827));
+	box-shadow: var(--bf-field-hover-shadow, var(--bf-field-shadow, none));
+}
+
+.boldform-form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+.boldform-form select:focus,
+.boldform-form textarea:focus {
+	border-width: var(--bf-field-focus-border-width, var(--bf-field-border-width, 1.5px));
+	border-style: var(--bf-field-focus-border-style, var(--bf-field-border-style, solid));
+	border-color: var(--bf-field-focus-border, var(--bf-focus-color, #0f766e));
+	background-color: var(--bf-field-focus-bg, var(--bf-field-bg, #fff));
+	color: var(--bf-field-focus-text, var(--bf-field-text, #111827));
+	box-shadow: var(--bf-field-focus-shadow, var(--bf-field-shadow, none));
+	outline: none;
+}
+
+/* Gradient-capable hover/focus background for text inputs & textareas. The
+   combined rules above keep `background-color` so the native <select> arrow
+   (a background-image) survives; here the `background` shorthand lets a
+   --bf-field-*-bg that holds a linear-gradient render on inputs/textareas. */
+.boldform-form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):hover,
+.boldform-form textarea:hover {
+	background: var(--bf-field-hover-bg, var(--bf-field-bg, #fff));
+}
+
+.boldform-form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+.boldform-form textarea:focus {
+	background: var(--bf-field-focus-bg, var(--bf-field-bg, #fff));
+}
+
+/* Keyboard focus ring. The :focus rule above resolves its shadow to `none` whenever
+   the buyer has configured neither --bf-field-focus-shadow nor --bf-field-shadow,
+   which left a border-colour change as the only focus affordance on a default form.
+   This restores an explicit ring for keyboard users while still deferring to an
+   author-set --bf-field-focus-shadow. Declared after the :focus rules (equal
+   specificity) so it wins where both apply, and scoped to :focus-visible so mouse
+   clicks are unaffected. */
+.boldform-form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus-visible,
+.boldform-form select:focus-visible,
+.boldform-form textarea:focus-visible {
+	box-shadow: var(--bf-field-focus-shadow, 0 0 0 3px color-mix(in srgb, var(--bf-focus-color, #0f766e) 30%, transparent));
+	outline: 2px solid transparent; /* promoted to a visible ring in High Contrast Mode */
+	outline-offset: 2px;
+}
+
+.boldform-form textarea {
+	min-height: var(--bf-textarea-height, 110px);
+	height: var(--bf-textarea-height, auto);
+	resize: vertical;
+	line-height: var(--bf-field-lh, 1.6);
+}
+
+/* ── 5. Radio & Checkbox choice groups ── */
+.boldform-form__choices {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.boldform-form__choices.is-inline {
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+}
+
+.boldform-form__actions {
+	display: flex;
+	margin: var(--bf-actions-margin, 0);
+}
+
+.boldform-form__actions.is-align-left {
+	justify-content: flex-start;
+}
+
+.boldform-form__actions.is-align-center {
+	justify-content: center;
+}
+
+.boldform-form__actions.is-align-right {
+	justify-content: flex-end;
+}
+
+/* File upload — styled drop-zone matching the builder Live Preview. The native
+   <input> is hidden but stretched over the whole zone, so the click target and
+   native drag-and-drop keep working; frontend.js reflects the chosen filename. */
+.boldform-form__file {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: var(--bf-field-height, auto);
+	padding: var(--bf-field-padding, 24px 16px);
+	border: 2px dashed var(--bf-field-border, #d1d5db);
+	border-radius: var(--bf-field-radius, 12px);
+	background: var(--bf-field-bg, #f9fafb);
+	color: var(--bf-file-btn-text, var(--bf-field-text, #6b7280));
+	font-size: 14px;
+	text-align: center;
+	cursor: pointer;
+	box-sizing: border-box;
+	transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.boldform-form__file:hover,
+.boldform-form__file.is-dragover {
+	border-color: var(--bf-focus-color, #0f766e);
+}
+
+/* The real input: invisible but covers the zone (click + native file drop). */
+.boldform-form__file-input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+/* Icon "chip" — driven by the File Upload section's Background / Text controls. */
+.boldform-form__file-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: var(--bf-file-btn-bg, #e2e8f0);
+	color: var(--bf-file-btn-text, #334155);
+}
+
+.boldform-form__file:hover .boldform-form__file-icon,
+.boldform-form__file.is-dragover .boldform-form__file-icon {
+	background: var(--bf-file-btn-hover-bg, var(--bf-file-btn-bg, #e2e8f0));
+	color: var(--bf-file-btn-hover-text, var(--bf-file-btn-text, #334155));
+}
+
+.boldform-form__file-text {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.boldform-form__file.has-file .boldform-form__file-text {
+	font-weight: 600;
+}
+
+/* Section break */
+.boldform-form__section-break {
+	margin: var(--bf-section-margin, 8px 0);
+	padding: var(--bf-section-padding, 0);
+	border-width: var(--bf-section-border-width, 0);
+	border-style: var(--bf-section-border-style, solid);
+	border-color: var(--bf-section-border-color, transparent);
+	border-radius: var(--bf-section-radius, 0);
+}
+
+.boldform-form__section-title {
+	margin: var(--bf-section-title-margin, 0 0 4px);
+	color: var(--bf-section-title-color, #0f172a);
+	font-family: var(--bf-section-title-ff, inherit);
+	font-size: var(--bf-section-title-fs, 18px);
+	font-weight: var(--bf-section-title-fw, 600);
+	line-height: var(--bf-section-title-lh, 1.3);
+	letter-spacing: var(--bf-section-title-ls, normal);
+	text-transform: var(--bf-section-title-tt, none);
+}
+
+.boldform-form__section-description {
+	margin: var(--bf-section-desc-margin, 0);
+	color: var(--bf-section-desc-color, #6b7280);
+	font-family: var(--bf-section-desc-ff, inherit);
+	font-size: var(--bf-section-desc-fs, 14px);
+	font-weight: var(--bf-section-desc-fw, normal);
+	line-height: var(--bf-section-desc-lh, 1.5);
+	letter-spacing: var(--bf-section-desc-ls, normal);
+	text-transform: var(--bf-section-desc-tt, none);
+}
+
+/* Submit button field — button rendered as a draggable field inside the form grid. */
+.boldform-form__field--submit {
+	display: flex;
+	align-items: flex-end;
+}
+
+.boldform-form__field--submit .boldform-form__actions {
+	margin: var(--bf-actions-margin, 0);
+	width: 100%;
+}
+
+/* ── 6. Individual choice item ── */
+.boldform-form__choice {
+	display: flex;
+	align-items: center;
+	/* Spacing control = the gap between the box/circle and its label. Row spacing
+	   between options comes from .boldform-form__choices' own gap. */
+	gap: var(--bf-choice-gap, 10px);
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--bf-choice-color, var(--bf-field-text, #111827));
+	font-family: var(--bf-choice-ff, inherit);
+	font-size: var(--bf-choice-fs, var(--bf-field-font-size, 14px));
+	font-weight: var(--bf-choice-fw, normal);
+	letter-spacing: var(--bf-choice-ls, normal);
+	text-transform: var(--bf-choice-tt, none);
+	cursor: pointer;
+	line-height: var(--bf-choice-lh, 1.4);
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+/* Hide native input, replaced by ::before pseudo-element */
+.boldform-form__choice input[type="checkbox"],
+.boldform-form__choice input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+	margin: 0;
+}
+
+/* Custom control shell */
+.boldform-form__choice-control {
+	--bf-choice-accent-r: var(--bf-choice-accent, var(--bf-button-bg, var(--bf-focus-color, #0f766e)));
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--bf-choice-size, 18px);
+	height: var(--bf-choice-size, 18px);
+	min-width: var(--bf-choice-size, 18px);
+	border: 2px solid var(--bf-choice-border, var(--bf-field-border, #cbd5e1));
+	border-radius: 5px;
+	background: var(--bf-choice-bg, var(--bf-field-bg, #fff));
+	flex-shrink: 0;
+	transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.boldform-form__choice input[type="radio"] ~ .boldform-form__choice-control {
+	border-radius: 50%;
+}
+
+/* Checked state — follow the design-theme accent (--bf-button-bg), falling back to
+   the field focus colour and then the default teal. --bf-focus-color is a limited
+   enum (blue/green/dark/teal) and cannot represent arbitrary theme colours, so the
+   checked fill keys off the same accent the stars and slider already use. */
+.boldform-form__choice input[type="checkbox"]:checked ~ .boldform-form__choice-control {
+	border-color: var(--bf-choice-accent-r);
+	background: var(--bf-choice-accent-r);
+}
+
+.boldform-form__choice input[type="radio"]:checked ~ .boldform-form__choice-control {
+	border-color: var(--bf-choice-accent-r);
+	background: #fff;
+}
+
+/* Checkmark tick */
+.boldform-form__choice input[type="checkbox"]:checked ~ .boldform-form__choice-control::after {
+	content: '';
+	display: block;
+	width: 5px;
+	height: 9px;
+	border-right: 2px solid var(--bf-choice-icon, #fff);
+	border-bottom: 2px solid var(--bf-choice-icon, #fff);
+	transform: rotate(45deg) translate(-1px, -1px);
+}
+
+/* Radio dot */
+.boldform-form__choice input[type="radio"]:checked ~ .boldform-form__choice-control::after {
+	content: '';
+	display: block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--bf-choice-icon, var(--bf-choice-accent-r));
+}
+
+/* Focus ring — tint with the same accent so the whole control stays coherent.
+   --bf-choice-focus-ring overrides the ring colour; falls back to the accent tint. */
+.boldform-form__choice input:focus-visible ~ .boldform-form__choice-control {
+	box-shadow: 0 0 0 3px var(--bf-choice-focus-ring, color-mix(in srgb, var(--bf-choice-accent-r) 18%, transparent));
+	border-color: var(--bf-choice-hover-border, var(--bf-choice-accent-r));
+}
+
+/* Hover */
+.boldform-form__choice:hover .boldform-form__choice-control {
+	border-color: var(--bf-choice-hover-border, var(--bf-choice-accent-r));
+	background: var(--bf-choice-hover-bg, var(--bf-choice-bg, var(--bf-field-bg, #fff)));
+}
+
+/* Choice label text */
+.boldform-form__choice-label {
+	flex: 1;
+	min-width: 0;
+}
+
+/* ── 7. Checkbox "Style: Switch" variant ──
+   Checkbox-only. Reshapes the same .boldform-form__choice-control shell
+   into a track + thumb switch instead of new markup, so it stays driven by
+   the same --bf-choice-* accent tokens as the default checkbox look. */
+.boldform-form__choices.is-switch .boldform-form__choice {
+	justify-content: space-between;
+}
+
+.boldform-form__choices.is-switch .boldform-form__choice-control {
+	width: 40px;
+	height: 22px;
+	min-width: 40px;
+	border: none;
+	border-radius: 999px;
+	background: var(--bf-choice-switch-off, var(--bf-choice-border, #cbd5e1));
+	justify-content: flex-start;
+	padding: 2px;
+	box-sizing: border-box;
+}
+
+.boldform-form__choices.is-switch .boldform-form__choice input[type="checkbox"]:checked ~ .boldform-form__choice-control {
+	border: none;
+	background: var(--bf-choice-accent-r);
+}
+
+/* input[type="checkbox"] is included (even though unconditional on :checked) purely to
+   out-specify the default checkbox tick rule above (…input:checked ~ .control::after,
+   0,4,1) — without it, the tick's own width/height/border win on the checked state and
+   the thumb renders as a 5×9 sliver instead of an 18×18 circle. */
+.boldform-form__choices.is-switch .boldform-form__choice input[type="checkbox"] ~ .boldform-form__choice-control::after {
+	content: '';
+	display: block;
+	width: 18px;
+	height: 18px;
+	border: none;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.35);
+	transform: translateX(0);
+	transition: transform 0.16s ease;
+}
+
+.boldform-form__choices.is-switch .boldform-form__choice input[type="checkbox"]:checked ~ .boldform-form__choice-control::after {
+	transform: translateX(18px);
+}
+
+.boldform-form__choices.is-switch .boldform-form__choice:hover .boldform-form__choice-control {
+	background: var(--bf-choice-switch-off, var(--bf-choice-border, #cbd5e1));
+}
+
+.boldform-form__choices.is-switch .boldform-form__choice:hover input[type="checkbox"]:checked ~ .boldform-form__choice-control {
+	background: var(--bf-choice-accent-r);
+}
+
+/* Terms & conditions */
+.boldform-form__terms {
+	align-items: flex-start;
+	gap: var(--bf-terms-gap, 10px);
+	color: var(--bf-terms-color, inherit);
+}
+
+.boldform-form__field--terms_conditions {
+	margin: var(--bf-terms-margin, var(--bf-field-margin, 0));
+}
+
+.boldform-form__terms .boldform-form__choice-control {
+	--bf-choice-accent-r: var(--bf-terms-box-checked, var(--bf-choice-accent, var(--bf-button-bg, var(--bf-focus-color, #0f766e))));
+	width: var(--bf-terms-box-size, var(--bf-choice-size, 18px));
+	height: var(--bf-terms-box-size, var(--bf-choice-size, 18px));
+	min-width: var(--bf-terms-box-size, var(--bf-choice-size, 18px));
+	border-color: var(--bf-terms-box-border, var(--bf-field-border, #cbd5e1));
+	border-width: var(--bf-terms-box-border-width, 2px);
+	border-radius: var(--bf-terms-box-radius, 5px);
+	background: var(--bf-terms-box-bg, var(--bf-field-bg, #fff));
+}
+
+/* Terms-specific Hover + Checked-icon colours. Declared after the shared choice
+   :hover / checkmark rules (equal specificity), so they win for the terms box. */
+.boldform-form__terms:hover .boldform-form__choice-control {
+	border-color: var(--bf-terms-box-hover-border, var(--bf-terms-box-border, var(--bf-field-border, #cbd5e1)));
+	background: var(--bf-terms-box-hover-bg, var(--bf-terms-box-bg, var(--bf-field-bg, #fff)));
+}
+
+.boldform-form__terms input[type="checkbox"]:checked ~ .boldform-form__choice-control::after {
+	border-right-color: var(--bf-terms-box-icon, var(--bf-choice-icon, #fff));
+	border-bottom-color: var(--bf-terms-box-icon, var(--bf-choice-icon, #fff));
+}
+
+.boldform-form__terms-copy {
+	font-family: var(--bf-terms-copy-ff, var(--bf-terms-ff, inherit));
+	font-size: var(--bf-terms-copy-fs, var(--bf-terms-fs, 14px));
+	font-weight: var(--bf-terms-copy-fw, var(--bf-terms-fw, normal));
+	line-height: var(--bf-terms-copy-lh, var(--bf-terms-lh, 1.5));
+	letter-spacing: var(--bf-terms-copy-ls, var(--bf-terms-ls, normal));
+	text-transform: var(--bf-terms-copy-tt, var(--bf-terms-tt, none));
+}
+
+.boldform-form__terms-copy a {
+	color: var(--bf-terms-link, var(--bf-button-bg, var(--bf-focus-color, #0f766e)));
+	text-decoration: underline;
+}
+
+.boldform-form__terms-copy a:hover {
+	color: var(--bf-terms-link-hover, var(--bf-terms-link, var(--bf-button-bg, var(--bf-focus-color, #0f766e))));
+}
+
+.boldform-form__submit {
+	width: var(--bf-btn-width, auto);
+	padding: var(--bf-button-padding, var(--bf-button-padding-y, 10px) var(--bf-button-padding-x, 24px));
+	border: var(--bf-button-border-width, 0) var(--bf-button-border-style, none) var(--bf-button-border, transparent);
+	border-radius: var(--bf-button-radius, 6px);
+	background: var(--bf-button-bg, #2f80ed);
+	color: var(--bf-button-text, #fff);
+	font-family: var(--bf-btn-ff, inherit);
+	font-size: var(--bf-btn-fs, var(--bf-button-font-size, 14px));
+	font-weight: var(--bf-btn-fw, 600);
+	line-height: var(--bf-btn-lh, normal);
+	letter-spacing: var(--bf-btn-ls, normal);
+	text-transform: var(--bf-btn-tt, none);
+	cursor: pointer;
+	box-shadow: var(--bf-button-shadow, none);
+	transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+	margin: var(--bf-btn-margin, 10px 0 0);
+}
+
+.boldform-form__submit:hover {
+	transform: translateY(-1px);
+	color: var(--bf-btn-hover-text, var(--bf-button-text, #fff));
+	background: var(--bf-btn-hover-bg, var(--bf-button-bg, #2f80ed));
+	border-width: var(--bf-btn-hover-border-width, var(--bf-button-border-width, 0));
+	border-style: var(--bf-btn-hover-border-style, var(--bf-button-border-style, none));
+	border-color: var(--bf-btn-hover-border, var(--bf-button-border, transparent));
+	box-shadow: var(--bf-button-hover-shadow, var(--bf-button-shadow, none));
+}
+
+.boldform-form__submit .boldform-btn-inner {
+	display: inline-flex;
+	align-items: center;
+	pointer-events: none;
+}
+
+.boldform-form__submit .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	line-height: 18px;
+	color: var(--bf-btn-icon-color, inherit);
+}
+
+.boldform-form__submit img.boldform-btn-icon-svg {
+	width: 18px;
+	height: 18px;
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.boldform-form__submit .boldform-btn-icon-svg svg,
+.boldform-form__submit .boldform-btn-icon-svg svg path,
+.boldform-form__submit .boldform-btn-icon-svg svg rect {
+	fill: var(--bf-btn-icon-color, currentColor);
+}
+
+.boldform-form__submit:focus-visible {
+	outline: 2px solid var(--bf-button-focus-ring, var(--bf-button-bg, #2f80ed));
+	outline-offset: 2px;
+}
+
+.boldform-form__submit:disabled {
+	opacity: 0.7;
+	cursor: wait;
+}
+
+/* Theme-inherit mode — strip plugin styles, let theme control inputs and buttons */
+.boldform-form--theme {
+	max-width: none;
+}
+
+.boldform-form--theme .boldform-form__label {
+	font-weight: inherit;
+	color: inherit;
+	font-size: inherit;
+}
+
+.boldform-form--theme input,
+.boldform-form--theme select,
+.boldform-form--theme textarea {
+	padding: revert;
+	border: revert;
+	border-radius: revert;
+	background: revert;
+	color: revert;
+	font-size: inherit;
+	line-height: inherit;
+	box-shadow: revert;
+	transition: none;
+}
+
+.boldform-form--theme input:focus,
+.boldform-form--theme select:focus,
+.boldform-form--theme textarea:focus {
+	border-color: revert;
+	box-shadow: revert;
+	outline: revert;
+}
+
+.boldform-form--theme textarea {
+	min-height: 120px;
+}
+
+.boldform-form--theme .boldform-form__choice input[type="checkbox"],
+.boldform-form--theme .boldform-form__choice input[type="radio"] {
+	position: revert;
+	opacity: revert;
+	width: auto;
+	height: auto;
+	pointer-events: revert;
+}
+
+.boldform-form--theme .boldform-form__choice-control {
+	display: none;
+}
+
+.boldform-form--theme .boldform-form__submit {
+	padding: revert;
+	border: revert;
+	border-radius: revert;
+	background: revert;
+	color: revert;
+	font-size: inherit;
+	font-weight: inherit;
+	box-shadow: revert;
+	transition: none;
+}
+
+.boldform-form--theme .boldform-form__submit:hover {
+	transform: none;
+	box-shadow: revert;
+}
+
+.boldform-form--theme .boldform-form__message {
+	border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+	.boldform-form__title {
+		font-size: 24px;
+	}
+
+	.boldform-form__row {
+		flex-direction: column;
+		margin: 0;
+	}
+
+	.boldform-form__column {
+		width: 100% !important;
+		padding: 0;
+	}
+}
+
+/* ── 8. Gutenberg block style overrides via CSS custom properties ── */
+
+/* The block wrapper carries inline --bfb-* custom properties only for the
+   controls the user actually changed in the block inspector. Each consuming
+   declaration therefore falls back — first to the matching form-level --bf-*
+   var (set on the inner <form> by the per-form Style tab), then to the plugin
+   default — so an unset control inherits the form's own styling instead of
+   collapsing to CSS initial values (which would render fields as 3px black,
+   square, padding-less boxes whenever the wrapper is present, e.g. when "Hide
+   Labels"/"Hide Placeholders" is on). The fallback lives on each property, not
+   centrally on the wrapper, because --bf-* are set on the inner form and only
+   resolve correctly at the field/button/label element itself. */
+.boldform-block-wrap .boldform-form {
+	max-width: var(--bfb-form-max-width, var(--bf-form-max-width, 100%));
+	padding: var(--bfb-form-padding, var(--bf-form-padding, 0));
+	background: var(--bfb-form-bg, var(--bf-form-bg, transparent));
+	border-radius: var(--bfb-form-radius, var(--bf-form-radius, 0));
+	border-width: var(--bfb-form-border-width, var(--bf-form-border-width, 0));
+	border-color: var(--bfb-form-border-color, var(--bf-form-border-color, transparent));
+	border-style: var(--bf-form-border-style, solid);
+}
+
+.boldform-block-wrap .boldform-form__fields {
+	gap: var(--bfb-row-gap, 24px);
+}
+
+.boldform-block-wrap .boldform-form__column {
+	gap: var(--bfb-col-gap, 16px);
+}
+
+.boldform-block-wrap .boldform-form__field {
+	gap: var(--bfb-field-gap, 8px);
+}
+
+.boldform-block-wrap .boldform-form__label {
+	color: var(--bfb-label-color, var(--bf-label-color, #4b5563));
+	font-size: var(--bfb-label-font-size, var(--bf-label-font-size, 17px));
+}
+
+.boldform-block-wrap .boldform-form__field input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.boldform-block-wrap .boldform-form__field select,
+.boldform-block-wrap .boldform-form__field .bf-select__trigger {
+	height: var(--bfb-field-height, auto);
+	min-height: var(--bfb-field-height, auto);
+}
+
+.boldform-block-wrap .boldform-form__field textarea {
+	height: var(--bfb-textarea-height, auto);
+}
+
+.boldform-block-wrap .boldform-form__field input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.boldform-block-wrap .boldform-form__field textarea,
+.boldform-block-wrap .boldform-form__field select,
+.boldform-block-wrap .boldform-form__field .bf-select__trigger {
+	padding: var(--bfb-field-padding, var(--bf-field-padding-y, 10px) var(--bf-field-padding-x, 14px));
+	background-color: var(--bfb-field-bg, var(--bf-field-bg, #fff));
+	color: var(--bfb-field-text, var(--bf-field-text, #111827));
+	border-width: var(--bfb-field-border-width, var(--bf-field-border-width, 1.5px));
+	border-color: var(--bfb-field-border-color, var(--bf-field-border, #d1d5db));
+	border-radius: var(--bfb-field-radius, var(--bf-field-radius, 8px));
+}
+
+.boldform-block-wrap .boldform-form__field input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+.boldform-block-wrap .boldform-form__field textarea:focus,
+.boldform-block-wrap .boldform-form__field select:focus,
+.boldform-block-wrap .boldform-form__field .bf-select.is-open .bf-select__trigger {
+	border-color: var(--bfb-focus-color, var(--bf-focus-color, #0f766e));
+	box-shadow: 0 0 0 1px var(--bfb-focus-color, var(--bf-focus-color, #0f766e));
+	background-color: var(--bfb-focus-bg, var(--bf-field-bg, #fff));
+}
+
+.boldform-block-wrap .boldform-form__submit {
+	padding: var(--bfb-btn-padding, var(--bf-button-padding-y, 10px) var(--bf-button-padding-x, 24px));
+	background: var(--bfb-btn-bg, var(--bf-button-bg, #2f80ed));
+	color: var(--bfb-btn-text, var(--bf-button-text, #fff));
+	border-radius: var(--bfb-btn-radius, var(--bf-button-radius, 6px));
+	font-size: var(--bfb-btn-font-size, var(--bf-button-font-size, 14px));
+	width: var(--bfb-btn-width, auto);
+}
+
+.boldform-block-wrap .boldform-form__submit:hover {
+	background: var(--bfb-btn-hover-bg, var(--bf-button-bg, #2f80ed));
+}
+
+.boldform-block-wrap .boldform-form__field-error {
+	color: var(--bfb-error-color, var(--bf-error-color, #dc2626));
+}
+
+.boldform-block-wrap .boldform-form__required {
+	color: var(--bfb-required-color, var(--bfb-error-color, var(--bf-error-color, #dc2626)));
+}
+
+.boldform-block-wrap .boldform-form__field.is-invalid input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.boldform-block-wrap .boldform-form__field.is-invalid textarea,
+.boldform-block-wrap .boldform-form__field.is-invalid select,
+.boldform-block-wrap .boldform-form__field.is-invalid .bf-select__trigger {
+	border-color: var(--bfb-error-color, var(--bf-error-color, #dc2626));
+}
+
+/* ── 9. Name ── */
+.boldform-name {
+	display: flex;
+	gap: var(--bf-subfield-gap, 12px);
+}
+
+.boldform-name__field {
+	flex: 1;
+	min-width: 0;
+	display: grid;
+	gap: 4px;
+}
+
+.boldform-name__sub {
+	font-family: var(--bf-sublabel-ff, inherit);
+	font-size: var(--bf-sublabel-fs, 12px);
+	font-weight: var(--bf-sublabel-fw, 500);
+	line-height: var(--bf-sublabel-lh, normal);
+	letter-spacing: var(--bf-sublabel-ls, normal);
+	text-transform: var(--bf-sublabel-tt, none);
+	color: var(--bf-sublabel-color, #6b7280);
+}
+
+/* Sub-label highlights while its part input is focused — parity with the main
+   label's focus colour. Falls back to the normal sub-label colour = no change. */
+.boldform-name__field:focus-within .boldform-name__sub {
+	color: var(--bf-sublabel-focus-color, var(--bf-sublabel-color, #6b7280));
+}
+
+@media screen and (max-width: 480px) {
+	.boldform-name {
+		flex-direction: column;
+	}
+}
+
+/* ── 10. Paragraph ── */
+.boldform-form__paragraph {
+	padding: 8px 0;
+	color: var(--bf-field-text, #374151);
+	font-size: var(--bf-field-font-size, 15px);
+	line-height: 1.7;
+}
+
+/* ── 11. Address ── */
+.boldform-address {
+	display: grid;
+	gap: var(--bf-subfield-gap, 12px);
+}
+
+.boldform-address__row {
+	display: grid;
+	gap: var(--bf-subfield-gap, 12px);
+}
+
+.boldform-address__row--half {
+	grid-template-columns: 1fr 1fr;
+}
+
+@media screen and (max-width: 480px) {
+	.boldform-address__row--half {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ── 12. Star Rating ── */
+.boldform-star-rating {
+	display: flex;
+	gap: 4px;
+}
+
+.boldform-star {
+	font-size: var(--bf-star-size, 16px);
+	line-height: 1;
+	color: #d1d5db; /* fallback where color-mix is unsupported */
+	/* Empty stars: a light tint of the theme accent so the field reads as
+	   theme-aware even before it is rated. Filled stars use the full accent. */
+	color: var(--bf-star-inactive, color-mix(in srgb, var(--bf-star-color, var(--bf-button-bg, #f59e0b)) 30%, #d1d5db));
+	cursor: pointer;
+	transition: color 0.12s ease, transform 0.12s ease;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.boldform-star:hover {
+	transform: scale(1.15);
+}
+
+/* Visible keyboard focus for the star radios (they are tabbable for a11y). */
+.boldform-star:focus-visible {
+	outline: 2px solid var(--bf-focus-color, #0f766e);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+.boldform-star.is-active {
+	color: var(--bf-star-color, var(--bf-button-bg, #f59e0b));
+}
+
+.boldform-star.is-hover {
+	color: var(--bf-star-hover, var(--bf-star-color, var(--bf-button-bg, #f59e0b)));
+}
+
+/* ── 13. Slider Range ── */
+.boldform-slider {
+	display: grid;
+	gap: 8px;
+	padding: 4px 0;
+}
+
+.boldform-slider:not( .boldform-slider--dual ) input[type="range"] {
+	width: 100%;
+	height: var(--bf-slider-height, 8px);
+	padding: 0;
+	border: 0;
+	box-shadow: none;
+	-webkit-appearance: none;
+	appearance: none;
+	background: #e5e7eb; /* fallback where color-mix is unsupported */
+	background: color-mix(in srgb, var(--bf-slider-color, var(--bf-button-bg, var(--bf-focus-color, #0f766e))) 20%, #e5e7eb);
+	border-radius: 999px;
+	outline: none;
+	cursor: pointer;
+}
+
+/* WebKit paints the visible track via the runnable-track pseudo-element, so the
+   height var must be applied here too (the input rule above only covers the box
+   height + Firefox). Without this, --bf-slider-height has no effect in Chrome. */
+.boldform-slider:not( .boldform-slider--dual ) input[type="range"]::-webkit-slider-runnable-track {
+	height: var(--bf-slider-height, 8px);
+	background: #e5e7eb; /* fallback where color-mix is unsupported */
+	background: color-mix(in srgb, var(--bf-slider-color, var(--bf-button-bg, var(--bf-focus-color, #0f766e))) 20%, #e5e7eb);
+	border-radius: 999px;
+}
+
+.boldform-slider:not( .boldform-slider--dual ) input[type="range"]::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: var(--bf-slider-color, var(--bf-button-bg, var(--bf-focus-color, #0f766e)));
+	border: 3px solid #fff;
+	box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+	cursor: pointer;
+	transition: box-shadow 0.14s ease;
+	/* Centre the 22px thumb on the variable-height runnable track (border-box). */
+	margin-top: calc( ( var(--bf-slider-height, 8px) - 22px ) / 2 );
+}
+
+.boldform-slider:not( .boldform-slider--dual ) input[type="range"]::-webkit-slider-thumb:hover {
+	box-shadow: 0 0 0 6px color-mix(in srgb, var(--bf-slider-color, var(--bf-button-bg, var(--bf-focus-color, #0f766e))) 12%, transparent), 0 1px 6px rgba(0, 0, 0, 0.18);
+}
+
+/* The range input sets `outline: none` above (the native ring sits awkwardly around
+   the full-width track), so focus must be re-expressed on the thumb or the control
+   has no keyboard affordance at all (WCAG 2.4.7). Ring is stronger than the hover
+   halo — 35% vs 12% — so focus stays distinguishable when both apply. The two vendor
+   pseudo-elements cannot be combined in one selector list: an unknown pseudo-element
+   invalidates the whole rule, so WebKit and Firefox are declared separately. */
+.boldform-slider:not( .boldform-slider--dual ) input[type="range"]:focus-visible::-webkit-slider-thumb {
+	box-shadow: 0 0 0 6px color-mix(in srgb, var(--bf-focus-color, #0f766e) 35%, transparent), 0 1px 6px rgba(0, 0, 0, 0.18);
+}
+
+.boldform-slider:not( .boldform-slider--dual ) input[type="range"]:focus-visible::-moz-range-thumb {
+	box-shadow: 0 0 0 6px color-mix(in srgb, var(--bf-focus-color, #0f766e) 35%, transparent), 0 1px 6px rgba(0, 0, 0, 0.18);
+}
+
+/* Windows High Contrast Mode ignores box-shadow; a transparent outline is promoted
+   to a visible one there, so the thumb ring still appears. */
+.boldform-slider:not( .boldform-slider--dual ) input[type="range"]:focus-visible {
+	outline: 2px solid transparent;
+	outline-offset: 2px;
+}
+
+.boldform-slider:not( .boldform-slider--dual ) input[type="range"]::-moz-range-thumb {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: var(--bf-slider-color, var(--bf-button-bg, var(--bf-focus-color, #0f766e)));
+	border: 3px solid #fff;
+	box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+	cursor: pointer;
+}
+
+.boldform-slider:not( .boldform-slider--dual ) input[type="range"]::-moz-range-track {
+	height: var(--bf-slider-height, 8px);
+	background: #e5e7eb; /* fallback where color-mix is unsupported */
+	background: color-mix(in srgb, var(--bf-slider-color, var(--bf-button-bg, var(--bf-focus-color, #0f766e))) 20%, #e5e7eb);
+	border-radius: 999px;
+}
+
+.boldform-slider__labels {
+	display: flex;
+	justify-content: space-between;
+	font-size: 13px;
+	color: #6b7280;
+}
+
+.boldform-slider__value {
+	font-weight: 700;
+	color: var(--bf-slider-color, var(--bf-button-bg, var(--bf-focus-color, #0f766e)));
+	font-size: 15px;
+}
+
+/* Dual-handle slider: two range inputs overlaid on a shared track + fill. */
+.boldform-slider--dual .boldform-slider__track {
+	position: relative;
+	height: var(--bf-slider-height, 8px);
+	margin: 9px 0;
+	background: #e5e7eb; /* fallback where color-mix is unsupported */
+	background: color-mix(in srgb, var(--bf-slider-color, var(--bf-button-bg, var(--bf-focus-color, #0f766e))) 20%, #e5e7eb);
+	border-radius: 999px;
+}
+
+.boldform-slider--dual .boldform-slider__fill {
+	position: absolute;
+	top: 0;
+	height: 100%;
+	background: var(--bf-slider-color, var(--bf-button-bg, var(--bf-focus-color, #0f766e)));
+	border-radius: 999px;
+}
+
+.boldform-slider--dual .boldform-slider__input {
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 100%;
+	height: 24px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	-webkit-appearance: none;
+	appearance: none;
+	pointer-events: none;
+	outline: none;
+}
+
+.boldform-slider--dual .boldform-slider__input::-webkit-slider-runnable-track,
+.boldform-slider--dual .boldform-slider__input::-moz-range-track {
+	background: none;
+	border: none;
+}
+
+.boldform-slider--dual .boldform-slider__input::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	pointer-events: auto;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: var(--bf-slider-color, var(--bf-button-bg, var(--bf-focus-color, #0f766e)));
+	border: 3px solid #fff;
+	box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+	cursor: pointer;
+}
+
+.boldform-slider--dual .boldform-slider__input::-moz-range-thumb {
+	pointer-events: auto;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: var(--bf-slider-color, var(--bf-button-bg, var(--bf-focus-color, #0f766e)));
+	border: 3px solid #fff;
+	box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+	cursor: pointer;
+}
+
+/* Both dual-range inputs stay keyboard-reachable (only pointer-events is disabled on
+   the track, and re-enabled on the thumbs), so each still needs a focus affordance
+   despite the `outline: none` above. Same ring as the single slider. */
+.boldform-slider--dual .boldform-slider__input:focus-visible::-webkit-slider-thumb {
+	box-shadow: 0 0 0 6px color-mix(in srgb, var(--bf-focus-color, #0f766e) 35%, transparent), 0 1px 6px rgba(0, 0, 0, 0.18);
+}
+
+.boldform-slider--dual .boldform-slider__input:focus-visible::-moz-range-thumb {
+	box-shadow: 0 0 0 6px color-mix(in srgb, var(--bf-focus-color, #0f766e) 35%, transparent), 0 1px 6px rgba(0, 0, 0, 0.18);
+}
+
+.boldform-slider--dual .boldform-slider__input:focus-visible {
+	outline: 2px solid transparent;
+	outline-offset: 2px;
+}
+
+/* ── 14. HTML Content Display ── */
+.boldform-form__html-content {
+	padding: 8px 0;
+	color: var(--bf-field-text, #374151);
+	font-size: var(--bf-field-font-size, 15px);
+	line-height: 1.7;
+}
+
+.boldform-form__html-content b,
+.boldform-form__html-content strong {
+	font-weight: 700;
+}
+
+.boldform-form__html-content ul,
+.boldform-form__html-content ol {
+	margin: 8px 0;
+	padding-left: 24px;
+}
+
+/* ── 15. HTML Editor (unused on frontend — kept for legacy) ── */
+.bf-editor {
+	border: var(--bf-field-border-width, 1px) var(--bf-field-border-style, solid) var(--bf-field-border, #d1d5db);
+	border-radius: var(--bf-field-radius, 6px);
+	background: var(--bf-field-bg, #fff);
+	overflow: hidden;
+}
+
+.bf-editor__toolbar {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 8px 12px;
+	border-bottom: 1px solid #e5e7eb;
+	background: #f9fafb;
+}
+
+.bf-editor__toolbar button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: #374151;
+	font-size: 14px;
+	cursor: pointer;
+	transition: background 0.12s ease;
+}
+
+.bf-editor__toolbar button:hover {
+	background: #e5e7eb;
+}
+
+.bf-editor__sep {
+	width: 1px;
+	height: 20px;
+	margin: 0 4px;
+	background: #e5e7eb;
+}
+
+.bf-editor__content {
+	min-height: 150px;
+	padding: var(--bf-field-padding-y, 10px) var(--bf-field-padding-x, 12px);
+	font-size: var(--bf-field-font-size, 14px);
+	color: var(--bf-field-text, #111827);
+	line-height: 1.6;
+	outline: none;
+}
+
+.bf-editor__content:focus {
+	box-shadow: inset 0 0 0 1px var(--bf-focus-color, #0f766e);
+}
+
+/* ── 16. Custom Select Dropdown ── */
+.bf-select {
+	position: relative;
+	width: 100%;
+}
+
+.bf-select__trigger {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	/* Height: when set it pins the trigger to that exact height (content centred via
+	   flex, matching a plain input); when unset it falls back to the natural calc. */
+	min-height: var(--bf-field-height, calc(1.5em + var(--bf-field-padding-y, 10px) * 2 + var(--bf-field-border-width, 1.5px) * 2));
+	height: var(--bf-field-height, auto);
+	/* Honour the field Padding control (which writes the --bf-field-padding shorthand)
+	   so reducing padding actually shrinks the select, not just plain inputs. */
+	padding: var(--bf-select-padding, var(--bf-field-padding, var(--bf-field-padding-y, 10px) var(--bf-field-padding-x, 12px)));
+	border: var(--bf-select-border-width, var(--bf-field-border-width, 1.5px)) var(--bf-select-border-style, var(--bf-field-border-style, solid)) var(--bf-select-border-color, var(--bf-field-border, #d1d5db));
+	border-radius: var(--bf-select-radius, var(--bf-field-radius, 8px));
+	background: var(--bf-select-bg, var(--bf-field-bg, #fff));
+	color: var(--bf-select-text, var(--bf-field-text, #111827));
+	font-family: var(--bf-select-ff, inherit);
+	font-size: var(--bf-select-fs, var(--bf-field-font-size, 14px));
+	font-weight: var(--bf-select-fw, normal);
+	letter-spacing: var(--bf-select-ls, normal);
+	text-transform: var(--bf-select-tt, none);
+	line-height: 1.5;
+	cursor: pointer;
+	box-sizing: border-box;
+	box-shadow: var(--bf-select-shadow, none);
+	transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bf-select__trigger:hover {
+	border-color: var(--bf-select-hover-border, var(--bf-field-border-hover, #9ca3af));
+}
+
+/* The trigger is the keyboard-operable control (role="combobox", tabindex="0") that
+   stands in for the native <select>, which is display:none. Without an explicit rule
+   it would have no focus affordance at all, since the element is a <div> and carries
+   no default outline — so every dropdown field would be invisible to keyboard users
+   while tabbing (WCAG 2.4.7). :focus-visible keeps the ring off pointer interaction. */
+.bf-select__trigger:focus-visible {
+	border-color: var(--bf-select-focus-border, var(--bf-focus-color, #0f766e));
+	box-shadow: 0 0 0 3px var(--bf-select-focus-ring, color-mix(in srgb, var(--bf-focus-color, #0f766e) 35%, transparent));
+	outline: 2px solid transparent; /* preserved for Windows High Contrast Mode */
+	outline-offset: 2px;
+}
+
+.bf-select.is-open .bf-select__trigger {
+	border-color: var(--bf-select-focus-border, var(--bf-focus-color, #0f766e));
+	background: var(--bf-select-focus-bg, var(--bf-select-bg, var(--bf-field-bg, #fff)));
+	box-shadow: 0 0 0 3px var(--bf-select-focus-ring, transparent);
+}
+
+.bf-select__value,
+.bf-select__tags {
+	flex: 1;
+	min-width: 0;
+}
+
+.bf-select__placeholder {
+	flex: 1;
+	color: var(--bf-select-ph, #9ca3af);
+}
+
+.bf-select__active-mark {
+	flex-shrink: 0;
+	/* Decorative accent — theme primary first, matching .bf-select__check below. */
+	color: var(--bf-button-bg, var(--bf-focus-color, #0f766e));
+	display: inline-flex;
+	margin-left: auto;
+}
+
+/* Search inside dropdown panel */
+.bf-select__search-wrap {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 14px;
+	border-bottom: 1px solid var(--bf-select-panel-border, #e5e7eb);
+	background: var(--bf-select-search-bg, transparent);
+	color: #9ca3af;
+}
+
+.bf-select__panel-search {
+	flex: 1;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	font-size: var(--bf-field-font-size, 15px);
+	color: var(--bf-select-search-text, var(--bf-field-text, #111827));
+	outline: none;
+	box-shadow: none;
+}
+
+.bf-select__panel-search::placeholder {
+	color: var(--bf-select-search-ph, #9ca3af);
+}
+
+.bf-select__arrow {
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	color: var(--bf-select-arrow, #6b7280);
+	transition: transform 0.2s ease, color 0.18s ease;
+}
+
+.bf-select.is-open .bf-select__arrow {
+	transform: rotate(180deg);
+}
+
+/* Tags (multiselect) */
+.bf-select__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.bf-select__tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: var(--bf-focus-ring, rgba(15, 118, 110, 0.1));
+	/* Decorative accent — theme primary first. */
+	color: var(--bf-button-bg, var(--bf-focus-color, #0f766e));
+	font-size: 0.85em;
+	font-weight: 600;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+
+.bf-select__tag-x {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: inherit;
+	font-size: 15px;
+	line-height: 1;
+	cursor: pointer;
+	opacity: 0.55;
+	transition: opacity 0.14s ease, background 0.14s ease;
+}
+
+.bf-select__tag-x:hover {
+	opacity: 1;
+	background: rgba(0, 0, 0, 0.06);
+}
+
+/* Dropdown panel */
+.bf-select__panel {
+	display: none;
+	position: absolute;
+	top: calc(100% + 6px);
+	left: 0;
+	right: 0;
+	z-index: 100;
+	border: 1px solid var(--bf-select-panel-border, var(--bf-field-border, #d1d5db));
+	border-radius: var(--bf-select-panel-radius, var(--bf-field-radius, 6px));
+	background: var(--bf-select-panel-bg, var(--bf-field-bg, #fff));
+	box-shadow: var(--bf-select-panel-shadow, 0 12px 36px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.04));
+	overflow: hidden;
+}
+
+.bf-select.is-open .bf-select__panel {
+	display: block;
+	animation: bfSelectFadeIn 0.14s ease;
+}
+
+@keyframes bfSelectFadeIn {
+	from { opacity: 0; transform: translateY(-6px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Options list */
+.bf-select__list {
+	max-height: 220px;
+	overflow-y: auto;
+	padding: 6px 0;
+}
+
+.bf-select__list::-webkit-scrollbar {
+	width: 6px;
+}
+
+.bf-select__list::-webkit-scrollbar-thumb {
+	background: #d1d5db;
+	border-radius: 999px;
+}
+
+.bf-select__option {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 16px;
+	cursor: pointer;
+	font-family: var(--bf-select-opt-ff, inherit);
+	font-size: var(--bf-select-opt-fs, var(--bf-field-font-size, 15px));
+	font-weight: var(--bf-select-opt-fw, normal);
+	background: var(--bf-select-opt-bg, transparent);
+	color: var(--bf-select-opt-color, var(--bf-field-text, #111827));
+	transition: background 0.1s ease;
+}
+
+.bf-select__option:hover,
+.bf-select__option.is-keyboard-active {
+	background: var(--bf-select-opt-hover-bg, rgba(0, 0, 0, 0.035));
+	color: var(--bf-select-opt-hover-color, inherit);
+}
+
+/* Keyboard-highlighted option gets a clear focus outline for visible keyboard nav. */
+.bf-select__option.is-keyboard-active {
+	outline: 2px solid var(--bf-focus-color, #0f766e);
+	outline-offset: -2px;
+}
+
+.bf-select__option.is-active {
+	background: var(--bf-select-opt-active-bg, var(--bf-focus-ring, rgba(15, 118, 110, 0.08)));
+	/* Selected-option accent follows the theme primary (--bf-button-bg), matching the
+	   checkmark fill below, before the named focus color — themes like Sunset Orange
+	   set no --bf-focus-color, so keying off it alone left the text stuck on teal. */
+	color: var(--bf-select-opt-active-color, var(--bf-button-bg, var(--bf-focus-color, #0f766e)));
+	font-weight: 600;
+}
+
+.bf-select__check {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 20px;
+	height: 20px;
+	border: 2px solid #d1d5db;
+	border-radius: 6px;
+	background: #fff;
+	transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.bf-select__option.is-active .bf-select__check {
+	border-color: var(--bf-select-check, var(--bf-button-bg, var(--bf-focus-color, #0f766e)));
+	background: var(--bf-select-check, var(--bf-button-bg, var(--bf-focus-color, #0f766e)));
+	color: #fff;
+}
+
+.bf-select__option-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.bf-select__empty {
+	padding: 16px;
+	color: #9ca3af;
+	font-size: 14px;
+	text-align: center;
+}
+
+/* Widget-level display overrides */
+.boldform-hide-ph-yes .boldform-form input::placeholder,
+.boldform-hide-ph-yes .boldform-form textarea::placeholder {
+	color: transparent !important;
+}
+
+.boldform-hide-labels .boldform-form__label {
+	display: none !important;
+}
+
+/* ── 17. Calculation field ──────────────────────────────────────────────────── */
+.bf-calc-field-wrap {
+	display: block;
+	width: 100%;
+}
+
+.bf-calc-field-wrap .bf-calc-input {
+	width: 100%;
+	box-sizing: border-box;
+	background: var(--bf-field-bg, #f8fafc);
+	color: var(--bf-field-color, #0f172a);
+	border: var(--bf-field-border-width, 1.5px) var(--bf-field-border-style, solid) var(--bf-field-border, #d1d5db);
+	border-radius: var(--bf-field-radius, 8px);
+	padding: var(--bf-field-padding-y, 10px) var(--bf-field-padding-x, 14px);
+	font-size: 15px;
+	font-weight: 600;
+	cursor: default;
+	pointer-events: none;
+	outline: none;
+}

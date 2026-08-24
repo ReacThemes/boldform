@@ -1,0 +1,82 @@
+/**
+ * BoldForm — Entry Approval, Entries-list surfaces.
+ *
+ * Styles the per-row approval pill (appended after Core's status badge) and the
+ * "Approval" filter strip rendered below the Entries filter bar. Mirrors Core's
+ * pill/tab vocabulary so it reads as native.
+ */
+
+/* ── Row pill ─────────────────────────────────────────────────────────────── */
+/* Sits on its own line directly under Core's status badge, left-aligned, tight
+   to its own text (the Status column is narrow, so an inline pill would wrap and
+   look indented). */
+.bf-approval-pill {
+	display: block;
+	width: -moz-fit-content;
+	width: fit-content;
+	margin: 5px 0 0;
+	padding: 2px 9px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	white-space: nowrap;
+}
+
+.bf-approval-pill--pending {
+	color: #92600a;
+	background: #fef3c7;
+}
+
+.bf-approval-pill--approved {
+	color: #08683a;
+	background: #d1fadf;
+}
+
+.bf-approval-pill--rejected {
+	color: #b42318;
+	background: #fee4e2;
+}
+
+/* ── Filter dropdown (reuses Core's .boldform-dropdown; these are add-ons) ──── */
+
+/* Small "pending" bubble on the trigger, like WP's pending-comments badge. */
+.bf-approval-dropdown__bubble {
+	display: inline-block;
+	min-width: 18px;
+	margin-left: 2px;
+	padding: 0 6px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 18px;
+	text-align: center;
+	color: #fff;
+	background: #d97706;
+}
+
+/* Count shown at the right of each panel item. */
+.bf-approval-dropdown__item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.bf-approval-dropdown__count {
+	display: inline-block;
+	min-width: 20px;
+	padding: 0 7px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	text-align: center;
+	color: #475569;
+	background: rgba(15, 23, 42, 0.07);
+}
+
+.bf-approval-dropdown__item.is-active .bf-approval-dropdown__count {
+	color: #1d4ed8;
+	background: #dbeafe;
+}

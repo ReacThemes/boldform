@@ -1,0 +1,61 @@
+/**
+ * PDF Attachment — entry-screen download card.
+ *
+ * Scoped to .boldform-ext-pdf-card so nothing leaks into the entry screen's
+ * own sidebar cards, which share this column.
+ */
+
+.boldform-ext-pdf-card {
+	margin-top: 20px;
+	padding: 16px;
+	border: 1px solid #e2e4e7;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.boldform-ext-pdf-card__title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 6px;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.boldform-ext-pdf-card__title .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	color: #646970;
+}
+
+.boldform-ext-pdf-card__description {
+	margin: 0 0 12px;
+	color: #646970;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.boldform-ext-pdf-card__button {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Icon sizing + alignment for this screen's icon buttons.
+   Two things go wrong by default. Dashicons ship at 20px with the glyph drawn on
+   the inherited line box, so inside a wp-admin .button (line-height 38px) the
+   flex `align-items: center` only centres the icon's *box* while the glyph itself
+   renders low against the label. And wp-admin ships
+     .wp-core-ui .button .dashicons { line-height: 1.9 }
+   at specificity (0,3,0), so a plain `.card__button .dashicons` rule is only
+   (0,2,0) and loses silently. The selector below includes .wp-core-ui and the
+   block root to reach (0,4,0) and win outright rather than depend on stylesheet
+   order. Both icon buttons on this screen are kept in step. */
+.wp-core-ui .boldform-ext-pdf-card .boldform-ext-pdf-card__button .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+	flex-shrink: 0;
+}

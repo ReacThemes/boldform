@@ -1,0 +1,51 @@
+/**
+ * Draft Auto-Save settings pane (Form Settings → Draft Auto-Save) builder styles.
+ *
+ * Gives the pane a clean card with a title-left / toggle-right header, matching
+ * the Scheduling and Save & Resume panes and the rest of the builder's Form
+ * Settings panels. Core ships no CSS for this custom block, so these rules
+ * provide it, scoped to the Draft Auto-Save pane.
+ *
+ * @package BoldFormExt
+ */
+
+.bfs-stab-pane[data-pane="draft-autosave"] .bfs-draft-block {
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	background: #fff;
+	padding: 14px 16px;
+	margin-bottom: 14px;
+}
+
+.bfs-stab-pane[data-pane="draft-autosave"] .bfs-draft-block:last-child {
+	margin-bottom: 0;
+}
+
+.bfs-stab-pane[data-pane="draft-autosave"] .bfs-draft-block__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 24px;
+}
+
+.bfs-stab-pane[data-pane="draft-autosave"] .bfs-draft-block__title {
+	font-size: 13px;
+	font-weight: 600;
+	color: #1e293b;
+}
+
+.bfs-stab-pane[data-pane="draft-autosave"] .bfs-draft-block__note {
+	margin: 12px 0 0;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #64748b;
+}
+
+/* The toggle is a standalone .boldform-switch whose 10px top margin is meant
+   for stacked layouts; in this header row it must sit inline-centered and
+   never compress. */
+.bfs-stab-pane[data-pane="draft-autosave"] .bfs-draft-block__head .boldform-switch {
+	margin-top: 0;
+	flex-shrink: 0;
+}

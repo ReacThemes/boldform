@@ -1,0 +1,48 @@
+/**
+ * BoldForm — Signature Field Builder Preview Styles
+ *
+ * Styles the non-interactive signature field placeholder rendered in the
+ * builder canvas area when a `signature` field is present in the form layout.
+ *
+ * @package BoldFormExt
+ */
+
+/* ── Builder canvas placeholder wrapper ──────────────────────────────────── */
+
+.boldform-canvas-signature {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 120px;
+	border: 1px dashed var( --bf-field-border, #cbd5e1 );
+	border-radius: var( --bf-field-radius, 8px );
+	background: var( --bf-field-bg, #f8fafc );
+	color: #94a3b8;
+	font-size: 13px;
+	gap: 8px;
+	cursor: default;
+	user-select: none;
+}
+
+/* Dashicon inside the placeholder hint text — tinted with the theme accent
+   (button bg → focus colour → neutral, matching Core's --bf-choice-accent-r). */
+.boldform-canvas-signature .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	line-height: 1;
+	color: var( --bf-button-bg, var( --bf-focus-color, #94a3b8 ) );
+}
+
+/* Hint label. */
+.boldform-canvas-signature .bf-sig-placeholder-label {
+	font-weight: 500;
+	letter-spacing: 0.01em;
+}
+
+/* ── Canvas element (static in builder) ──────────────────────────────────── */
+
+.boldform-canvas-signature .bf-sig-canvas {
+	display: none; /* Hidden by default — shown only when JS initialises it. */
+}

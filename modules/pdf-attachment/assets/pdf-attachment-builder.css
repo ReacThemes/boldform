@@ -1,0 +1,90 @@
+/**
+ * PDF Attachment — builder controls.
+ *
+ * Every rule is scoped to .bf-pa. The controls live inside Core's Form Settings
+ * panel, which has its own broad `.boldform-setting-group input` styling, so an
+ * unscoped rule here would leak across the whole panel.
+ */
+
+.bf-pa {
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid #e2e4e7;
+}
+
+.bf-pa__head {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.bf-pa__toggle {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.bf-pa__toggle input {
+	margin: 0;
+}
+
+.bf-pa__title {
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.bf-pa__description,
+.bf-pa__help {
+	margin: 0;
+	color: #646970;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* The user confirmation goes to an address a stranger typed, so the caveat
+   needs to read as a caution rather than more grey help text. */
+.bf-pa__warning {
+	margin: 6px 0 0;
+	padding: 8px 10px;
+	border-left: 3px solid #dba617;
+	background: #fcf9e8;
+	color: #4f4429;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.bf-pa__description {
+	/* Line up under the toggle's label, clearing the checkbox. */
+	padding-left: 24px;
+}
+
+.bf-pa__body {
+	margin-top: 12px;
+	padding-left: 24px;
+}
+
+.bf-pa__label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+	font-size: 12px;
+}
+
+.bf-pa .bf-pa-filename {
+	width: 100%;
+	max-width: 420px;
+	margin-bottom: 4px;
+}
+
+.bf-pa .bf-pa-password {
+	width: 100%;
+	max-width: 420px;
+	margin-bottom: 4px;
+}
+
+.bf-pa__body .bf-pa__label:not(:first-child) {
+	margin-top: 14px;
+}

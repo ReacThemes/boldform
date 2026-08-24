@@ -1,0 +1,41 @@
+/* ==========================================================================
+   BoldForm — Unavailable-form notice (front end)
+   ==========================================================================
+
+   Styles the neutral card shown in place of a form whose fields could not be
+   rendered. Administrators additionally see an explanatory line, which is the
+   only part of the card that is not visible to every visitor.
+
+   TABLE OF CONTENTS
+   -----------------
+    1. Card
+    2. Administrator note
+
+   Every numbered entry above corresponds to a section banner of the same
+   number and name, marking where that section opens in the file below.
+   ========================================================================== */
+
+/* ── 1. Card ──────────────────────────────────────────────────────────────── */
+.bfp-license-gate {
+	border: 1px solid #e2e4e7;
+	border-radius: 8px;
+	background: #f8f9fa;
+	padding: 24px;
+	text-align: center;
+	color: #1e293b;
+	font-size: 15px;
+	line-height: 1.6;
+}
+
+/* ── 2. Administrator note ────────────────────────────────────────────────── */
+.bfp-license-gate__admin {
+	margin: 14px 0 0;
+	padding-top: 14px;
+	border-top: 1px solid #e2e4e7;
+	font-size: 13px;
+	color: #64748b;
+}
+
+.bfp-license-gate__admin a {
+	color: #2271b1;
+}

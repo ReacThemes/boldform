@@ -1,0 +1,118 @@
+/**
+ * Anti-Spam settings pane (Form Settings → Anti-Spam) builder styles.
+ *
+ * Reuses the `.bfs-email-block` card structure, which Core ships with NO CSS —
+ * so without these rules the title/toggle header renders as bare inline flow and
+ * the `.boldform-switch` sits misaligned. These give the control a clean card
+ * with a title-left / toggle-right header, matching the Scheduling pane and the
+ * rest of the builder's Form Settings panels. Scoped to the Anti-Spam pane.
+ *
+ * @package BoldFormExt
+ */
+
+.bfs-stab-pane[data-pane="antispam"] .bfs-email-block {
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	background: #fff;
+	padding: 14px 16px;
+	margin-bottom: 14px;
+}
+
+.bfs-stab-pane[data-pane="antispam"] .bfs-email-block:last-child {
+	margin-bottom: 0;
+}
+
+.bfs-stab-pane[data-pane="antispam"] .bfs-email-block__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 24px;
+}
+
+.bfs-stab-pane[data-pane="antispam"] .bfs-email-block__title {
+	font-size: 13px;
+	font-weight: 600;
+	color: #1e293b;
+}
+
+.bfs-stab-pane[data-pane="antispam"] .bfs-email-block__body {
+	margin-top: 12px;
+}
+
+/* The toggle's 10px top margin is meant for stacked layouts; in the header row
+   it must sit inline-centered and never compress. */
+.bfs-stab-pane[data-pane="antispam"] .bfs-email-block__head .boldform-switch {
+	margin-top: 0;
+	flex-shrink: 0;
+}
+
+.bfs-stab-pane[data-pane="antispam"] .bf-akismet-desc {
+	margin: 0;
+	font-size: 12px;
+	color: #94a3b8;
+}
+
+/* "When spam is detected" action selector — a sub-setting of the toggle above,
+   indented under a blue accent so it reads as belonging to it. */
+.bfs-stab-pane[data-pane="antispam"] .bf-akismet-action-row {
+	margin-top: 14px;
+	padding-left: 12px;
+	border-left: 3px solid #2271b1;
+	transition: opacity 0.15s ease;
+}
+
+.bfs-stab-pane[data-pane="antispam"] .bf-akismet-action-row.is-disabled {
+	opacity: 0.5;
+}
+
+.bfs-stab-pane[data-pane="antispam"] .bf-akismet-action-label {
+	display: block;
+	font-size: 12px;
+	font-weight: 600;
+	color: #475569;
+	margin-bottom: 6px;
+}
+
+.bfs-stab-pane[data-pane="antispam"] select.bf-akismet-action {
+	width: 100%;
+	min-height: 36px;
+	padding: 6px 30px 6px 12px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	background-color: #fff;
+	/* Panes strip the native select arrow, so redraw a chevron (matches the
+	   builder's other pane selects). */
+	background-image: url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8.5 1.5 4h9z'/%3E%3C/svg%3E" );
+	background-repeat: no-repeat;
+	background-position: right 10px center;
+	color: #1e293b;
+	font-size: 13px;
+	line-height: 1.3;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	box-sizing: border-box;
+}
+
+.bfs-stab-pane[data-pane="antispam"] select.bf-akismet-action:focus {
+	border-color: #0f766e;
+	outline: none;
+	box-shadow: 0 0 0 3px rgba( 15, 118, 110, 0.12 );
+}
+
+.bfs-stab-pane[data-pane="antispam"] .bf-akismet-action-hint {
+	margin: 8px 0 0;
+	font-size: 12px;
+	color: #94a3b8;
+}
+
+.bfs-stab-pane[data-pane="antispam"] .bf-akismet-warn {
+	margin: 12px 0 0;
+	font-size: 12px;
+	color: #b45309;
+	background: #fffbeb;
+	border: 1px solid #fde68a;
+	padding: 8px 10px;
+	border-radius: 6px;
+}

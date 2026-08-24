@@ -1,0 +1,65 @@
+/**
+ * Image Choice field — builder canvas preview styles.
+ *
+ * These styles are only loaded in wp-admin (builder page) and render a static
+ * three-column thumbnail grid so the form designer can see what the field will
+ * look like without needing real images.
+ */
+
+/* ==========================================================================
+   Canvas preview grid
+   ========================================================================== */
+
+.boldform-canvas-image-choice {
+	display: grid;
+	grid-template-columns: repeat( 3, 1fr );
+	gap: 8px;
+}
+
+/* ==========================================================================
+   Individual preview tile
+   ========================================================================== */
+
+.boldform-canvas-image-choice__item {
+	border: 1.5px solid #e2e8f0;
+	border-radius: 8px;
+	overflow: hidden;
+	background: #f8fafc;
+}
+
+/* ==========================================================================
+   Image placeholder — shows the dashicons-format-image icon centred in a
+   gradient square to mimic an actual image thumbnail.
+   ========================================================================== */
+
+.boldform-canvas-image-choice__img {
+	width: 100%;
+	aspect-ratio: 1;
+	background: linear-gradient( 135deg, #f1f5f9, #e2e8f0 );
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #94a3b8;
+	font-size: 24px;
+}
+
+.boldform-canvas-image-choice__img .dashicons {
+	width: 24px;
+	height: 24px;
+	font-size: 24px;
+	line-height: 1;
+}
+
+/* ==========================================================================
+   Label strip beneath the image placeholder
+   ========================================================================== */
+
+.boldform-canvas-image-choice__lbl {
+	padding: 5px 8px;
+	font-size: 11px;
+	color: #64748b;
+	text-align: center;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}

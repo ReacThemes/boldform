@@ -1,0 +1,251 @@
+/* ==========================================================================
+   BoldForm — Calculation Field Builder Panel
+   Form controls match Core's builder setting inputs (.boldform-setting-group):
+     inputs  -> border 1px solid #cbd5e1 / radius 10px / #fff / padding 5px 12px
+     labels  -> 12px / 600 / #475569 (sentence case)
+     focus   -> teal #0f766e + soft ring
+   The panel/card wrapper keeps the lighter #e2e8f0 container border.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Panel wrapper
+   -------------------------------------------------------------------------- */
+.bfcp-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    margin: 12px 0 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Row
+   -------------------------------------------------------------------------- */
+.bfcp-row {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.bfcp-row:last-child {
+    border-bottom: none;
+}
+
+.bfcp-row--inline {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.bfcp-col {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* --------------------------------------------------------------------------
+   Labels
+   -------------------------------------------------------------------------- */
+.bfcp-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    line-height: 1.4;
+    margin: 0 0 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Formula toolbar (field-insert dropdown)
+   -------------------------------------------------------------------------- */
+.bfcp-formula-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.bfcp-formula-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bfcp-panel select.bfcp-field-insert {
+    flex: 1;
+    width: 100%;
+    max-width: 100%;
+    padding: 5px 12px;
+    font-size: 13px;
+    line-height: 1;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #1e293b;
+    cursor: pointer;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bfcp-panel select.bfcp-field-insert:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Formula editor (contenteditable chip editor)
+   -------------------------------------------------------------------------- */
+.bfcp-panel .bfcp-formula-input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 64px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    line-height: 1.9;
+    color: #1e293b;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    cursor: text;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    outline: none;
+    overflow-wrap: anywhere;
+}
+
+.bfcp-panel .bfcp-formula-input:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.bfcp-panel .bfcp-formula-input.bfcp-valid {
+    border-color: #22c55e;
+}
+
+.bfcp-panel .bfcp-formula-input.bfcp-invalid {
+    border-color: #ef4444;
+}
+
+/* Placeholder for the empty contenteditable editor. */
+.bfcp-panel .bfcp-formula-input:empty::before {
+    content: attr(data-placeholder);
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+/* Field-reference chips: show the label, hide the underlying {id}. */
+.bfcp-panel .bfcp-token {
+    display: inline-block;
+    padding: 0 8px;
+    margin: 0 2px;
+    border-radius: 6px;
+    background: #e0edff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: nowrap;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+}
+
+.bfcp-panel .bfcp-token--missing {
+    background: #fee2e2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+/* --------------------------------------------------------------------------
+   Formula validation error
+   -------------------------------------------------------------------------- */
+.bfcp-formula-error {
+    font-size: 11.5px;
+    color: #ef4444;
+    padding: 4px 6px;
+    background: #fff1f1;
+    border: 1px solid #fecaca;
+    border-radius: 5px;
+    line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   Formula help text
+   -------------------------------------------------------------------------- */
+.bfcp-formula-help {
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   Decimal / prefix / suffix inputs
+   -------------------------------------------------------------------------- */
+.bfcp-panel input.bfcp-decimals,
+.bfcp-panel input.bfcp-prefix,
+.bfcp-panel input.bfcp-suffix {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px 12px;
+    font-size: 13px;
+    line-height: 1;
+    color: #1e293b;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    outline: none;
+}
+
+.bfcp-panel input.bfcp-decimals:focus,
+.bfcp-panel input.bfcp-prefix:focus,
+.bfcp-panel input.bfcp-suffix:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.bfcp-panel input.bfcp-decimals {
+    -moz-appearance: textfield;
+}
+
+.bfcp-panel input.bfcp-decimals::-webkit-outer-spin-button,
+.bfcp-panel input.bfcp-decimals::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Canvas preview — calculation field
+   -------------------------------------------------------------------------- */
+.bf-canvas-field--calc .bf-canvas-input--readonly {
+    background: #f0f4f8;
+    color: #475569;
+    cursor: default;
+    font-style: italic;
+    border: 1px dashed #cbd5e1;
+}
+
+.bf-calc-formula-badge {
+    margin-top: 4px;
+    font-size: 11px;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 3px 7px;
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Frontend calculation field display (readonly input — styled in frontend.css)
+   -------------------------------------------------------------------------- */

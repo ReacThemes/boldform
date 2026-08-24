@@ -1,0 +1,114 @@
+/**
+ * BoldForm — Entry Notes sidebar card.
+ *
+ * Mirrors the look of Core's .boldform-entry-meta-card so the Notes panel sits
+ * naturally beneath the Details card in the entry-detail sidebar.
+ */
+
+.boldform-entry-notes-card {
+	margin-top: 20px;
+	padding: 20px;
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 8px;
+}
+
+.boldform-entry-notes-card h3 {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 14px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.boldform-entry-notes-card h3 .dashicons {
+	color: #7e8993;
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+.boldform-entry-notes-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-bottom: 14px;
+}
+
+.boldform-entry-notes-empty {
+	margin: 0;
+	color: #8a8f94;
+	font-style: italic;
+}
+
+.boldform-entry-note {
+	position: relative;
+	padding: 10px 12px;
+	background: #f6f7f7;
+	border: 1px solid #e2e4e7;
+	border-radius: 6px;
+}
+
+.boldform-entry-note__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 4px;
+}
+
+.boldform-entry-note__author {
+	font-weight: 600;
+	font-size: 12px;
+	color: #1d2327;
+}
+
+.boldform-entry-note__time {
+	font-size: 11px;
+	color: #8a8f94;
+}
+
+.boldform-entry-note__delete {
+	margin-left: auto;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #b3b5b7;
+	cursor: pointer;
+	line-height: 1;
+}
+
+.boldform-entry-note__delete:hover {
+	color: #d63638;
+}
+
+.boldform-entry-note__delete .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.boldform-entry-note__body {
+	font-size: 13px;
+	line-height: 1.5;
+	color: #3c434a;
+	word-wrap: break-word;
+	overflow-wrap: anywhere;
+}
+
+.boldform-entry-notes-add .boldform-entry-note-input {
+	width: 100%;
+	margin-bottom: 8px;
+	resize: vertical;
+}
+
+.boldform-entry-notes-add .button {
+	width: 100%;
+	justify-content: center;
+	text-align: center;
+}
+
+.boldform-entry-notes-card.is-busy {
+	opacity: 0.6;
+	pointer-events: none;
+}

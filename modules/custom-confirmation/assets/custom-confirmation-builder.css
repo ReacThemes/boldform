@@ -1,0 +1,48 @@
+/**
+ * Custom Thank-You message — builder styles.
+ *
+ * The picker itself is styled by the shared assets/css/merge-tags.css. This file
+ * only covers what this module adds around Core's own editor.
+ *
+ * @package BoldForm_Ext
+ */
+
+/* Core lays the label and the slot out as a row, sized for the empty upgrade
+   teaser it renders when the paid features are absent. The real picker trigger is
+   a button, so the row has to align on the baseline the label sits on rather than
+   stretching the trigger to the label's height. */
+.boldform-ty-head {
+	align-items: center;
+}
+
+/* ── Footer: hide-empty + hint ─────────────────────────────────────────────
+   Sits under the editor, in the space Core leaves once its own upgrade hint is
+   suppressed. */
+.bf-cty-foot {
+	margin-top: 10px;
+}
+
+.bf-cty-checkbox {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	color: #475569;
+	cursor: pointer;
+}
+
+/* Core's builder sets `.boldform-setting-group input { width: 100% }`, which
+   would stretch the checkbox into a bar. */
+.bf-cty-checkbox input[type="checkbox"] {
+	width: auto;
+	min-height: 0;
+	margin: 0;
+	flex: 0 0 auto;
+}
+
+.bf-cty-hint {
+	margin: 6px 0 0;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #64748b;
+}

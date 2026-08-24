@@ -1,0 +1,221 @@
+/**
+ * BoldForm — Entry Editing inline editor.
+ *
+ * Sits in the entry-detail main column, after the read-only submitted-data
+ * list. The Edit bar shows in read mode; the form replaces the read-only list
+ * in edit mode (JS toggles visibility).
+ */
+
+.boldform-entry-edit {
+	margin-top: 0;
+}
+
+.boldform-entry-edit__bar {
+	display: flex;
+	/* Separate the Edit bar from the read-only data list above it. Lives on the
+	   bar (not the wrapper) so it collapses in edit mode, where the bar is
+	   [hidden] and the form should sit flush with the top of the column —
+	   aligned with the Details sidebar card. */
+	margin-top: 16px;
+}
+
+/* The JS toggles this bar with the [hidden] attribute when entering edit mode.
+   Re-assert display:none for that state — an author `display: flex` otherwise
+   overrides the user-agent `[hidden] { display: none }` rule and the button
+   would linger above the editable form. */
+.boldform-entry-edit__bar[hidden] {
+	display: none;
+}
+
+.boldform-entry-edit__bar .button {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Icon sizing + alignment for this screen's icon buttons.
+   Two things go wrong by default. Dashicons ship at 20px with the glyph drawn on
+   the inherited line box, so inside a wp-admin .button (line-height 38px) the
+   flex `align-items: center` only centres the icon's *box* while the glyph itself
+   renders low against the label. And wp-admin ships
+     .wp-core-ui .button .dashicons { line-height: 1.9 }
+   at specificity (0,3,0), so a plain `.card__button .dashicons` rule is only
+   (0,2,0) and loses silently. The selector below includes .wp-core-ui and the
+   block root to reach (0,4,0) and win outright rather than depend on stylesheet
+   order. Both icon buttons on this screen are kept in step. */
+.wp-core-ui .boldform-entry-edit .boldform-entry-edit__bar .button .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+	flex-shrink: 0;
+}
+
+.boldform-entry-edit__form {
+	margin-top: 4px;
+	padding: 20px;
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 8px;
+}
+
+.boldform-entry-edit__row {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 10px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.boldform-entry-edit__row:first-child {
+	padding-top: 0;
+}
+
+.boldform-entry-edit__row:last-of-type {
+	border-bottom: 0;
+}
+
+.boldform-entry-edit__label {
+	font-weight: 600;
+	font-size: 13px;
+	color: #1d2327;
+}
+
+.boldform-entry-edit__control {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.boldform-entry-edit__input {
+	width: 100%;
+	max-width: 420px;
+}
+
+.boldform-entry-edit__control input.boldform-entry-edit__input[name*="]["] {
+	max-width: 200px;
+	flex: 1 1 160px;
+}
+
+.boldform-entry-edit__control select.boldform-entry-edit__input {
+	width: 100%;
+	max-width: 420px;
+}
+
+.boldform-entry-edit__choices {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.boldform-entry-edit__choice {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	color: #3c434a;
+}
+
+.boldform-entry-edit__composite {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	width: 100%;
+}
+
+.boldform-entry-edit__composite input.boldform-entry-edit__input {
+	max-width: 200px;
+	flex: 1 1 160px;
+}
+
+.boldform-entry-edit__readonly {
+	color: #646970;
+	font-size: 13px;
+}
+
+.boldform-entry-edit__hint {
+	color: #a7aaad;
+	font-size: 12px;
+	font-style: italic;
+	margin-left: 4px;
+}
+
+.boldform-entry-edit__actions {
+	display: flex;
+	gap: 8px;
+	margin-top: 16px;
+	padding-top: 14px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.boldform-entry-edit.is-saving {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+/* ── Edit History sidebar card ─────────────────────────────────────────────── */
+
+.boldform-entry-edit-history {
+	margin-top: 20px;
+	padding: 20px;
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 8px;
+}
+
+.boldform-entry-edit-history h3 {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 14px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.boldform-entry-edit-history h3 .dashicons {
+	color: #7e8993;
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+.boldform-entry-edit-history__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.boldform-entry-edit-history__item {
+	margin: 0;
+	padding: 10px 12px;
+	background: #f6f7f7;
+	border: 1px solid #e2e4e7;
+	border-radius: 6px;
+}
+
+.boldform-entry-edit-history__meta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 2px;
+}
+
+.boldform-entry-edit-history__editor {
+	font-weight: 600;
+	font-size: 12px;
+	color: #1d2327;
+}
+
+.boldform-entry-edit-history__time {
+	font-size: 11px;
+	color: #8a8f94;
+}
+
+.boldform-entry-edit-history__fields {
+	font-size: 12px;
+	line-height: 1.5;
+	color: #3c434a;
+}

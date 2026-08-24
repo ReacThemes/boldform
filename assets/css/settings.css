@@ -1,0 +1,4346 @@
+/* ==========================================================================
+   BoldForm — Admin Screens
+   ==========================================================================
+
+   Styles for the admin chrome and list screens: topbar, settings pages,
+   forms and entries tables, entry detail, and the migrator.
+
+   TABLE OF CONTENTS
+   -----------------
+    1. Admin topbar and page chrome
+    2. Sidebar
+    3. Content area
+    4. Cards
+    5. Field rows
+    6. Radio pills
+    7. Style cards (General tab)
+    8. Checkbox switch
+    9. Captcha cards
+   10. SMTP sub-tabs
+   11. Test mail section
+   12. Submit button area
+   13. Tools tab
+   14. Responsive
+   15. View filter tabs
+   16. Table card wrapper
+   17. Enhanced table
+   18. Bulk bar redesign
+   19. Bulk-bar dropdown
+   20. Forms table
+   21. Legacy empty state
+   22. Pagination
+   23. Entry data
+   24. List-page action notice (modern alert)
+   25. Entries filters
+   26. Entries list
+   27. Entry detail meta sidebar
+   28. Entry detail page
+   29. Small-screen overflow guard
+   30. Hero
+   31. Buy button
+   32. Hero reassurance row
+   33. Comparison table
+   34. Export upgrade teaser (Entries screen, Core only)
+   35. Migrator empty state (no supported source active)
+   36. Utility classes (replacing former inline style attributes)
+
+   Every numbered entry above corresponds to a section banner of the same
+   number and name, marking where that section opens in the file below.
+   ========================================================================== */
+/* ── 1. Admin topbar and page chrome ─────────────────────────────────────────── */
+/* BoldForm — Admin Topbar */
+#wpcontent {
+	padding-left: 0;
+}
+
+.wrap {
+	margin-top: 0;
+	margin-right: 0;
+	padding: 20px;
+}
+
+/* The notice-relocation marker (wp-admin/js/common.js) must contribute zero space so the
+   gap above the notice/header is exactly .wrap's padding — in both states (notice shown or
+   dismissed). admin-notice.css repeats this for when it loads; this copy covers the
+   dismissed state where admin-notice.css is not enqueued. */
+.wp-header-end {
+	margin: 0;
+	border: 0;
+	height: 0;
+	visibility: hidden;
+}
+
+.boldform-admin-topbar {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px 20px;
+	margin: -1px 0 0;
+	padding: 10px 24px;
+	background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+	min-height: 56px;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+	position: relative;
+	box-sizing: border-box;
+	z-index: 10;
+}
+
+.boldform-admin-topbar__brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	color: #fff;
+	flex-shrink: 0;
+	padding-right: 20px;
+	margin-right: 4px;
+	border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.boldform-admin-topbar__brand > .dashicons {
+	width: 24px;
+	height: 24px;
+	font-size: 24px;
+	line-height: 24px;
+	color: #60a5fa;
+	filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.4));
+}
+
+.boldform-admin-topbar__name {
+	font-size: 15px;
+	font-weight: 800;
+	letter-spacing: 0.03em;
+	background: linear-gradient(135deg, #fff 0%, #93c5fd 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+.boldform-admin-topbar__version {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: rgba(96, 165, 250, 0.15);
+	border: 1px solid rgba(96, 165, 250, 0.2);
+	font-size: 10px;
+	font-weight: 700;
+	color: #93c5fd;
+	letter-spacing: 0.03em;
+}
+
+.boldform-admin-topbar__nav {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 4px;
+	flex: 1;
+	min-width: 0;
+}
+
+.boldform-admin-topbar__link {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 8px 14px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #94a3b8;
+	text-decoration: none;
+	border-radius: 8px;
+	transition: all 0.18s ease;
+}
+
+.boldform-admin-topbar__link:hover {
+	color: #e2e8f0;
+	background: rgba(255, 255, 255, 0.06);
+}
+
+.boldform-admin-topbar__link:focus {
+	color: #e2e8f0;
+	outline: none;
+}
+
+.boldform-admin-topbar__link.is-active {
+	color: #fff;
+	background: rgba(96, 165, 250, 0.15);
+	box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.2);
+}
+
+.boldform-admin-topbar__link .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 16px;
+	opacity: 0.7;
+	transition: opacity 0.18s ease;
+}
+
+.boldform-admin-topbar__link:hover .dashicons,
+.boldform-admin-topbar__link.is-active .dashicons {
+	opacity: 1;
+}
+
+/* Nav item with a hover dropdown (e.g. Documentation) */
+.boldform-admin-topbar__item--has-children {
+	position: relative;
+	display: inline-flex;
+}
+
+.boldform-admin-topbar__caret {
+	width: 14px !important;
+	height: 14px !important;
+	font-size: 14px !important;
+	line-height: 14px !important;
+	margin-left: -2px;
+	opacity: 0.6;
+	transition: transform 0.18s ease;
+}
+
+.boldform-admin-topbar__item--has-children:hover .boldform-admin-topbar__caret,
+.boldform-admin-topbar__item--has-children:focus-within .boldform-admin-topbar__caret {
+	transform: rotate(180deg);
+	opacity: 1;
+}
+
+.boldform-admin-topbar__dropdown {
+	position: absolute;
+	top: calc(100% + 6px);
+	left: 0;
+	min-width: 210px;
+	padding: 6px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	background: #1e293b;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 10px;
+	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-4px);
+	transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+	z-index: 100;
+}
+
+.boldform-admin-topbar__item--has-children:hover .boldform-admin-topbar__dropdown,
+.boldform-admin-topbar__item--has-children:focus-within .boldform-admin-topbar__dropdown {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+.boldform-admin-topbar__dropdown-link {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 9px 12px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #cbd5e1;
+	text-decoration: none;
+	border-radius: 7px;
+	white-space: nowrap;
+	transition: color 0.15s ease, background 0.15s ease;
+}
+
+.boldform-admin-topbar__dropdown-link:hover,
+.boldform-admin-topbar__dropdown-link:focus {
+	color: #fff;
+	background: rgba(96, 165, 250, 0.15);
+	outline: none;
+}
+
+.boldform-admin-topbar__dropdown-link .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 16px;
+	opacity: 0.75;
+}
+
+/* Upgrade-to-Extended call-to-action — lives in the page-title header, pushed flush
+   right (margin-left:auto). A clean, flat solid-blue pill (no gradient, no icon)
+   in the spirit of FormGent/FluentCRM's upgrade buttons, in a vivid royal blue so
+   it reads as premium and stays distinct from the muted "Add New" (#2271b1).
+   Core-only: not rendered when BoldForm is active. */
+.boldform-header-upgrade {
+	display: inline-flex;
+	align-items: center;
+	flex-shrink: 0;
+	margin-left: auto;
+	padding: 12px 20px;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1;
+	color: #fff;
+	text-decoration: none;
+	white-space: nowrap;
+	border-radius: 8px;
+	background: #2563eb;
+	box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+	transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.boldform-header-upgrade:hover,
+.boldform-header-upgrade:focus {
+	color: #fff;
+	background: #1d4ed8;
+	box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+}
+
+.boldform-header-upgrade:focus {
+	outline: none;
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(37, 99, 235, 0.5);
+}
+
+@media screen and (max-width: 782px) {
+	.boldform-admin-topbar {
+		flex-wrap: wrap;
+		padding: 10px 12px;
+		gap: 8px;
+		/* WP's `.auto-fold #wpcontent` adds `padding-left:10px` at this breakpoint,
+		   which would inset the bar 10px from the left and break its full-bleed
+		   alignment with the admin toolbar. Pull it back so it stays flush. */
+		margin-left: -10px;
+	}
+
+	.boldform-admin-topbar__brand {
+		border-right: 0;
+		padding-right: 0;
+		margin-right: 0;
+		width: 100%;
+		justify-content: flex-start;
+	}
+
+	/* Single-line horizontally-scrollable nav instead of an awkward multi-row
+	   wrap. The scrollbar is hidden but swipe/trackpad scrolling still works. */
+	.boldform-admin-topbar__nav {
+		flex-wrap: nowrap;
+		gap: 4px;
+		width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		padding-bottom: 2px;
+		-ms-overflow-style: none;
+	}
+
+	.boldform-admin-topbar__nav::-webkit-scrollbar {
+		display: none;
+	}
+
+	.boldform-admin-topbar__link {
+		padding: 7px 11px;
+		font-size: 12px;
+		flex-shrink: 0;
+		white-space: nowrap;
+	}
+}
+
+/* On the very narrowest viewports (admin sidebar collapsed / phones) tighten
+   the brand block so it never pushes the version pill out of view. */
+@media screen and (max-width: 480px) {
+	.boldform-admin-topbar__name {
+		font-size: 14px;
+	}
+
+	.boldform-admin-topbar__link .dashicons {
+		display: none;
+	}
+
+	.boldform-admin-topbar__link {
+		gap: 0;
+		padding: 7px 10px;
+	}
+}
+
+
+/* BoldForm — Settings Page */
+
+.boldform-settings-wrap {
+	margin: 20px 0;
+	display: grid;
+	grid-template-columns: 220px 1fr;
+	gap: 0;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* ── 2. Sidebar ── */
+.boldform-settings-sidebar {
+	background: #f8f9fa;
+	border-right: 1px solid #e2e4e7;
+	padding: 24px 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.boldform-settings-sidebar .boldform-nav-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 11px 20px;
+	color: #50575e;
+	text-decoration: none;
+	font-size: 13.5px;
+	font-weight: 500;
+	border-left: 3px solid transparent;
+	transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.boldform-settings-sidebar .boldform-nav-item:hover {
+	background: #f0f0f1;
+	color: #1d2327;
+}
+
+.boldform-settings-sidebar .boldform-nav-item.is-active {
+	background: #fff;
+	color: #2271b1;
+	border-left-color: #2271b1;
+	font-weight: 600;
+}
+
+.boldform-settings-sidebar .boldform-nav-item .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	line-height: 18px;
+	opacity: 0.65;
+}
+
+/*
+ * The sparkle marking the AI tab. Sized to match the dashicons beside it but a
+ * touch larger, because a star's thin arms carry less ink than a solid glyph
+ * and matching by number leaves it looking smaller than its neighbours.
+ *
+ * It keeps its own colour rather than taking the nav's, so it stays legible as
+ * the mark for this feature whether the tab is active or not — which is also
+ * why it is exempt from the 0.65 dimming above.
+ */
+.boldform-settings-sidebar .boldform-nav-item .boldform-ai-spark {
+	flex: 0 0 auto;
+	width: 20px;
+	height: 20px;
+}
+
+.boldform-settings-sidebar .boldform-nav-item.is-active .dashicons {
+	opacity: 1;
+}
+
+/* ── 3. Content area ── */
+.boldform-settings-content {
+	padding: 32px 36px;
+	min-height: 480px;
+}
+
+.boldform-settings-content h2 {
+	font-size: 18px;
+	font-weight: 600;
+	color: #1d2327;
+	margin: 0 0 4px;
+	padding: 0;
+	line-height: 1.4;
+}
+
+.boldform-settings-content .boldform-tab-description {
+	color: #646970;
+	font-size: 13px;
+	margin: 0 0 24px;
+}
+
+/* ── 4. Cards ── */
+.boldform-card {
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 8px;
+	padding: 24px;
+	margin-bottom: 20px;
+}
+
+.boldform-card--flush {
+	padding: 0;
+}
+
+.boldform-card h3 {
+	font-size: 14px;
+	font-weight: 600;
+	color: #1d2327;
+	margin: 0 0 16px;
+	padding: 0 0 14px;
+	border-bottom: 1px solid #e9e9ed;
+}
+
+/* When an intro paragraph follows the title, the title hugs it and the
+   separator moves below the paragraph instead (so the whole header block —
+   title + intro — sits above one divider). */
+.boldform-card h3:has(+ .boldform-tab-description) {
+	margin-bottom: 6px;
+	padding-bottom: 0;
+	border-bottom: none;
+}
+
+.boldform-card > .boldform-tab-description {
+	margin: 0 0 16px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid #e9e9ed;
+}
+
+/* ── 5. Field rows ── */
+.boldform-field-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+	padding: 14px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+/*
+ * An author `display` beats the user-agent `[hidden] { display: none }` rule
+ * whatever the specificity, so a row marked hidden stays on screen unless the
+ * rule is restated here. The AI settings shipped every provider's key field at
+ * once because of this. Written against the row rather than any one feature, so
+ * the next row to use the attribute does not have to rediscover it — the same
+ * guard the captcha panels and the select menu already carry.
+ */
+.boldform-field-row[hidden] {
+	display: none;
+}
+
+.boldform-field-row:first-child {
+	padding-top: 0;
+}
+
+.boldform-field-row:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+.boldform-field-label {
+	flex: 0 0 180px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #1d2327;
+	padding-top: 7px;
+}
+
+.boldform-field-label label {
+	font-weight: 600;
+}
+
+.boldform-field-control {
+	flex: 1;
+	min-width: 0;
+}
+
+.boldform-field-control input[type="text"],
+.boldform-field-control input[type="email"],
+.boldform-field-control input[type="password"],
+.boldform-field-control input[type="number"],
+.boldform-field-control input[type="url"],
+.boldform-field-control textarea {
+	width: 100%;
+	max-width: 400px;
+	padding: 8px 12px;
+	border: 1px solid #d0d5dd;
+	border-radius: 6px;
+	font-size: 13px;
+	color: #1d2327;
+	background: #fff;
+	transition: border-color 0.15s, box-shadow 0.15s;
+	box-sizing: border-box;
+}
+
+.boldform-field-control input[type="number"] {
+	max-width: 120px;
+}
+
+.boldform-field-control input:focus,
+.boldform-field-control textarea:focus {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	outline: none;
+}
+
+.boldform-field-control .description {
+	margin-top: 6px;
+	font-size: 12.5px;
+	color: #646970;
+}
+
+/* ── 6. Radio pills ── */
+.boldform-radio-group {
+	display: inline-flex;
+	gap: 0;
+	border: 1px solid #d0d5dd;
+	border-radius: 6px;
+	overflow: hidden;
+}
+
+.boldform-radio-group label {
+	display: flex;
+	align-items: center;
+	gap: 0;
+	padding: 7px 16px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #50575e;
+	cursor: pointer;
+	background: #fff;
+	border-right: 1px solid #d0d5dd;
+	transition: background 0.15s, color 0.15s;
+	user-select: none;
+}
+
+.boldform-radio-group label:last-child {
+	border-right: none;
+}
+
+.boldform-radio-group label:hover {
+	background: #f6f7f7;
+}
+
+.boldform-radio-group input[type="radio"] {
+	display: none;
+}
+
+.boldform-radio-group input[type="radio"]:checked + span {
+	color: #fff;
+}
+
+.boldform-radio-group label:has(input:checked) {
+	background: #2271b1;
+	color: #fff;
+}
+
+/* ── 7. Style cards (General tab) ── */
+.boldform-style-option {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px 16px;
+	border: 1px solid #e2e4e7;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+	margin-bottom: 10px;
+}
+
+.boldform-style-option:last-child {
+	margin-bottom: 0;
+}
+
+.boldform-style-option:hover {
+	border-color: #2271b1;
+}
+
+.boldform-style-option.is-selected {
+	border-color: #2271b1;
+	background: #f0f6fc;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.boldform-style-option input[type="radio"] {
+	margin-top: 2px;
+	flex-shrink: 0;
+}
+
+.boldform-style-option strong {
+	display: block;
+	font-size: 13px;
+	color: #1d2327;
+	margin-bottom: 2px;
+}
+
+.boldform-style-option span {
+	font-size: 12.5px;
+	color: #646970;
+}
+
+/* ── 8. Checkbox switch ── */
+.boldform-toggle {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	cursor: pointer;
+}
+
+.boldform-toggle input[type="checkbox"] {
+	width: 36px;
+	height: 20px;
+	appearance: none;
+	-webkit-appearance: none;
+	background: #c3c4c7;
+	border-radius: 10px;
+	position: relative;
+	cursor: pointer;
+	transition: background 0.2s;
+	flex-shrink: 0;
+	margin: 0;
+	border: none;
+	outline: none;
+}
+
+.boldform-toggle input[type="checkbox"]::before {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 16px;
+	height: 16px;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform 0.2s;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.boldform-toggle input[type="checkbox"]:checked {
+	background: #2271b1;
+}
+
+.boldform-toggle input[type="checkbox"]:checked::before {
+	top: 4px;
+	transform: translateX(18px);
+}
+
+.boldform-toggle span {
+	font-size: 13px;
+	color: #50575e;
+}
+
+/* ── 9. Captcha cards ── */
+.boldform-captcha-provider-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 12px;
+}
+
+.boldform-captcha-card {
+	position: relative;
+	display: block;
+	border: 1px solid #e2e4e7;
+	border-radius: 8px;
+	background: #fff;
+	padding: 16px;
+	cursor: pointer;
+	transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.boldform-captcha-card:hover {
+	border-color: #2271b1;
+}
+
+.boldform-captcha-card input {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+}
+
+.boldform-captcha-card__title {
+	display: block;
+	font-size: 13.5px;
+	font-weight: 600;
+	margin: 0 0 4px;
+	color: #1d2327;
+}
+
+.boldform-captcha-card__description {
+	display: block;
+	font-size: 12.5px;
+	color: #646970;
+}
+
+.boldform-captcha-card.is-selected {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	background: #f0f6fc;
+}
+
+.boldform-captcha-panel {
+	margin-top: 16px;
+}
+
+.boldform-captcha-panel[hidden] {
+	display: none;
+}
+
+/* ── 10. SMTP sub-tabs ── */
+.boldform-smtp-subtabs {
+	display: flex;
+	gap: 0;
+	margin: 0 0 24px;
+	border-bottom: 2px solid #e2e4e7;
+}
+
+.boldform-smtp-subtabs a {
+	display: inline-block;
+	padding: 10px 18px;
+	text-decoration: none;
+	color: #50575e;
+	font-weight: 500;
+	font-size: 13.5px;
+	border-bottom: 2px solid transparent;
+	margin-bottom: -2px;
+	transition: color 0.15s, border-color 0.15s;
+}
+
+.boldform-smtp-subtabs a:hover {
+	color: #1d2327;
+}
+
+.boldform-smtp-subtabs a.active {
+	color: #2271b1;
+	border-bottom-color: #2271b1;
+	font-weight: 600;
+}
+
+/* ── 11. Test mail section ── */
+.boldform-test-mail-card {
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 8px;
+	padding: 28px;
+}
+
+.boldform-test-mail-card h3 {
+	font-size: 15px;
+	font-weight: 600;
+	color: #1d2327;
+	margin: 0 0 20px;
+}
+
+.boldform-test-mail-result {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.boldform-test-mail-result:empty {
+	display: none;
+}
+
+/* ── 12. Submit button area ── */
+.boldform-submit-area {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding-top: 8px;
+}
+
+.boldform-submit-area .button-primary {
+	padding: 6px 24px;
+	height: auto;
+	font-size: 13px;
+	border-radius: 6px;
+}
+
+/* ── 13. Tools tab ── */
+.boldform-card--spaced {
+	margin-top: 20px;
+}
+
+.boldform-card--success {
+	background: #ecfdf3;
+	border-color: #a3e4b8;
+	margin-top: 20px;
+}
+
+.boldform-card--success p {
+	margin: 0;
+	color: #166534;
+}
+
+.boldform-radio-list label {
+	display: block;
+	margin-bottom: 6px;
+}
+
+.boldform-radio-list label:last-child {
+	margin-bottom: 0;
+}
+
+#boldform-smtp-auth-fields .boldform-field-row:first-child {
+	padding-top: 14px;
+}
+
+/* ── 14. Responsive ── */
+@media screen and (max-width: 860px) {
+	.boldform-settings-wrap {
+		grid-template-columns: 1fr;
+	}
+
+	.boldform-settings-sidebar {
+		flex-direction: row;
+		border-right: none;
+		border-bottom: 1px solid #e2e4e7;
+		padding: 0;
+		overflow-x: auto;
+	}
+
+	.boldform-settings-sidebar .boldform-nav-item {
+		border-left: none;
+		border-bottom: 3px solid transparent;
+		white-space: nowrap;
+		padding: 12px 16px;
+	}
+
+	.boldform-settings-sidebar .boldform-nav-item.is-active {
+		border-bottom-color: #2271b1;
+	}
+
+	.boldform-settings-content {
+		padding: 24px 20px;
+	}
+
+	.boldform-field-row {
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.boldform-field-label {
+		flex: none;
+		padding-top: 0;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.boldform-radio-list label input[type=radio] {
+		height: 1rem;
+		width: 1rem;
+	}
+	.boldform-radio-list label input[type=radio]:checked:before {
+		height: .5rem;
+		width: .5rem;
+		margin: 0;
+	}
+	.boldform-toggle input[type="checkbox"]::before {
+		margin: 0;
+	}
+}
+
+/* ─────────────────────────────────────────
+   Forms List & Entries Pages
+   ───────────────────────────────────────── */
+
+.boldform-page-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 20px;
+}
+
+.boldform-page-header h1 {
+	font-size: 22px;
+	font-weight: 600;
+	color: #1d2327;
+	margin: 0;
+	padding: 0;
+}
+
+.boldform-page-header .boldform-btn-add {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 10px 20px;
+	background: #2271b1;
+	color: #fff;
+	border: none;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-decoration: none;
+	cursor: pointer;
+	box-shadow: 0 1px 2px rgba(34, 113, 177, 0.3);
+	transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.boldform-page-header .boldform-btn-add:hover,
+.boldform-page-header .boldform-btn-add:focus {
+	background: #135e96;
+	color: #fff;
+	box-shadow: 0 4px 12px rgba(34, 113, 177, 0.35);
+	transform: translateY(-1px);
+}
+
+.boldform-page-header .boldform-btn-add:active {
+	transform: translateY(0);
+	box-shadow: 0 1px 2px rgba(34, 113, 177, 0.3);
+}
+
+.boldform-page-header .boldform-btn-add:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(34, 113, 177, 0.35);
+}
+
+.boldform-page-header .boldform-btn-add .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	line-height: 16px;
+}
+
+/* ── 15. View filter tabs ── */
+/* Forms page tabs */
+.boldform-forms-tabs {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	margin-bottom: 16px;
+	padding: 5px;
+	background: #f1f5f9;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+}
+
+.boldform-forms-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 16px;
+	border: 0;
+	border-radius: 8px;
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: #475569;
+	text-decoration: none;
+	background: transparent;
+	transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.boldform-forms-tab:hover {
+	background: rgba(255, 255, 255, 0.7);
+	color: #1e293b;
+}
+
+.boldform-forms-tab:focus {
+	outline: none;
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(34, 113, 177, 0.35);
+}
+
+.boldform-forms-tab.is-active {
+	background: #fff;
+	color: #2271b1;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12), 0 1px 1px rgba(15, 23, 42, 0.04);
+}
+
+.boldform-forms-tab.is-active:hover {
+	background: #fff;
+}
+
+.boldform-forms-tab__count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 20px;
+	height: 18px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: #e2e8f0;
+	color: #475569;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.boldform-forms-tab.is-active .boldform-forms-tab__count {
+	background: rgba(34, 113, 177, 0.12);
+	color: #2271b1;
+}
+
+/* ── 16. Table card wrapper ── */
+.boldform-table-card {
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 8px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.boldform-table-card .boldform-bulk-bar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px;
+	background: #f8f9fa;
+	border-bottom: 1px solid #e2e4e7;
+}
+
+/* Selects in the bulk bar are styled by the unified WP-native rule below
+   (.boldform-bulk-action-wrap select, .boldform-filter-form select).
+   A generic select rule here would out-specify and break that caret. */
+
+.boldform-table-card .boldform-bulk-bar .button {
+	padding: 4px 14px;
+	border-radius: 4px;
+	font-size: 12.5px;
+}
+
+/* ── 17. Enhanced table ── */
+/* Wrap the table itself in a horizontal scroll region so a wide multi-column
+   table never breaks the page layout on narrow screens — the bulk bar and the
+   card chrome stay put while only the table scrolls. */
+/* The card clips its own content so a wide table (min-width below) can NEVER
+   spill past the card and create document-level horizontal scroll / a dead gap
+   on the right — only the inner scroll region scrolls. min-width:0 lets the card
+   shrink below its table's intrinsic width inside any flex/grid ancestor. */
+.boldform-table-card {
+	overflow: hidden;
+	min-width: 0;
+}
+
+.boldform-table-card .boldform-table-scroll {
+	width: 100%;
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+/* The row-actions dropdown is absolutely positioned and drops below/left of its
+   button, so the card's overflow:hidden (rounded corners + narrow-screen spill
+   guard) and the scroll wrapper's overflow-x:auto were clipping it. Lift both
+   clips ONLY while a menu is open (:has()), so the rounded corners and
+   horizontal scrolling are untouched in every other state. */
+.boldform-table-card:has(.boldform-form-actions-dd.is-open) {
+	overflow: visible;
+}
+
+.boldform-table-card:has(.boldform-form-actions-dd.is-open) .boldform-table-scroll {
+	overflow: visible;
+}
+
+.boldform-table-card table.widefat {
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	margin: 0;
+}
+
+/* Keep columns legible while scrolling rather than crushing them. */
+@media screen and (max-width: 782px) {
+	.boldform-table-card .boldform-table-scroll table.widefat,
+	.boldform-table-card .boldform-table-scroll .boldform-forms-table {
+		min-width: 640px;
+	}
+}
+
+.boldform-table-card table.widefat thead th,
+.boldform-table-card table.widefat thead td {
+	background: #f8f9fa;
+	border-bottom: 1px solid #e2e4e7;
+	font-size: 11px;
+	font-weight: 700;
+	color: #667085;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	padding: 10px 14px;
+}
+
+.boldform-table-card table.widefat tbody td,
+.boldform-table-card table.widefat tbody th {
+	padding: 14px;
+	vertical-align: middle;
+	border-bottom: 1px solid #f0f0f1;
+	font-size: 13px;
+	color: #344054;
+}
+
+/* Belt-and-suspenders: force clean white rows so the table reads like the
+   Forms table even if the WP `striped` zebra class is present. */
+.boldform-table-card table.widefat.striped > tbody > tr,
+.boldform-table-card table.widefat tbody tr:nth-child(odd),
+.boldform-table-card table.widefat tbody tr:nth-child(even) {
+	background: #fff;
+}
+
+.boldform-table-card table.widefat tbody tr:last-child td,
+.boldform-table-card table.widefat tbody tr:last-child th {
+	border-bottom: none;
+}
+
+.boldform-table-card table.widefat tbody tr:hover td,
+.boldform-table-card table.widefat tbody tr:hover th {
+	background: #f9fafb;
+}
+
+.boldform-table-card table.widefat tbody td strong a {
+	color: #1d2327;
+	text-decoration: none;
+	font-size: 13.5px;
+}
+
+.boldform-table-card table.widefat tbody td strong a:hover {
+	color: #2271b1;
+}
+
+.boldform-table-card table.widefat tbody td code {
+	background: #f0f0f1;
+	padding: 3px 8px;
+	border-radius: 4px;
+	font-size: 12px;
+	color: #50575e;
+}
+
+.boldform-table-card table.widefat .row-actions {
+	padding-top: 4px;
+}
+
+.boldform-table-card table.widefat .row-actions a {
+	font-size: 12.5px;
+}
+
+/* ── 18. Bulk bar redesign ── */
+.boldform-bulk-bar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 16px;
+	background: #f8f9fa;
+	border-bottom: 1px solid #e2e4e7;
+}
+
+.boldform-bulk-check {
+	width: 18px;
+	height: 18px;
+	cursor: pointer;
+	accent-color: #2271b1;
+}
+
+.boldform-bulk-action-wrap {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.boldform-filter-form {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.boldform-bulk-action-wrap select,
+.boldform-filter-form select {
+	height: 36px;
+	min-height: 36px;
+	padding: 0 30px 0 12px;
+	border: 1px solid #8c8f94;
+	border-radius: 8px;
+	background: #fff;
+	font-size: 13px;
+	color: #2c3338;
+	-webkit-appearance: none;
+	appearance: none;
+	/* The SVG is arrow-down-alt2 from Dashicons — the WordPress-native select caret. */
+	background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%2350575e%22%2F%3E%3C%2Fsvg%3E");
+	background-repeat: no-repeat;
+	background-position: right 8px center;
+	background-size: 16px 16px;
+	cursor: pointer;
+}
+
+.boldform-bulk-action-wrap select:hover,
+.boldform-filter-form select:hover {
+	border-color: #1e1e1e;
+}
+
+.boldform-bulk-action-wrap select:focus,
+.boldform-filter-form select:focus {
+	outline: 2px solid transparent;
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+/* ── 19. Bulk-bar dropdown ───────────────────────────────────────────────────
+   A native <select> draws its option list as an operating-system menu — on
+   macOS a floating panel with its own font, radius and blue pill highlight,
+   rendered outside the page where no CSS can reach it. Everything below is the
+   replacement built by assets/js/admin-select.js.
+
+   The rules above still matter: with no JS the plain <select> is what shows,
+   and it must stay styled. Nothing here overrides them. */
+.boldform-select {
+	position: relative;
+	display: inline-flex;
+	max-width: 100%;
+	/* Set inline by the JS from the native control's measured height, so the
+	   toggle is exactly as tall as the select it replaced — the bulk bars on
+	   the forms list and the entries screen use different heights. */
+	--boldform-select-h: 36px;
+}
+
+/* Kept in the DOM and still the thing that submits: it holds the name, the id,
+   the `form` attribute and the value. Clipped rather than display:none so the
+   element keeps a box the browser is willing to measure. */
+.boldform-select .boldform-select__native {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	border: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.boldform-select__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	height: var(--boldform-select-h);
+	padding: 0 12px;
+	border: 1px solid #d0d5dd;
+	border-radius: 8px;
+	background: #fff;
+	color: #344054;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+	text-align: left;
+	cursor: pointer;
+	transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.boldform-select__toggle:hover {
+	border-color: #98a2b3;
+}
+
+.boldform-select__toggle:focus-visible,
+.boldform-select.is-open .boldform-select__toggle {
+	outline: none;
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.boldform-select__toggle:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* The prompt option ("Bulk Actions", "All Status") is not a choice yet, so it
+   is not shown as one. */
+.boldform-select__toggle.is-placeholder .boldform-select__label {
+	color: #667085;
+	font-weight: 400;
+}
+
+.boldform-select__label {
+	flex: 1 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* arrow-down-alt2 from Dashicons — the same caret the native control used. */
+.boldform-select__caret {
+	flex: 0 0 16px;
+	height: 16px;
+	background: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%2350575e%22%2F%3E%3C%2Fsvg%3E") no-repeat center / 16px 16px;
+	transition: transform 0.14s ease;
+}
+
+.boldform-select.is-open .boldform-select__caret {
+	transform: rotate(180deg);
+}
+
+.boldform-select__menu {
+	position: absolute;
+	z-index: 120;
+	top: calc(100% + 6px);
+	left: 0;
+	min-width: 100%;
+	max-height: 280px;
+	margin: 0;
+	padding: 6px;
+	overflow-y: auto;
+	list-style: none;
+	border: 1px solid #d0d5dd;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+}
+
+/* [hidden] loses to the display above in the cascade, so it is restated. */
+.boldform-select__menu[hidden] {
+	display: none;
+}
+
+.boldform-select__menu:focus {
+	outline: none;
+}
+
+/* <optgroup>. The wrapper is what bounds the sticky label: scoped to its own
+   group, each label is pushed out by the next one instead of every label in the
+   list piling up at the same offset. */
+.boldform-select__groupwrap {
+	display: block;
+	margin: 0;
+}
+
+.boldform-select__grouplist {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* The label is a caption, not a row — it is deliberately not styled like
+   something you could click, because it is not an option and cannot be chosen.
+   Sticky so the group you have scrolled into stays named. */
+.boldform-select__group {
+	position: sticky;
+	top: -6px;
+	z-index: 1;
+	display: block;
+	margin: 6px 0 2px;
+	padding: 4px 10px;
+	background: #fff;
+	color: #667085;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.boldform-select__groupwrap:first-child .boldform-select__group {
+	margin-top: 0;
+}
+
+.boldform-select__option {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 8px 10px;
+	border-radius: 6px;
+	color: #344054;
+	font-size: 13px;
+	line-height: 1.3;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+/* A fixed-width slot for the tick, always present. Revealing it only on the
+   selected row would shift every label sideways as the selection moved. */
+.boldform-select__option::before {
+	content: "";
+	flex: 0 0 14px;
+	height: 14px;
+	background: no-repeat center / 14px 14px;
+}
+
+.boldform-select__option.is-selected {
+	color: #2271b1;
+	font-weight: 600;
+}
+
+.boldform-select__option.is-selected::before {
+	background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M15.6%205.3l1.4%201.4L8%2015.7l-5-5%201.4-1.4L8%2012.9z%22%20fill%3D%22%232271b1%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* One highlight, driven by the keyboard and by the pointer alike, so arrowing
+   down and moving the mouse never disagree about where you are. */
+.boldform-select__option.is-active {
+	background: #f2f4f7;
+}
+
+.boldform-select__option.is-disabled {
+	color: #98a2b3;
+	cursor: not-allowed;
+}
+
+.boldform-select__option.is-disabled.is-active {
+	background: transparent;
+}
+
+/* The card clips its own content (rounded corners + the narrow-screen spill
+   guard), which would cut the menu off. Lifted only while a menu is open, the
+   same way the row-actions dropdown does it above. */
+.boldform-table-card:has(.boldform-select.is-open) {
+	overflow: visible;
+}
+
+.boldform-bulk-apply {
+	height: 36px;
+	padding: 0 16px;
+	border: 1px solid #2271b1;
+	border-radius: 8px;
+	background: #f6f7f7;
+	color: #2271b1;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1;
+	cursor: pointer;
+	transition: all 0.14s ease;
+}
+
+.boldform-bulk-apply:hover {
+	background: #f0f6fc;
+	border-color: #0a4b78;
+	color: #0a4b78;
+}
+
+.boldform-bulk-apply:focus {
+	outline: 2px solid transparent;
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.boldform-search-form {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-left: auto;
+}
+
+/* WP core's wp-admin/css/forms.css styles input[type="search"] directly
+   (element + attribute selector, specificity 0,1,1), which beats a bare
+   single-class selector (0,1,0) — that's what was overriding our height/
+   border/border-radius/padding. Match core's own selector shape so ours
+   wins deterministically regardless of stylesheet load order. */
+input[type="search"].boldform-search-input {
+	height: 36px;
+	min-height: 36px;
+	width: 220px;
+	max-width: 100%;
+	padding: 0 12px;
+	border: 1px solid #8c8f94;
+	border-radius: 8px;
+	background: #fff;
+	font-size: 13px;
+	color: #2c3338;
+	box-sizing: border-box;
+	/* Chrome/Safari draw a native "searchfield" appearance for type="search" with
+	   its own rounded frame underneath any author-supplied border/border-radius —
+	   without resetting it the two frames render as a visible double border and
+	   the custom radius never actually applies. */
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+input[type="search"].boldform-search-input::-webkit-search-cancel-button,
+input[type="search"].boldform-search-input::-webkit-search-decoration {
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+input[type="search"].boldform-search-input:hover {
+	border-color: #1e1e1e;
+}
+
+input[type="search"].boldform-search-input:focus {
+	outline: 2px solid transparent;
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+/* ── 20. Forms table ── */
+.boldform-forms-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.boldform-forms-table thead th {
+	padding: 10px 14px;
+	background: #f8f9fa;
+	border-bottom: 1px solid #e2e4e7;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: #667085;
+	text-align: left;
+}
+
+/* Sortable column headers (WordPress-style click-to-sort) */
+.boldform-forms-table thead th.boldform-sortable {
+	padding: 0;
+}
+
+.boldform-forms-table thead th.boldform-sortable .boldform-sort-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	padding: 10px 14px;
+	color: inherit;
+	text-decoration: none;
+	cursor: pointer;
+	font: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+}
+
+.boldform-forms-table thead th.boldform-sortable .boldform-sort-link:hover,
+.boldform-forms-table thead th.boldform-sortable.is-sorted .boldform-sort-link {
+	color: #1d2939;
+}
+
+/* Stacked up/down sort arrows — copied from WordPress core (Dashicons \f142/\f140). */
+.boldform-forms-table thead th.boldform-sortable .boldform-sort-indicators {
+	display: grid;
+	flex: 0 0 auto;
+}
+
+.boldform-forms-table thead th.boldform-sortable .boldform-sort-indicator {
+	display: block;
+	width: 10px;
+	height: 4px;
+	margin-top: 4px;
+	margin-left: 4px;
+}
+
+.boldform-forms-table thead th.boldform-sortable .boldform-sort-indicator:before {
+	font: normal 20px/0.5 dashicons;
+	display: inline-block;
+	padding: 0;
+	position: relative;
+	top: -4px;
+	left: -8px;
+	vertical-align: top;
+	color: #a7aaad;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.boldform-forms-table thead th.boldform-sortable .boldform-sort-asc:before {
+	content: "\f142";
+}
+
+.boldform-forms-table thead th.boldform-sortable .boldform-sort-desc:before {
+	content: "\f140";
+}
+
+.boldform-forms-table thead th.boldform-sortable.is-sorted-asc .boldform-sort-asc:before,
+.boldform-forms-table thead th.boldform-sortable.is-sorted-desc .boldform-sort-desc:before {
+	color: #1d2327;
+}
+
+.boldform-forms-table tbody td {
+	padding: 14px;
+	border-bottom: 1px solid #f0f0f1;
+	vertical-align: middle;
+	font-size: 13px;
+	color: #344054;
+}
+
+.boldform-forms-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.boldform-forms-table tbody tr:hover td {
+	background: #f9fafb;
+}
+
+.boldform-col-cb { width: 32px; }
+.boldform-col-shortcode { width: 210px; }
+.boldform-col-entries { width: 80px; text-align: center; }
+.boldform-col-status { width: 120px; }
+.boldform-col-date { width: 110px; }
+.boldform-col-actions { width: 90px; text-align: center; white-space: nowrap; }
+
+.boldform-col-cb input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	accent-color: #2271b1;
+	vertical-align: middle;
+	cursor: pointer;
+}
+
+.boldform-forms-table thead .boldform-col-cb,
+.boldform-forms-table tbody .boldform-col-cb {
+	padding-left: 14px;
+	padding-right: 0;
+	vertical-align: baseline;
+}
+
+/* Title */
+.boldform-form-title-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.boldform-form-title-link {
+	font-size: 14px;
+	font-weight: 600;
+	color: #1d2327;
+	text-decoration: none;
+}
+
+.boldform-form-title-link:hover {
+	color: #2271b1;
+}
+
+.boldform-form-meta {
+	font-size: 12px;
+	color: #98a2b3;
+}
+
+.boldform-form-row-actions {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding-top: 4px;
+	opacity: 0;
+	transition: opacity 0.14s ease;
+}
+
+.boldform-forms-table tbody tr:hover .boldform-form-row-actions {
+	opacity: 1;
+}
+
+.boldform-form-row-actions a {
+	font-size: 12px;
+	color: #2271b1;
+	text-decoration: none;
+}
+
+.boldform-form-row-actions a:hover {
+	color: #135e96;
+}
+
+.boldform-form-row-actions .boldform-action-danger {
+	color: #d63638;
+}
+
+.boldform-form-row-actions .boldform-action-danger:hover {
+	color: #a02021;
+}
+
+.boldform-form-row-sep {
+	color: #d0d5dd;
+	font-size: 11px;
+}
+
+/* Form status toggle */
+.boldform-form-status-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+}
+
+.boldform-form-status-toggle input {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+
+.boldform-form-status-toggle__track {
+	position: relative;
+	display: inline-block;
+	width: 34px;
+	height: 20px;
+	flex-shrink: 0;
+	border-radius: 999px;
+	background: #d0d5dd;
+	transition: background 0.18s ease;
+}
+
+.boldform-form-status-toggle input:checked + .boldform-form-status-toggle__track {
+	background: #16a34a;
+}
+
+.boldform-form-status-toggle__thumb {
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 16px;
+	height: 16px;
+	border-radius: 999px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+	transition: left 0.18s ease;
+}
+
+.boldform-form-status-toggle input:checked + .boldform-form-status-toggle__track .boldform-form-status-toggle__thumb {
+	left: 16px;
+}
+
+.boldform-form-status-toggle__label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #98a2b3;
+}
+
+.boldform-form-status-toggle input:checked ~ .boldform-form-status-toggle__label {
+	color: #16a34a;
+}
+
+/* Shortcode copy */
+.boldform-copy-shortcode {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 10px;
+	border: 1px solid #e2e4e7;
+	border-radius: 6px;
+	background: #f9fafb;
+	cursor: pointer;
+	transition: all 0.14s ease;
+}
+
+.boldform-copy-shortcode:hover {
+	border-color: #2271b1;
+	background: #eff6ff;
+}
+
+.boldform-copy-shortcode.is-copied {
+	border-color: #16a34a;
+	background: #f0fdf4;
+}
+
+.boldform-copy-shortcode code {
+	font-size: 12px;
+	color: #50575e;
+	background: none;
+	padding: 0;
+	/* Keep the shortcode on one line — without this the forms table (which is
+	   NOT table-layout:fixed) squeezes this column and wraps it character by
+	   character into a tall narrow box. */
+	white-space: nowrap;
+}
+
+.boldform-copy-shortcode .dashicons {
+	width: 14px;
+	height: 14px;
+	font-size: 14px;
+	line-height: 14px;
+	color: #98a2b3;
+}
+
+.boldform-copy-shortcode:hover .dashicons {
+	color: #2271b1;
+}
+
+.boldform-copy-shortcode.is-copied .dashicons {
+	color: #16a34a;
+}
+
+/* Entries link */
+.boldform-entries-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+	height: 28px;
+	padding: 0 10px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: all 0.14s ease;
+}
+
+.boldform-entries-link:hover {
+	background: #2271b1;
+	color: #fff;
+}
+
+/* Actions dropdown */
+.boldform-form-actions-dd {
+	position: relative;
+}
+
+.boldform-form-actions-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	background: transparent;
+	color: #98a2b3;
+	cursor: pointer;
+	transition: all 0.14s ease;
+}
+
+.boldform-form-actions-btn:hover,
+.boldform-form-actions-dd.is-open .boldform-form-actions-btn {
+	border-color: #d0d5dd;
+	background: #f9fafb;
+	color: #344054;
+}
+
+.boldform-form-actions-btn .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	line-height: 18px;
+}
+
+.boldform-form-actions-menu {
+	display: none;
+	position: absolute;
+	top: calc(100% + 4px);
+	right: 0;
+	z-index: 100;
+	min-width: 170px;
+	padding: 6px;
+	border: 1px solid #e4e7ec;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+	animation: boldformDropFadeIn 0.12s ease;
+}
+
+.boldform-form-actions-dd.is-open .boldform-form-actions-menu {
+	display: block;
+}
+
+.boldform-form-actions-menu a {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	border-radius: 6px;
+	font-size: 13px;
+	color: #344054;
+	text-decoration: none;
+	transition: background 0.1s ease;
+}
+
+.boldform-form-actions-menu a:hover {
+	background: #f2f4f7;
+}
+
+.boldform-form-actions-menu a .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 16px;
+	color: #667085;
+}
+
+.boldform-form-actions-menu .boldform-action-danger {
+	color: #dc2626;
+}
+
+.boldform-form-actions-menu .boldform-action-danger .dashicons {
+	color: #dc2626;
+}
+
+.boldform-form-actions-menu .boldform-action-danger:hover {
+	background: #fef2f2;
+}
+
+.boldform-form-actions-menu hr {
+	margin: 4px 0;
+	border: 0;
+	border-top: 1px solid #f0f0f1;
+}
+
+/* Empty state */
+.boldform-forms-empty {
+	text-align: center;
+	padding: 56px 20px !important;
+	color: #667085;
+}
+
+.boldform-forms-empty .dashicons,
+.boldform-forms-empty__badge {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 auto 18px;
+	width: 64px;
+	height: 64px;
+	font-size: 30px;
+	line-height: 1;
+	border-radius: 50%;
+	background: #eaf2fb;
+	color: #2271b1;
+}
+
+.boldform-forms-empty p {
+	margin: 0 0 20px;
+	font-size: 15px;
+	font-weight: 500;
+	color: #344054;
+}
+
+.boldform-forms-empty .boldform-btn-add {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 9px 20px;
+	background: #2271b1;
+	color: #fff;
+	border: none;
+	border-radius: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.boldform-forms-empty .boldform-btn-add:hover,
+.boldform-forms-empty .boldform-btn-add:focus {
+	background: #135e96;
+	color: #fff;
+}
+
+/* ── 21. Legacy empty state ── */
+.boldform-table-card .boldform-empty-row td {
+	text-align: center;
+	padding: 40px 20px;
+	color: #646970;
+	font-size: 14px;
+}
+
+/* ── 22. Pagination ── */
+.boldform-pagination {
+	display: flex;
+	justify-content: flex-end;
+	padding: 12px 16px;
+	border-top: 1px solid #e2e4e7;
+	background: #f8f9fa;
+}
+
+.boldform-pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 34px;
+	height: 34px;
+	padding: 0 9px;
+	margin: 0 3px;
+	border: 1px solid #d0d5dd;
+	border-radius: 8px;
+	background: #fff;
+	color: #50575e;
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.boldform-pagination .page-numbers:hover {
+	background: #f0f6fc;
+	border-color: #2271b1;
+	color: #2271b1;
+}
+
+.boldform-pagination .page-numbers.current {
+	background: #2271b1;
+	border-color: #2271b1;
+	color: #fff;
+	font-weight: 600;
+}
+
+.boldform-pagination .page-numbers.dots {
+	border: none;
+	background: none;
+}
+
+/* ── 23. Entry data ── */
+.boldform-table-card table.widefat td .boldform-entry-fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	font-size: 13px;
+}
+
+.boldform-table-card table.widefat td .boldform-entry-fields strong {
+	font-weight: 600;
+	color: #1d2327;
+}
+
+/* ── 24. List-page action notice (modern alert) ──
+   Rendered with `notice is-dismissible` so WordPress keeps wiring the dismiss (×)
+   button; these rules override the default WP notice chrome into a soft pill.
+   NOTE: namespaced `.boldform-inline-notice` so it stays separate from the full-width
+   promo card `.boldform-admin-notice` (admin-notice.css). They previously shared a
+   class, and this rule's `display:inline-flex; margin:0` silently shrank the card and
+   killed its bottom gap on every page that loads this stylesheet. Don't merge them. */
+.boldform-inline-notice.notice {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 7px 36px 7px 12px;
+	border: 1px solid transparent;
+	border-left-width: 1px;
+	border-radius: 8px;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+	background: #fff;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.boldform-inline-notice .dashicons {
+	flex-shrink: 0;
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+	line-height: 20px;
+}
+
+.boldform-inline-notice p {
+	margin: 0;
+	padding: 0;
+	font-size: 13px;
+}
+
+.boldform-inline-notice--success.notice {
+	background: #ecfdf3;
+	border-color: #a3e4b8;
+	color: #166534;
+}
+
+.boldform-inline-notice--success .dashicons {
+	color: #16a34a;
+}
+
+.boldform-inline-notice--error.notice {
+	background: #fef2f2;
+	border-color: #fca5a5;
+	color: #991b1b;
+}
+
+.boldform-inline-notice--error .dashicons {
+	color: #dc2626;
+}
+
+/* Keep WordPress's injected dismiss button centred in the taller pill. */
+.boldform-inline-notice .notice-dismiss {
+	top: 50%;
+	right: 6px;
+	padding: 0;
+	transform: translateY(-50%);
+}
+
+.boldform-inline-notice .notice-dismiss::before {
+	color: currentColor;
+	opacity: 0.55;
+}
+
+.boldform-inline-notice .notice-dismiss:hover::before,
+.boldform-inline-notice .notice-dismiss:focus::before {
+	opacity: 1;
+}
+
+/* ── 25. Entries filters ── */
+.boldform-entries-filters {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-bottom: 16px;
+}
+
+.boldform-entries-filters__left {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.boldform-entries-filters__right {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.boldform-entries-tabs {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	padding: 5px;
+	background: #f1f5f9;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+}
+
+.boldform-entries-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 7px 14px;
+	border: 0;
+	border-radius: 8px;
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: #475569;
+	text-decoration: none;
+	background: transparent;
+	transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.boldform-entries-tab:hover {
+	background: rgba(255, 255, 255, 0.7);
+	color: #1e293b;
+}
+
+.boldform-entries-tab:focus {
+	outline: none;
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(34, 113, 177, 0.35);
+}
+
+.boldform-entries-tab.is-active {
+	background: #fff;
+	color: #2271b1;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12), 0 1px 1px rgba(15, 23, 42, 0.04);
+}
+
+.boldform-entries-tab.is-active:hover {
+	background: #fff;
+}
+
+.boldform-entries-tab__count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 20px;
+	height: 18px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: #e2e8f0;
+	color: #475569;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.boldform-entries-tab.is-active .boldform-entries-tab__count {
+	background: rgba(34, 113, 177, 0.12);
+	color: #2271b1;
+}
+
+/* Custom dropdown */
+.boldform-dropdown {
+	position: relative;
+}
+
+.boldform-dropdown__trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 14px;
+	border: 1px solid #d0d5dd;
+	border-radius: 8px;
+	background: #fff;
+	font-size: 13px;
+	font-weight: 500;
+	color: #344054;
+	cursor: pointer;
+	transition: border-color 0.14s ease, box-shadow 0.14s ease;
+	white-space: nowrap;
+}
+
+.boldform-dropdown__trigger:hover {
+	border-color: #98a2b3;
+}
+
+.boldform-dropdown.is-open .boldform-dropdown__trigger {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.boldform-dropdown__trigger .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 16px;
+	color: #667085;
+}
+
+.boldform-dropdown__arrow {
+	width: 8px;
+	height: 8px;
+	border-right: 1.5px solid #667085;
+	border-bottom: 1.5px solid #667085;
+	transform: rotate(45deg);
+	margin-top: -2px;
+	margin-left: 2px;
+	transition: transform 0.18s ease;
+}
+
+.boldform-dropdown.is-open .boldform-dropdown__arrow {
+	transform: rotate(-135deg);
+	margin-top: 2px;
+}
+
+.boldform-dropdown__panel {
+	display: none;
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	z-index: 100;
+	min-width: 180px;
+	max-height: 280px;
+	overflow-y: auto;
+	padding: 6px;
+	border: 1px solid #e4e7ec;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.04);
+	animation: boldformDropFadeIn 0.14s ease;
+}
+
+@keyframes boldformDropFadeIn {
+	from { opacity: 0; transform: translateY(-4px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+.boldform-dropdown.is-open .boldform-dropdown__panel {
+	display: block;
+}
+
+.boldform-dropdown__item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	padding: 8px 12px;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	font-size: 13px;
+	color: #344054;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background 0.1s ease;
+	box-sizing: border-box;
+}
+
+.boldform-dropdown__item:hover {
+	background: #f2f4f7;
+	color: #1d2327;
+}
+
+.boldform-dropdown__item.is-active {
+	background: #eff6ff;
+	color: #2271b1;
+	font-weight: 600;
+}
+
+.boldform-dropdown__panel::-webkit-scrollbar {
+	width: 5px;
+}
+
+.boldform-dropdown__panel::-webkit-scrollbar-thumb {
+	background: #d0d5dd;
+	border-radius: 999px;
+}
+
+.boldform-custom-dates {
+	margin-bottom: 16px;
+}
+
+.boldform-custom-dates__form {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 16px;
+	background: #fff;
+	border: 1px solid #d0d5dd;
+	border-radius: 8px;
+}
+
+.boldform-custom-dates__form label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #344054;
+}
+
+.boldform-custom-dates__form input[type="date"] {
+	padding: 6px 10px;
+	border: 1px solid #d0d5dd;
+	border-radius: 6px;
+	font-size: 13px;
+}
+
+.boldform-custom-dates__form input[type="date"]:focus {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	outline: none;
+}
+
+@media screen and (max-width: 782px) {
+	.boldform-entries-filters {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.boldform-entries-tabs {
+		overflow-x: auto;
+	}
+
+	.boldform-entries-filters__right {
+		flex-wrap: wrap;
+	}
+
+	.boldform-custom-dates__form {
+		flex-wrap: wrap;
+	}
+}
+
+/* ── 26. Entries list ── */
+/* Bulk actions bar — appears above the table when one or more rows are checked. */
+.boldform-bulk-bar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+	padding: 10px 14px;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+}
+
+/* The bar is always visible; only the "N selected" count toggles via the [hidden]
+   attribute (the JS sets/removes it). Re-assert none in case a display value is ever
+   added to the count, so an explicit display can't beat the UA [hidden] rule. */
+.boldform-bulk-bar__count[hidden] {
+	display: none;
+}
+
+.boldform-bulk-bar__count {
+	font-weight: 600;
+	color: #1d2327;
+	font-size: 13px;
+}
+
+/* Apply is disabled until a row AND an action are chosen, so it must clearly
+   read as unavailable. WP core's .button-primary:disabled is easy to miss on a
+   solid fill, so dim the whole control and drop the pointer cursor. */
+.boldform-bulk-bar .button-primary:disabled,
+.boldform-bulk-bar .button-primary[disabled] {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* The descendant + element-qualified selector (.boldform-bulk-bar select.x) is
+   intentional: WP core's `.wp-core-ui select` (specificity 0,1,1) overrides a plain
+   single-class rule, so we must out-specify it (0,2,1+) for the border/radius/height
+   to actually apply. min-height resets WP's forced 40px. */
+.boldform-bulk-bar select.boldform-bulk-bar__select {
+	min-width: 170px;
+	height: 34px;
+	min-height: 34px;
+	padding: 0 28px 0 12px;
+	border: 1px solid #d0d5dd;
+	border-radius: 8px;
+	background-color: #fff;
+	font-size: 13px;
+	line-height: 1;
+	font-weight: 500;
+	color: #344054;
+	cursor: pointer;
+	box-shadow: none;
+	transition: border-color .14s ease, box-shadow .14s ease;
+}
+
+.boldform-bulk-bar select.boldform-bulk-bar__select:hover {
+	border-color: #98a2b3;
+}
+
+.boldform-bulk-bar select.boldform-bulk-bar__select:focus {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	outline: none;
+}
+
+/* Apply = the primary (solid) action, sized + radiused to match the select and the
+   outlined Export button so the three controls read as one set. The #id out-specifies
+   WP core's `.wp-core-ui .button-primary` (0,2,0) without !important. */
+.boldform-bulk-bar #boldform-bulk-apply {
+	height: 34px;
+	min-height: 34px;
+	padding: 0 18px;
+	border: 1px solid #2271b1;
+	border-radius: 8px;
+	background: #2271b1;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1;
+	box-shadow: none;
+	transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+.boldform-bulk-bar #boldform-bulk-apply:hover,
+.boldform-bulk-bar #boldform-bulk-apply:focus {
+	background: #135e96;
+	border-color: #135e96;
+	color: #fff;
+	box-shadow: 0 2px 8px rgba(34, 113, 177, .25);
+}
+
+.boldform-bulk-bar #boldform-bulk-apply:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(34, 113, 177, .35);
+}
+
+/* Export-selected dropdown — replaces the old row of format buttons (CSV/Excel/PDF).
+   Sits at the far right of the bulk bar, like the buttons did, and is revealed only
+   while rows are selected (JS toggles the [hidden] attribute). */
+.boldform-bulk-export-dd {
+	margin-left: auto;
+}
+
+.boldform-bulk-export-dd[hidden] {
+	display: none;
+}
+
+/* Icons inside a dropdown menu item (the CSV/Excel/PDF export items). */
+.boldform-dropdown__item .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 16px;
+	color: #667085;
+	flex-shrink: 0;
+}
+
+/* Checkbox column — keep the select cells tight and centred. */
+.boldform-entries-table th.boldform-entry-cb,
+.boldform-entries-table td.boldform-entry-cb {
+	text-align: center;
+	vertical-align: middle;
+}
+
+.boldform-entries-table td.boldform-entry-cb input,
+.boldform-entries-table th.boldform-entry-cb input {
+	margin: 0;
+}
+
+/* Unread entries: bold text + a light blue row tint + a blue left accent bar so
+   they clearly stand out from read rows (email-client style). The tint is set on
+   the TD so it paints over the white-row rule; the accent uses an inset shadow on
+   the first cell. */
+.boldform-entries-table tbody tr.boldform-entry--unread td {
+	font-weight: 600;
+	background: #eff6ff;
+}
+
+.boldform-entries-table tbody tr.boldform-entry--unread td:first-child {
+	box-shadow: inset 3px 0 0 #2271b1;
+}
+
+/* Keep the blue highlight (a touch deeper) on hover instead of the neutral gray. */
+.boldform-table-card .boldform-entries-table tbody tr.boldform-entry--unread:hover td {
+	background: #e0ecfd;
+}
+
+.boldform-entry-star {
+	text-align: center;
+}
+
+.boldform-star-btn {
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 2px;
+	color: #c3c4c7;
+	transition: color 0.15s;
+}
+
+.boldform-star-btn:hover,
+.boldform-star-btn.is-starred {
+	color: #f59e0b;
+}
+
+.boldform-star-btn .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+.boldform-entry-link {
+	color: #1d2327;
+	text-decoration: none;
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.boldform-entry-link:hover {
+	color: #2271b1;
+}
+
+.boldform-entry-form-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	background: #f0f0f1;
+	border-radius: 4px;
+	font-size: 12px;
+	color: #50575e;
+}
+
+.boldform-status-badge {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 10px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+.boldform-status--unread {
+	background: #dbeafe;
+	color: #1d4ed8;
+}
+
+.boldform-status--read {
+	background: #f0f0f1;
+	color: #646970;
+}
+
+.boldform-status--starred {
+	background: #fef3c7;
+	color: #b45309;
+}
+
+.boldform-status--spam {
+	background: #fee2e2;
+	color: #b91c1c;
+}
+
+.boldform-status--trash {
+	background: #e9e9ed;
+	color: #8a8f98;
+}
+
+/* Active "Mark as Spam" toggle on the entry detail header. */
+.boldform-entry-action-btn.is-spam {
+	color: #b91c1c;
+	border-color: #fca5a5;
+	background: #fef2f2;
+}
+
+/* ── 27. Entry detail meta sidebar ── */
+/* ── 28. Entry detail page ── */
+.boldform-entry-detail-wrap {
+	max-width: 100%;
+	padding-top: 0;
+}
+
+.boldform-entry-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 20px;
+	margin: -1px -20px 24px;
+	background: #fff;
+	border-bottom: 1px solid #e2e4e7;
+}
+
+.boldform-entry-header__left {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.boldform-entry-header__back {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border: 1px solid #d0d5dd;
+	border-radius: 8px;
+	background: #fff;
+	color: #344054;
+	text-decoration: none;
+	transition: all 0.14s ease;
+}
+
+.boldform-entry-header__back:hover {
+	border-color: #98a2b3;
+	background: #f9fafb;
+	color: #1d2327;
+}
+
+.boldform-entry-header__back .dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+	line-height: 20px;
+}
+
+.boldform-entry-header__title h1 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 700;
+	color: #1d2327;
+	line-height: 1.3;
+}
+
+.boldform-entry-header .boldform-status-badge {
+	height: 36px;
+    line-height: 36px;
+    padding: 0 16px;
+}
+
+.boldform-entry-header__form {
+	display: inline-block;
+	margin-top: 2px;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	font-size: 12px;
+	font-weight: 500;
+	color: #50575e;
+}
+
+.boldform-entry-header__right {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.boldform-entry-action-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 1px solid #d0d5dd;
+	border-radius: 8px;
+	background: #fff;
+	color: #667085;
+	cursor: pointer;
+	text-decoration: none;
+	transition: all 0.14s ease;
+}
+
+.boldform-entry-action-btn:hover {
+	border-color: #98a2b3;
+	background: #f9fafb;
+	color: #344054;
+}
+
+.boldform-entry-action-btn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.boldform-entry-action-btn--danger:hover {
+	border-color: #fecaca;
+	background: #fef2f2;
+	color: #dc2626;
+}
+
+.boldform-entry-action-btn .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	line-height: 18px;
+}
+
+/* Layout */
+.boldform-entry-layout {
+	display: grid;
+	grid-template-columns: 1fr 320px;
+	gap: 24px;
+	align-items: start;
+}
+
+/* Main data */
+.boldform-entry-data {
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.boldform-entry-field {
+	display: grid;
+	grid-template-columns: 200px 1fr;
+	gap: 16px;
+	padding: 16px 20px;
+	border-bottom: 1px solid #f0f0f1;
+	/* Baseline, not start: the 13px label and the 14px value have different line
+	   heights, so this is what puts their text on one line. Do not switch it to
+	   `start` globally — see the media-row exception below. */
+	align-items: baseline;
+}
+
+/* Media rows are the exception. When a value's first in-flow box is a replaced or
+   inline-block element, its *first baseline* is that element's bottom edge, so
+   baseline alignment drags the label down to meet it — measured 77px on a signature
+   row and 11px on a file-upload row, which reads as a broken layout. Top-align only
+   those rows; every text row keeps the baseline behaviour above.
+   :has() is a progressive enhancement here — where it is unsupported these rows
+   simply keep the previous alignment, so nothing regresses. */
+.boldform-entry-field:has(> .boldform-entry-field__value > img),
+.boldform-entry-field:has(> .boldform-entry-field__value > canvas),
+.boldform-entry-field:has(> .boldform-entry-field__value > .boldform-entry-file-link) {
+	align-items: start;
+}
+
+.boldform-entry-field:last-child {
+	border-bottom: 0;
+}
+
+.boldform-entry-field:nth-child(even) {
+	background: #fafbfc;
+}
+
+.boldform-entry-field__label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #344054;
+}
+
+.boldform-entry-field__value {
+	font-size: 14px;
+	color: #1d2327;
+	line-height: 1.6;
+	word-break: break-word;
+}
+
+.boldform-entry-field__empty {
+	color: #d0d5dd;
+}
+
+.boldform-entry-file-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border: 1px solid #d0d5dd;
+	border-radius: 6px;
+	background: #f9fafb;
+	color: #2271b1;
+	font-size: 13px;
+	text-decoration: none;
+	transition: all 0.14s ease;
+}
+
+.boldform-entry-file-link:hover {
+	border-color: #2271b1;
+	background: #eff6ff;
+}
+
+.boldform-entry-file-link .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 16px;
+}
+
+/* Sidebar meta card */
+.boldform-entry-meta-card {
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 12px;
+	padding: 20px;
+}
+
+.boldform-entry-meta-card h3 {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 16px;
+	font-size: 14px;
+	font-weight: 700;
+	color: #1d2327;
+}
+
+.boldform-entry-meta-card h3 .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	line-height: 18px;
+	color: #667085;
+}
+
+.boldform-entry-meta-list {
+	display: grid;
+	gap: 14px;
+}
+
+.boldform-entry-meta-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.boldform-entry-meta-item__icon {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	line-height: 18px;
+	color: #98a2b3;
+	margin-top: 1px;
+	flex-shrink: 0;
+}
+
+.boldform-entry-meta-item__label {
+	display: block;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #98a2b3;
+	margin-bottom: 2px;
+}
+
+.boldform-entry-meta-item__value {
+	display: block;
+	font-size: 13px;
+	color: #344054;
+	font-weight: 500;
+}
+
+.boldform-entry-meta-item__link {
+	color: #2271b1;
+	text-decoration: none;
+}
+
+.boldform-entry-meta-item__link:hover {
+	text-decoration: underline;
+}
+
+.boldform-entry-meta-item__ua {
+	font-size: 11px;
+	color: #667085;
+	word-break: break-all;
+	line-height: 1.4;
+}
+
+@media screen and (max-width: 960px) {
+	.boldform-entry-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.boldform-entry-field {
+		grid-template-columns: 1fr;
+		gap: 4px;
+	}
+}
+
+@media screen and (max-width: 600px) {
+	.boldform-entry-header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.boldform-entry-header__right {
+		width: 100%;
+		justify-content: flex-start;
+	}
+}
+
+/* Legacy meta (keep for backwards compat) */
+.boldform-entry-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.boldform-entry-meta__row {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 8px;
+	font-size: 13px;
+}
+
+.boldform-entry-meta__label {
+	color: #646970;
+	flex-shrink: 0;
+}
+
+/* ============================================================
+   REPORTS PAGE
+   ============================================================ */
+
+
+.boldform-page-header__badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: rgba(59, 130, 246, 0.08);
+	border: 1px solid rgba(59, 130, 246, 0.15);
+	font-size: 11px;
+	font-weight: 600;
+	color: #3b82f6;
+	letter-spacing: 0.03em;
+	margin-left: 12px;
+	vertical-align: middle;
+}
+
+/* --- Stat Cards --- */
+.boldform-reports-stats {
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 14px;
+	margin-bottom: 24px;
+}
+
+.boldform-stat-card {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	padding: 18px 20px;
+	transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.boldform-stat-card:hover {
+	border-color: #cbd5e1;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+	transform: translateY(-1px);
+}
+
+.boldform-stat-card__icon {
+	width: 44px;
+	height: 44px;
+	border-radius: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.boldform-stat-card__icon .dashicons {
+	width: 22px;
+	height: 22px;
+	font-size: 22px;
+	line-height: 22px;
+	color: #fff;
+}
+
+.boldform-stat-card__icon--forms {
+	background: linear-gradient(135deg, #3b82f6, #2563eb);
+	box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+.boldform-stat-card__icon--entries {
+	background: linear-gradient(135deg, #10b981, #059669);
+	box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+}
+
+.boldform-stat-card__icon--unread {
+	background: linear-gradient(135deg, #f59e0b, #d97706);
+	box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+}
+
+.boldform-stat-card__icon--starred {
+	background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+	box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
+}
+
+.boldform-stat-card__icon--today {
+	background: linear-gradient(135deg, #06b6d4, #0891b2);
+	box-shadow: 0 4px 10px rgba(6, 182, 212, 0.3);
+}
+
+.boldform-stat-card__icon--week {
+	background: linear-gradient(135deg, #ec4899, #db2777);
+	box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);
+}
+
+/* Extended-injected stat card icon colours */
+.boldform-stat-card__icon--views {
+	background: linear-gradient(135deg, #10b981, #059669);
+	box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+}
+
+.boldform-stat-card__icon--conversion {
+	background: linear-gradient(135deg, #6366f1, #4f46e5);
+	box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+}
+
+/* Chart legend (views vs submissions) */
+.boldform-chart-legend {
+	display: flex;
+	gap: 20px;
+	padding: 8px 16px 12px;
+}
+
+.boldform-chart-legend__item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	color: #64748b;
+	font-weight: 500;
+}
+
+.boldform-chart-legend__item .boldform-chart-legend__dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+}
+
+.boldform-chart-legend__item--views .boldform-chart-legend__dot {
+	background: rgb(16, 185, 129);
+}
+
+.boldform-chart-legend__item--submissions .boldform-chart-legend__dot {
+	background: rgb(59, 130, 246);
+}
+
+.boldform-stat-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	min-width: 0;
+}
+
+.boldform-stat-card__value {
+	font-size: 24px;
+	font-weight: 700;
+	color: #0f172a;
+	line-height: 1.2;
+}
+
+.boldform-stat-card__label {
+	font-size: 12px;
+	color: #64748b;
+	font-weight: 500;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* --- Card Headers --- */
+.boldform-reports-card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 16px;
+	gap: 12px;
+}
+
+.boldform-reports-card-header h2 {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #0f172a;
+	margin: 0;
+	padding: 0;
+}
+
+.boldform-reports-card-header h2 .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	line-height: 18px;
+	color: #94a3b8;
+}
+
+.boldform-reports-card-header__sub {
+	font-size: 12px;
+	color: #94a3b8;
+	font-weight: 500;
+	padding: 3px 10px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+}
+
+.boldform-reports-card-header__link {
+	font-size: 12px;
+	color: #3b82f6;
+	text-decoration: none;
+	font-weight: 500;
+	transition: color 0.15s ease;
+}
+
+.boldform-reports-card-header__link:hover {
+	color: #2563eb;
+}
+
+/* --- Chart & Table Cards --- */
+.boldform-reports-row {
+	margin-bottom: 24px;
+}
+
+.boldform-reports-row--two-col {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 24px;
+}
+
+.boldform-reports-chart-card,
+.boldform-reports-table-card {
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	padding: 24px;
+}
+
+.boldform-reports-chart-card canvas {
+	width: 100%;
+	display: block;
+}
+
+/* Chart tooltip */
+.boldform-chart-tooltip {
+	display: none;
+	position: absolute;
+	background: #0f172a;
+	color: #fff;
+	padding: 8px 12px;
+	border-radius: 8px;
+	font-size: 12px;
+	line-height: 1.5;
+	pointer-events: none;
+	transform: translateX(-50%);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+	white-space: nowrap;
+	z-index: 10;
+}
+
+.boldform-chart-tooltip strong {
+	display: block;
+	color: #94a3b8;
+	font-size: 11px;
+	font-weight: 500;
+}
+
+/* --- Reports Table --- */
+.boldform-reports-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+.boldform-reports-table thead th {
+	text-align: left;
+	padding: 10px 12px;
+	font-weight: 600;
+	color: #475569;
+	border-bottom: 2px solid #e2e8f0;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.boldform-reports-table .boldform-col-center {
+	text-align: center;
+}
+
+.boldform-reports-table tbody td {
+	padding: 10px 12px;
+	border-bottom: 1px solid #f1f5f9;
+	color: #334155;
+	vertical-align: middle;
+}
+
+.boldform-reports-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.boldform-reports-table tbody tr:hover {
+	background: #f8fafc;
+}
+
+.boldform-reports-table a {
+	color: #3b82f6;
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.boldform-reports-table a:hover {
+	color: #2563eb;
+	text-decoration: underline;
+}
+
+/* Count badge in table */
+.boldform-reports-count-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 28px;
+	padding: 2px 8px;
+	border-radius: 6px;
+	background: #f0f4ff;
+	color: #3b82f6;
+	font-weight: 700;
+	font-size: 13px;
+}
+
+/* --- Stacked Bar Chart in Table --- */
+.boldform-reports-bar-wrap {
+	width: 100%;
+	min-width: 120px;
+}
+
+.boldform-reports-bar {
+	display: flex;
+	height: 10px;
+	border-radius: 5px;
+	overflow: hidden;
+	background: #f1f5f9;
+}
+
+.boldform-reports-bar__segment {
+	display: block;
+	height: 100%;
+	transition: width 0.3s ease;
+}
+
+.boldform-reports-bar__segment--unread {
+	background: #f59e0b;
+}
+
+.boldform-reports-bar__segment--read {
+	background: #3b82f6;
+}
+
+.boldform-reports-bar__segment--starred {
+	background: #8b5cf6;
+}
+
+/* Bar legend */
+.boldform-reports-bar-legend {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-top: 14px;
+	padding-top: 12px;
+	border-top: 1px solid #f1f5f9;
+}
+
+.boldform-reports-bar-legend__item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 11px;
+	color: #64748b;
+	font-weight: 500;
+}
+
+.boldform-reports-bar-legend__dot {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
+}
+
+.boldform-reports-bar-legend__dot--unread {
+	background: #f59e0b;
+}
+
+.boldform-reports-bar-legend__dot--read {
+	background: #3b82f6;
+}
+
+.boldform-reports-bar-legend__dot--starred {
+	background: #8b5cf6;
+}
+
+/* --- Activity Feed (Recent Entries) --- */
+.boldform-reports-activity {
+	display: flex;
+	flex-direction: column;
+}
+
+.boldform-reports-activity__item {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 12px 8px;
+	border-bottom: 1px solid #f1f5f9;
+	text-decoration: none;
+	transition: background 0.15s ease;
+	border-radius: 6px;
+	margin: 0 -8px;
+}
+
+.boldform-reports-activity__item:last-child {
+	border-bottom: none;
+}
+
+.boldform-reports-activity__item:hover {
+	background: #f8fafc;
+}
+
+.boldform-reports-activity__dot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	margin-top: 6px;
+	flex-shrink: 0;
+}
+
+.boldform-reports-activity__dot--unread {
+	background: #f59e0b;
+	box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+.boldform-reports-activity__dot--read {
+	background: #3b82f6;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.boldform-reports-activity__dot--starred {
+	background: #8b5cf6;
+	box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.boldform-reports-activity__body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.boldform-reports-activity__text {
+	font-size: 13px;
+	color: #334155;
+	font-weight: 500;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.boldform-reports-activity__form {
+	font-weight: 400;
+	color: #94a3b8;
+	margin-left: 6px;
+	font-size: 12px;
+}
+
+.boldform-reports-activity__meta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.boldform-reports-activity__date {
+	font-size: 11px;
+	color: #94a3b8;
+}
+
+/* --- Empty State --- */
+.boldform-reports-empty-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 40px 20px;
+	text-align: center;
+}
+
+.boldform-reports-empty-state .dashicons {
+	width: 40px;
+	height: 40px;
+	font-size: 40px;
+	line-height: 40px;
+	color: #cbd5e1;
+	margin-bottom: 12px;
+}
+
+.boldform-reports-empty-state p {
+	color: #94a3b8;
+	font-size: 13px;
+	margin: 0;
+	max-width: 260px;
+}
+
+/* --- Compact Cards --- */
+.boldform-reports-table-card--compact {
+	display: flex;
+	flex-direction: column;
+}
+
+.boldform-reports-paginated {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-height: 0;
+}
+
+/* --- Card Footer with Legend + Pager --- */
+.boldform-reports-card-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid #f1f5f9;
+	gap: 12px;
+}
+
+.boldform-reports-pager-info {
+	font-size: 12px;
+	color: #94a3b8;
+	font-weight: 500;
+}
+
+/* --- Pagination --- */
+.boldform-reports-pager {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.boldform-pager-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 30px;
+	height: 30px;
+	padding: 0 6px;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	background: #fff;
+	color: #475569;
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	line-height: 1;
+}
+
+.boldform-pager-btn:hover:not(:disabled):not(.is-active) {
+	background: #f8fafc;
+	border-color: #cbd5e1;
+	color: #0f172a;
+}
+
+.boldform-pager-btn.is-active {
+	background: #3b82f6;
+	border-color: #3b82f6;
+	color: #fff;
+}
+
+.boldform-pager-btn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1200px) {
+	.boldform-reports-stats {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+@media (max-width: 1024px) {
+	.boldform-reports-stats {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.boldform-reports-row--two-col {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 600px) {
+	.boldform-reports-stats {
+		grid-template-columns: 1fr;
+	}
+
+	.boldform-reports-card-footer {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+/* ── 29. Small-screen overflow guard ──────────────────────────────────────────
+   On narrow viewports let the list-table toolbar + filter controls wrap so they
+   never force the table card wider than the screen (which used to leave a dead
+   gap on the right). The wide table itself still scrolls inside
+   .boldform-table-scroll; the card clips so nothing reaches document level. */
+@media screen and (max-width: 782px) {
+	.boldform-table-card .boldform-bulk-bar,
+	.boldform-table-card .boldform-filter-form {
+		flex-wrap: wrap;
+	}
+
+	.boldform-search-form {
+		margin-left: 0;
+		flex-basis: 100%;
+	}
+
+	input[type="search"].boldform-search-input {
+		width: 100%;
+	}
+}
+
+/* ===================================================================
+   Upgrade ("Extended") promo / comparison page (?page=boldform-upgrade)
+   Shown only while no callback turns boldform_show_upgrade_cta off.
+   =================================================================== */
+.boldform-upgrade-page {
+	max-width: 920px;
+	margin: 0 auto;
+}
+
+/* ── 30. Hero ── */
+.boldform-up-hero {
+	text-align: center;
+	padding: 44px 24px 40px;
+	margin: 20px 0 28px;
+	border-radius: 16px;
+	background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+	color: #fff;
+	box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+}
+
+.boldform-up-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 5px 14px;
+	margin-bottom: 16px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #93c5fd;
+	background: rgba(96, 165, 250, 0.14);
+	border: 1px solid rgba(96, 165, 250, 0.25);
+}
+
+.boldform-up-badge .dashicons {
+	width: 15px;
+	height: 15px;
+	font-size: 15px;
+	line-height: 1;
+}
+
+/* Sale variant: amber accent so the offer stands out from the blue brand colour. */
+.boldform-up-badge--sale {
+	color: #fcd34d;
+	background: rgba(251, 191, 36, 0.14);
+	border-color: rgba(251, 191, 36, 0.30);
+}
+
+.boldform-up-hero h1 {
+	margin: 0 0 12px;
+	padding: 0;
+	font-size: 30px;
+	font-weight: 800;
+	line-height: 1.2;
+	color: #fff;
+}
+
+.boldform-up-hero p {
+	max-width: 620px;
+	margin: 0 auto 24px;
+	font-size: 15px;
+	line-height: 1.65;
+	color: #cbd5e1;
+}
+
+/* ── 31. Buy button ── */
+.boldform-up-btn {
+	display: inline-flex;
+	align-items: center;
+	padding: 12px 28px;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1;
+	color: #fff;
+	text-decoration: none;
+	border-radius: 10px;
+	background: #2563eb;
+	box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+	transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.boldform-up-btn .dashicons {
+	width: 16px;
+	height: 16px;
+	margin-left: 8px;
+	font-size: 16px;
+	line-height: 1;
+	transition: transform 0.18s ease;
+}
+
+.boldform-up-btn:hover {
+	color: #fff;
+	background: #1d4ed8;
+	transform: translateY(-1px);
+	box-shadow: 0 7px 20px rgba(37, 99, 235, 0.5);
+}
+
+.boldform-up-btn:hover .dashicons {
+	transform: translateX(3px);
+}
+
+/* ── 32. Hero reassurance row ── */
+.boldform-up-hero__perks {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px 22px;
+	margin: 22px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.boldform-up-hero__perks li {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	font-size: 13px;
+	color: #94a3b8;
+}
+
+.boldform-up-hero__perks li::before {
+	content: "\f147"; /* dashicons-yes */
+	font-family: dashicons;
+	font-size: 15px;
+	line-height: 1;
+	color: #4ade80;
+}
+
+/* Keep the focus ring as a box-shadow (always follows border-radius) and kill the
+   default outline so the corners never look squared on focus. Dark offset matches
+   the hero background. */
+.boldform-up-btn:focus {
+	color: #fff;
+	background: #1d4ed8;
+	outline: none;
+	box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px rgba(37, 99, 235, 0.6);
+}
+
+/* ── 33. Comparison table ── */
+.boldform-up-table-card {
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 14px;
+	overflow: hidden;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.boldform-up-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+.boldform-up-table thead th {
+	padding: 16px 20px;
+	text-align: center;
+	font-size: 13px;
+	font-weight: 700;
+	color: #1d2327;
+	background: #f6f7f7;
+	border-bottom: 1px solid #e2e4e7;
+}
+
+.boldform-up-table thead th.boldform-up-feat {
+	text-align: left;
+}
+
+.boldform-up-table thead th.boldform-up-col-ext,
+.boldform-up-table td.boldform-up-col-ext {
+	background: #eff6ff;
+}
+
+.boldform-up-col-ext__tag {
+	display: block;
+	margin-top: 4px;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	color: #2563eb;
+}
+
+.boldform-up-table tbody th[scope="row"] {
+	padding: 14px 20px;
+	text-align: left;
+	font-weight: 500;
+	color: #1d2327;
+}
+
+.boldform-up-table tbody td {
+	padding: 14px 20px;
+	text-align: center;
+	width: 150px;
+}
+
+.boldform-up-table tbody tr + tr th,
+.boldform-up-table tbody tr + tr td {
+	border-top: 1px solid #f0f0f1;
+}
+
+.boldform-up-yes {
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+	color: #16a34a;
+}
+
+.boldform-up-no {
+	color: #c3c4c7;
+	font-weight: 700;
+}
+
+.boldform-up-text {
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #475569;
+}
+
+.boldform-up-table td.boldform-up-col-ext .boldform-up-text {
+	color: #1d4ed8;
+}
+
+@media screen and (max-width: 600px) {
+	.boldform-up-hero h1 {
+		font-size: 24px;
+	}
+	.boldform-up-table tbody td {
+		width: auto;
+	}
+	.boldform-up-table thead th,
+	.boldform-up-table tbody th[scope="row"],
+	.boldform-up-table tbody td {
+		padding: 12px 12px;
+	}
+}
+
+/* ── 34. Export upgrade teaser (Entries screen, Core only) ──────────────────────
+   Locked "Export Excel/PDF" buttons that preview a premium feature, plus the
+   contextual upgrade modal they open. Rendered only when the paid add-on is
+   inactive (see render_entries_export_teaser() in the admin class). */
+.boldform-page-header .boldform-btn-add.boldform-export-teaser {
+	background: #fff;
+	color: #4b5563;
+	border: 1px solid #d1d5db;
+	box-shadow: none;
+}
+
+.boldform-page-header .boldform-btn-add.boldform-export-teaser:hover,
+.boldform-page-header .boldform-btn-add.boldform-export-teaser:focus {
+	background: #f9fafb;
+	color: #1f2937;
+	border-color: #9ca3af;
+	box-shadow: 0 2px 8px rgba( 17, 24, 39, 0.08 );
+	transform: translateY( -1px );
+}
+
+.boldform-page-header .boldform-btn-add.boldform-export-teaser > .dashicons:first-child {
+	color: #9ca3af;
+}
+
+.boldform-export-teaser__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	margin-left: 2px;
+	padding: 2px 7px 2px 5px;
+	border-radius: 999px;
+	background: #eef2ff;
+	color: #4338ca;
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	line-height: 1.5;
+}
+
+.boldform-export-teaser__badge .dashicons {
+	width: 12px;
+	height: 12px;
+	font-size: 12px;
+	line-height: 1;
+}
+
+.boldform-upgrade-modal[hidden] {
+	display: none;
+}
+
+.boldform-upgrade-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+}
+
+.boldform-upgrade-modal__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba( 15, 23, 42, 0.55 );
+}
+
+.boldform-upgrade-modal__dialog {
+	position: relative;
+	width: 100%;
+	max-width: 440px;
+	padding: 28px 28px 24px;
+	background: #fff;
+	border-radius: 14px;
+	box-shadow: 0 24px 60px rgba( 15, 23, 42, 0.3 );
+	text-align: center;
+	animation: boldform-upgrade-modal-in 0.16s ease-out;
+}
+
+@keyframes boldform-upgrade-modal-in {
+	from { opacity: 0; transform: translateY( 8px ) scale( 0.98 ); }
+	to { opacity: 1; transform: none; }
+}
+
+.boldform-upgrade-modal__close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	background: transparent;
+	border: none;
+	border-radius: 8px;
+	color: #94a3b8;
+	cursor: pointer;
+}
+
+.boldform-upgrade-modal__close:hover {
+	background: #f1f5f9;
+	color: #475569;
+}
+
+.boldform-upgrade-modal__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 52px;
+	margin: 0 auto 14px;
+	border-radius: 50%;
+	background: #eef2ff;
+	color: #4338ca;
+}
+
+.boldform-upgrade-modal__icon .dashicons {
+	width: 26px;
+	height: 26px;
+	font-size: 26px;
+}
+
+.boldform-upgrade-modal__title {
+	margin: 0 0 8px;
+	font-size: 18px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.boldform-upgrade-modal__text {
+	margin: 0 0 16px;
+	font-size: 13px;
+	line-height: 1.6;
+	color: #475569;
+}
+
+.boldform-upgrade-modal__list {
+	margin: 0 0 20px;
+	padding: 0;
+	list-style: none;
+	text-align: left;
+}
+
+.boldform-upgrade-modal__list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0 0 8px;
+	font-size: 13px;
+	color: #334155;
+}
+
+.boldform-upgrade-modal__list .dashicons {
+	flex: 0 0 auto;
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	color: #16a34a;
+}
+
+.boldform-upgrade-modal__actions {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+}
+
+.boldform-upgrade-modal__cta {
+	display: inline-flex;
+	align-items: center;
+	padding: 10px 22px;
+	background: #2271b1;
+	color: #fff;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.boldform-upgrade-modal__cta:hover,
+.boldform-upgrade-modal__cta:focus {
+	background: #135e96;
+	color: #fff;
+	box-shadow: 0 4px 12px rgba( 34, 113, 177, 0.35 );
+}
+
+.boldform-upgrade-modal__dismiss {
+	padding: 10px 14px;
+	background: transparent;
+	border: none;
+	color: #64748b;
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.boldform-upgrade-modal__dismiss:hover {
+	color: #334155;
+	text-decoration: underline;
+}
+
+body.boldform-upgrade-modal-open {
+	overflow: hidden;
+}
+
+/* Hint under the locked Tools -> Entries export format selector. */
+.boldform-upgrade-hint {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin: 8px 0 0;
+	font-size: 12px;
+	color: #64748b;
+}
+
+.boldform-upgrade-hint .dashicons {
+	width: 14px;
+	height: 14px;
+	font-size: 14px;
+	color: #94a3b8;
+}
+
+/* Form Migrator (Settings → Tools → Migrator) */
+.boldform-migrator-sources {
+	margin-bottom: 16px;
+}
+
+.boldform-migrator-note {
+	margin: 0 0 12px;
+}
+
+.boldform-migrator-table-wrap {
+	overflow-x: auto;
+}
+
+.boldform-migrator-table {
+	margin: 0 0 16px;
+}
+
+.boldform-migrator-table th,
+.boldform-migrator-table td {
+	vertical-align: middle;
+	padding-top: 12px;
+	padding-bottom: 12px;
+}
+
+.boldform-migrator-table .check-column {
+	width: 2.5em;
+	text-align: center;
+	vertical-align: middle;
+	padding: 0 !important;
+}
+
+.boldform-migrator-table .check-column input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	padding: 0;
+	accent-color: #2271b1;
+	vertical-align: middle;
+	float: none;
+	cursor: pointer;
+}
+
+.boldform-migrator-table__action {
+	text-align: right !important;
+	white-space: nowrap;
+}
+
+.boldform-migrator-table__action .button {
+	min-width: 110px;
+}
+
+.boldform-migrator-badge {
+	display: inline-block;
+	font-size: 12px;
+	color: #64748b;
+}
+
+.boldform-migrator-badge--done {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #dcfce7;
+	color: #166534;
+	font-weight: 600;
+}
+
+.boldform-migrator-empty {
+	color: #64748b;
+}
+
+/* Match the secondary "Import Selected" button to the primary's height/size
+   (the primary already gets custom padding via .boldform-submit-area .button-primary,
+   so a plain .button would otherwise be shorter). Scoped to the migrator form so
+   other Settings pages are untouched. */
+.boldform-migrator-form .boldform-submit-area .button {
+	height: auto;
+	min-height: 0;
+	padding: 6px 24px;
+	font-size: 13px;
+	line-height: 1.8;
+	border-radius: 6px;
+}
+
+.boldform-migrator-result__form {
+	margin-top: 10px;
+	padding-top: 10px;
+	border-top: 1px solid #e2e8f0;
+}
+
+.boldform-migrator-result__form:first-of-type {
+	border-top: 0;
+}
+
+.boldform-migrator-result__error {
+	color: #b91c1c;
+}
+
+.boldform-migrator-result__skipped {
+	margin: 6px 0 0 18px;
+	list-style: disc;
+	color: #64748b;
+	font-size: 13px;
+}
+
+/* ── 35. Migrator empty state (no supported source active) ── */
+.boldform-migrator-empty {
+	max-width: 560px;
+	margin: 0 auto;
+	padding: 16px 8px 8px;
+	text-align: center;
+}
+
+.boldform-migrator-empty__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	margin-bottom: 14px;
+	border-radius: 50%;
+	background: #eef4fb;
+	color: #2271b1;
+	font-size: 28px;
+}
+
+.boldform-migrator-empty__icon::before {
+	width: 28px;
+	height: 28px;
+	font-size: 28px;
+	line-height: 1;
+}
+
+.boldform-migrator-empty__title {
+	margin: 0 0 8px;
+	font-size: 16px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.boldform-migrator-empty__text {
+	margin: 0 auto 20px;
+	max-width: 480px;
+	color: #646970;
+	font-size: 13.5px;
+	line-height: 1.6;
+}
+
+.boldform-migrator-empty__sources {
+	margin: 0 auto 18px;
+	padding: 16px;
+	border: 1px solid #e2e4e7;
+	border-radius: 8px;
+	background: #fafbfc;
+}
+
+.boldform-migrator-empty__sources-label {
+	display: block;
+	margin-bottom: 12px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #8c8f94;
+}
+
+.boldform-migrator-source-list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.boldform-migrator-source-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 6px 12px;
+	border: 1px solid #e2e4e7;
+	border-radius: 999px;
+	background: #fff;
+	font-size: 13px;
+	color: #1d2327;
+}
+
+.boldform-migrator-source-chip .dashicons {
+	width: 10px;
+	height: 10px;
+	font-size: 10px;
+	line-height: 1;
+	color: #c3c4c7;
+}
+
+.boldform-migrator-source-chip__name {
+	font-weight: 500;
+}
+
+.boldform-migrator-source-chip__status {
+	padding-left: 8px;
+	margin-left: 2px;
+	border-left: 1px solid #e2e4e7;
+	font-size: 12px;
+	color: #8c8f94;
+}
+
+.boldform-migrator-empty__hint {
+	margin: 0;
+	font-size: 12.5px;
+	font-style: italic;
+	color: #8c8f94;
+}
+
+/* ── 36. Utility classes (replacing former inline style attributes) ───── */
+
+/* Help & Support card grid. */
+.boldform-help-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 20px;
+	margin-top: 4px;
+}
+
+.boldform-help-card__title {
+	font-size: 15px;
+	font-weight: 700;
+	margin: 0;
+	padding: 0;
+	border: none;
+	color: #0f172a;
+}
+
+.boldform-help-card__desc {
+	color: #475569;
+	font-size: 13px;
+	line-height: 1.6;
+	margin: 0;
+	flex: 1;
+}
+
+.boldform-help-card__ext {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+	line-height: 14px;
+}
+
+/* A card that needs to clear the block beneath it. */
+.boldform-card--spaced {
+	margin-bottom: 16px;
+}
+
+/* Copy that sits flush inside a card that already provides the padding. */
+.boldform-text--flush {
+	margin: 0;
+}
+
+/* A control that fills its cell without overflowing a narrow viewport. */
+.boldform-select--fluid {
+	max-width: 100%;
+}
+
+/* Entries table column widths. The table is `fixed`, so these govern layout. */
+.boldform-entries-table .boldform-col--cb {
+	width: 34px;
+}
+
+.boldform-entries-table .boldform-col--icon {
+	width: 40px;
+}
+
+.boldform-entries-table .boldform-col--id {
+	width: 60px;
+}
+
+.boldform-entries-table .boldform-col--submission {
+	width: 46%;
+}
+
+.boldform-entries-table .boldform-col--form {
+	width: 12%;
+}
+
+.boldform-entries-table .boldform-col--date {
+	width: 18%;
+}
+
+.boldform-entries-table .boldform-col--status {
+	width: 12%;
+}

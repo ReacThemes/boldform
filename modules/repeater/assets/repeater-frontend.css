@@ -1,0 +1,198 @@
+/**
+ * Repeater field — frontend styles.
+ *
+ * Covers the outer wrapper, the rows container, individual row layout,
+ * sub-field inputs, the remove button, and the add-row button with its
+ * disabled / max-reached state.
+ */
+
+/* ==========================================================================
+   Outer wrapper
+   ========================================================================== */
+
+.bf-repeater {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+/* ==========================================================================
+   Rows container
+   ========================================================================== */
+
+.bf-repeater__rows {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+/* ==========================================================================
+   Individual row
+   ========================================================================== */
+
+.bf-repeater__row {
+	display: grid;
+	grid-template-columns: repeat( var( --bf-rep-cols, 2 ), minmax( 0, 1fr ) );
+	gap: 8px 12px;
+	align-items: end;
+	padding: 12px;
+	border: 1.5px solid var( --bf-field-border, #e2e8f0 );
+	border-radius: var( --bf-field-radius, 8px );
+	background: color-mix( in srgb, var( --bf-button-bg, var( --bf-focus-color, #64748b ) ) 6%, #ffffff );
+	position: relative;
+}
+
+/* Collapse to a single column on narrow viewports so sub-fields stay usable. */
+@media ( max-width: 480px ) {
+	.bf-repeater__row {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ==========================================================================
+   Sub-field wrapper
+   ========================================================================== */
+
+.bf-repeater__sub-field {
+	flex: 1 1 120px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.bf-repeater__sub-label {
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--bf-label-color, #374151);
+	line-height: 1.4;
+}
+
+.bf-repeater__sub-required {
+	color: var(--bf-error-color, #ef4444);
+	margin-left: 2px;
+}
+
+/* ==========================================================================
+   Sub-field inputs — inherit the global BoldForm field look
+   ========================================================================== */
+
+.bf-repeater__sub-input,
+.bf-repeater__row input,
+.bf-repeater__row textarea,
+.bf-repeater__row select {
+	width: 100%;
+	padding: 6px 10px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--bf-field-text, #111827);
+	background: var(--bf-field-bg, #ffffff);
+	border: 1px solid var(--bf-field-border, #d1d5db);
+	border-radius: var(--bf-field-radius, 6px);
+	outline: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	box-sizing: border-box;
+}
+
+.bf-repeater__row input:focus,
+.bf-repeater__row textarea:focus,
+.bf-repeater__row select:focus,
+.bf-repeater__sub-input:focus {
+	border-color: var( --bf-focus-color, #0f766e );
+	box-shadow: 0 0 0 3px color-mix( in srgb, var( --bf-focus-color, #0f766e ) 12%, transparent );
+}
+
+.bf-repeater__row textarea {
+	resize: vertical;
+	min-height: 60px;
+}
+
+/* ==========================================================================
+   Choice sub-fields (radio / checkbox option groups)
+   ========================================================================== */
+
+.bf-repeater__choices {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding-top: 2px;
+}
+
+.bf-repeater__choice {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: var( --bf-field-text, #111827 );
+	cursor: pointer;
+}
+
+/* Keep the option inputs at their natural size — the generic
+   `.bf-repeater__row input { width:100% }` rule would otherwise stretch them. */
+.bf-repeater__choice input[type="radio"],
+.bf-repeater__choice input[type="checkbox"] {
+	width: auto;
+	margin: 0;
+	flex-shrink: 0;
+	accent-color: var( --bf-button-bg, var( --bf-focus-color, #0f766e ) );
+}
+
+/* ==========================================================================
+   Remove button
+   ========================================================================== */
+
+.bf-repeater__remove {
+	/* Span every column so the button sits on its own line, right-aligned, below
+	   the sub-field grid regardless of the configured column count. */
+	grid-column: 1 / -1;
+	justify-self: end;
+	flex-shrink: 0;
+	height: 38px;
+	padding: 0 12px;
+	border: 1.5px solid var(--bf-error-color, #fecaca);
+	border-radius: var(--bf-field-radius, 6px);
+	background: var(--bf-field-bg, #ffffff);
+	color: var(--bf-error-color, #ef4444);
+	font-size: 12px;
+	font-weight: 500;
+	cursor: pointer;
+	line-height: 1;
+	transition: background 0.15s ease, border-color 0.15s ease;
+	white-space: nowrap;
+}
+
+.bf-repeater__remove:hover {
+	background: #fef2f2;
+	border-color: var(--bf-error-color, #fca5a5);
+}
+
+/* ==========================================================================
+   Add row button
+   ========================================================================== */
+
+.bf-repeater__add {
+	align-self: flex-start;
+	padding: 8px 16px;
+	border: 1.5px dashed var( --bf-button-bg, var( --bf-focus-color, #cbd5e1 ) );
+	border-radius: var( --bf-field-radius, 8px );
+	background: transparent;
+	color: var( --bf-button-bg, var( --bf-focus-color, #64748b ) );
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+	line-height: 1.5;
+}
+
+.bf-repeater__add:hover:not( :disabled ):not( .is-disabled ) {
+	border-color: var( --bf-button-bg, var( --bf-focus-color, #0f766e ) );
+	color: var( --bf-button-bg, var( --bf-focus-color, #0f766e ) );
+	background: color-mix( in srgb, var( --bf-button-bg, var( --bf-focus-color, #0f766e ) ) 8%, transparent );
+}
+
+.bf-repeater__add.is-disabled,
+.bf-repeater__add:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}

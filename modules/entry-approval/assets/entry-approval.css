@@ -1,0 +1,139 @@
+/**
+ * BoldForm — Entry Approval sidebar card.
+ *
+ * Mirrors the look of Core's .boldform-entry-meta-card / the Entry Notes card so
+ * the Approval panel sits naturally in the entry-detail sidebar.
+ */
+
+.boldform-entry-approval-card {
+	margin-top: 20px;
+	padding: 20px;
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 8px;
+}
+
+.boldform-entry-approval-card h3 {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 14px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.boldform-entry-approval-card h3 .dashicons {
+	color: #7e8993;
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+.boldform-entry-approval-status {
+	margin: 0 0 10px;
+}
+
+.boldform-approval-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.boldform-approval-badge::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.boldform-approval-badge--pending {
+	color: #92600a;
+	background: #fef3c7;
+}
+
+.boldform-approval-badge--approved {
+	color: #08683a;
+	background: #d1fadf;
+}
+
+.boldform-approval-badge--rejected {
+	color: #b42318;
+	background: #fee4e2;
+}
+
+.boldform-entry-approval-hint {
+	margin: 0 0 14px;
+	font-size: 12px;
+	line-height: 1.6;
+	color: #64748b;
+}
+
+.boldform-entry-approval-actions {
+	display: flex;
+	gap: 8px;
+}
+
+/* Give both buttons a consistent height, centered icon+label, and comfortable
+   padding (WP's .button defaults look cramped with an icon). */
+.boldform-entry-approval-actions .button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 34px;
+	padding: 0 16px;
+	line-height: 1;
+}
+
+.bf-approval-ico {
+	flex: 0 0 auto;
+}
+
+/* An author `display` value overrides the [hidden] attribute's UA display:none,
+   so hiding the actions row (server-side on reload, or via JS after a decision)
+   needs an explicit rule. */
+.boldform-entry-approval-actions[hidden],
+.boldform-entry-approval-actions .button[hidden] {
+	display: none;
+}
+
+.boldform-entry-approval-actions .button[disabled] {
+	opacity: 0.7;
+	cursor: default;
+}
+
+/* In-progress spinner shown in the clicked button while the AJAX request runs. */
+.bf-approval-spinner {
+	display: inline-block;
+	width: 13px;
+	height: 13px;
+	margin-right: 2px;
+	vertical-align: -2px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: bf-approval-spin 0.6s linear infinite;
+}
+
+@keyframes bf-approval-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+#boldform-approval-reject {
+	color: #b42318;
+	border-color: #f0c1bc;
+}
+
+#boldform-approval-reject:hover:not([disabled]) {
+	color: #8a1b13;
+	border-color: #e0a39c;
+	background: #fef3f2;
+}

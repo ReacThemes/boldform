@@ -1,0 +1,135 @@
+/**
+ * BoldForm — Color Picker field (frontend).
+ *
+ * Restyles WordPress's `wp-color-picker` (Iris) widget so it looks intentional
+ * on a public form. Two things fight the default Iris CSS here:
+ *   1. Iris's own stylesheet is written for wp-admin.
+ *   2. BoldForm's field theme applies a full-width, themed style to EVERY
+ *      `.boldform-form input:not([checkbox]):not([radio]):not([range])`
+ *      (specificity 0,4,1) — which lands on Iris's internal hex `<input>` AND on
+ *      the `type="button"` Default/Clear buttons, blowing them up into big themed
+ *      field boxes.
+ *
+ * These rules are scoped strictly to `.boldform-form .wp-picker-container`
+ * internals and use `!important` only where they must out-rank that generic
+ * field rule, so nothing outside the widget is affected.
+ *
+ * @package BoldFormExt
+ */
+
+/* The plain input before Iris enhances it (and if JS never runs). */
+.boldform-form input.bf-color-field {
+	max-width: 160px;
+}
+
+/* Keep the whole widget inline so it never stretches to the column width. */
+.boldform-form .wp-picker-container {
+	display: inline-block;
+	vertical-align: top;
+	max-width: 100%;
+}
+
+/* ── Swatch trigger button ─────────────────────────────────────────────── */
+.boldform-form .wp-picker-container .wp-color-result.button {
+	height: 38px;
+	min-height: 38px;
+	margin: 0 8px 0 0;
+	padding: 0 0 0 44px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	line-height: 36px;
+	font-size: 13px;
+	box-shadow: none;
+}
+
+.boldform-form .wp-picker-container .wp-color-result:hover {
+	border-color: #94a3b8;
+}
+
+/* Readable label strip on the right of the swatch (never the themed field bg). */
+.boldform-form .wp-picker-container .wp-color-result-text {
+	height: 36px;
+	line-height: 36px;
+	padding: 0 12px;
+	background: #f8fafc;
+	color: #334155;
+	border-left: 1px solid #cbd5e1;
+	border-radius: 0 7px 7px 0;
+	font-weight: 500;
+}
+
+/* ── Opened controls: hex input + Clear/Default button, inline as a group ── */
+.boldform-form .wp-picker-container .wp-picker-input-wrap {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 8px;
+	vertical-align: top;
+}
+
+.boldform-form .wp-picker-container .wp-picker-input-wrap label {
+	margin: 0;
+	line-height: 0;
+}
+
+/* The hex input — override the theme's full-width themed field styling. */
+.boldform-form .wp-picker-container input[type="text"].wp-color-picker {
+	width: 96px !important;
+	max-width: 96px !important;
+	min-height: 0 !important;
+	height: 38px !important;
+	margin: 0 !important;
+	padding: 4px 10px !important;
+	border: 1px solid #cbd5e1 !important;
+	border-radius: 8px !important;
+	background: #fff !important;
+	color: #1e293b !important;
+	font-size: 13px !important;
+	line-height: 1.4 !important;
+	box-shadow: none !important;
+}
+
+.boldform-form .wp-picker-container input[type="text"].wp-color-picker:focus {
+	border-color: #0f766e !important;
+	box-shadow: 0 0 0 3px rgba( 15, 118, 110, 0.15 ) !important;
+	outline: none !important;
+}
+
+/* Clear / Default button — override the same generic field rule (type=button). */
+.boldform-form .wp-picker-container .wp-picker-input-wrap .button,
+.boldform-form .wp-picker-container input.wp-picker-clear,
+.boldform-form .wp-picker-container input.wp-picker-default {
+	width: auto !important;
+	max-width: none !important;
+	height: 38px !important;
+	min-height: 38px !important;
+	margin: 0 !important;
+	padding: 0 14px !important;
+	border: 1px solid #cbd5e1 !important;
+	border-radius: 8px !important;
+	background: #f8fafc !important;
+	color: #334155 !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	line-height: 1 !important;
+	cursor: pointer;
+	box-shadow: none !important;
+}
+
+.boldform-form .wp-picker-container .wp-picker-input-wrap .button:hover {
+	background: #f1f5f9 !important;
+	border-color: #94a3b8 !important;
+}
+
+/* ── The Iris map / hue slider popover ─────────────────────────────────── */
+.boldform-form .wp-picker-holder {
+	position: relative;
+	z-index: 10;
+}
+
+.boldform-form .wp-picker-holder .iris-picker {
+	margin-top: 8px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	box-shadow: 0 8px 24px rgba( 15, 23, 42, 0.12 );
+	padding: 10px;
+}

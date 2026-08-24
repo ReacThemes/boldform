@@ -1,0 +1,130 @@
+/**
+ * Repeater field — builder canvas preview styles.
+ *
+ * These styles are only loaded in wp-admin (builder page) and render a static
+ * mockup of the repeater widget so the form designer can see what the field
+ * will look like without needing live JavaScript.
+ *
+ * Colours resolve against the live Design Theme via the --bf-* custom properties
+ * that Core emits onto the canvas / style-preview surfaces (getFormStyleBlock),
+ * so the preview tracks the chosen theme exactly like the free fields. The
+ * accent fallback chain (button bg → focus colour → neutral) mirrors Core's
+ * --bf-choice-accent-r convention so every field agrees on the accent colour.
+ */
+
+/* ==========================================================================
+   Canvas preview outer wrapper
+   ========================================================================== */
+
+.boldform-canvas-repeater {
+	border: 1px solid var( --bf-field-border, #e2e8f0 );
+	border-radius: var( --bf-field-radius, 8px );
+	overflow: hidden;
+	background: #ffffff;
+}
+
+/* ==========================================================================
+   Preview rows
+   ========================================================================== */
+
+.boldform-canvas-repeater__row {
+	display: flex;
+	gap: 8px;
+	padding: 10px 12px;
+	border-bottom: 1px solid var( --bf-field-border, #f1f5f9 );
+	align-items: center;
+}
+
+.boldform-canvas-repeater__row:last-child {
+	border-bottom: none;
+	background: color-mix( in srgb, var( --bf-button-bg, var( --bf-focus-color, #64748b ) ) 6%, #ffffff );
+}
+
+/* ==========================================================================
+   Sub-field mockup (label + a control that reflects the sub-field type)
+   ========================================================================== */
+
+.boldform-canvas-repeater__field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.boldform-canvas-repeater__label {
+	font-size: 12px;
+	font-weight: 500;
+	color: var( --bf-label-color, #475569 );
+	line-height: 1.3;
+}
+
+.boldform-canvas-repeater__control {
+	min-height: 32px;
+	display: flex;
+	align-items: center;
+	padding: 0 10px;
+	font-size: 12px;
+	color: #94a3b8;
+	background: var( --bf-field-bg, #ffffff );
+	border: 1px solid var( --bf-field-border, #e2e8f0 );
+	border-radius: var( --bf-field-radius, 6px );
+	box-sizing: border-box;
+}
+
+.boldform-canvas-repeater__control--area {
+	min-height: 56px;
+	align-items: flex-start;
+	padding-top: 8px;
+}
+
+.boldform-canvas-repeater__control--select {
+	justify-content: space-between;
+	gap: 6px;
+}
+
+/* Radio / checkbox option list */
+.boldform-canvas-repeater__choices {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	padding-top: 2px;
+}
+
+.boldform-canvas-repeater__choice {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 12px;
+	color: var( --bf-field-text, #475569 );
+	line-height: 1.3;
+}
+
+.boldform-canvas-repeater__mark {
+	width: 14px;
+	height: 14px;
+	flex-shrink: 0;
+	border: 1.5px solid var( --bf-field-border, #cbd5e1 );
+	border-radius: 3px;
+	background: var( --bf-field-bg, #ffffff );
+}
+
+.boldform-canvas-repeater__mark--radio {
+	border-radius: 50%;
+}
+
+/* ==========================================================================
+   "Add Row" strip at the bottom of the preview
+   ========================================================================== */
+
+.boldform-canvas-repeater__add {
+	padding: 8px 12px;
+	background: color-mix( in srgb, var( --bf-button-bg, var( --bf-focus-color, #64748b ) ) 6%, #ffffff );
+	border-top: 1px solid var( --bf-field-border, #f1f5f9 );
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	color: var( --bf-button-bg, var( --bf-focus-color, #94a3b8 ) );
+	line-height: 1.5;
+}

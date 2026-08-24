@@ -1,0 +1,50 @@
+/* ==========================================================================
+   BoldForm — Entry Limit card (front end)
+   ==========================================================================
+
+   Styles the card shown in place of a form that has reached its entry limit.
+   The icon tint is applied per-render from the form's theme accent, so it is
+   not declared here.
+
+   TABLE OF CONTENTS
+   -----------------
+    1. Card shell
+    2. Icon
+    3. Message
+
+   Every numbered entry above corresponds to a section banner of the same
+   number and name, marking where that section opens in the file below.
+   ========================================================================== */
+
+/* ── 1. Card shell ────────────────────────────────────────────────────────── */
+.bf-limit-card {
+	max-width: 520px;
+	margin: 0 auto;
+	padding: 32px 28px;
+	text-align: center;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 14px;
+	box-shadow: 0 6px 24px rgba(15, 23, 42, .06);
+}
+
+/* ── 2. Icon ──────────────────────────────────────────────────────────────── */
+.bf-limit-card__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	background: #f1f5f9;
+	color: #475569;
+	margin-bottom: 16px;
+}
+
+/* ── 3. Message ───────────────────────────────────────────────────────────── */
+.bf-limit-card__msg {
+	margin: 0;
+	color: #334155;
+	font-size: 15px;
+	line-height: 1.6;
+}

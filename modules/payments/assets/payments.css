@@ -1,0 +1,404 @@
+/* ─── Order Summary Block ─────────────────────────────────────────────────── */
+
+.bfp-order-summary {
+	margin-top: 8px;
+}
+
+.bfp-order-summary .boldform-form__label {
+	font-weight: 600;
+	margin-bottom: 10px;
+}
+
+/* Surface + accent track the active Design Theme via the --bf-* vars the form
+   wrapper carries (built by Core's build_form_style_block). Accent resolves
+   button bg → focus colour → neutral, matching Core's --bf-choice-accent-r
+   convention (and NOTE: on the front end --bf-focus-color is ALWAYS emitted,
+   defaulting to teal, so button-bg MUST come first or non-blue themes go teal). */
+.bfp-table-wrap {
+	border: 1px solid var(--bf-field-border, #e9ecef);
+	border-radius: var(--bf-field-radius, 8px);
+	overflow: hidden;
+	margin-bottom: 16px;
+	background: var(--bf-field-bg, #fff);
+}
+
+.bfp-order-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+	line-height: 1.5;
+	margin:0
+}
+
+/* Header */
+.bfp-order-table thead tr {
+	background: var(--bf-field-bg, #f8f9fa);
+	border-bottom: 1px solid var(--bf-field-border, #e9ecef);
+}
+
+.bfp-order-table thead th {
+	padding: 9px 14px;
+	font-weight: 600;
+	color: var(--bf-label-color, #6b7280);
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+	white-space: nowrap;
+}
+
+.bfp-order-table thead th.bfp-col-price,
+.bfp-order-table thead th.bfp-col-qty,
+.bfp-order-table thead th.bfp-col-total {
+	text-align: right;
+}
+
+/* Body rows */
+.bfp-order-table tbody tr {
+	border-bottom: 1px solid var(--bf-field-border, #f3f4f6);
+	transition: background .1s;
+}
+
+.bfp-order-table tbody tr:last-child {
+	border-bottom: none;
+}
+
+.bfp-order-table tbody td {
+	padding: 11px 14px;
+	color: var(--bf-field-text, #374151);
+	vertical-align: middle;
+}
+
+.bfp-col-item {
+	font-weight: 500;
+}
+
+.bfp-col-price,
+.bfp-col-qty,
+.bfp-col-total {
+	text-align: right;
+	white-space: nowrap;
+	color: var(--bf-field-text, #4b5563);
+}
+
+.bfp-line-total {
+	font-weight: 500;
+	color: var(--bf-field-text, #111827);
+}
+
+/* Footer total row */
+.bfp-order-table tfoot tr {
+	background: var(--bf-field-bg, #f8f9fa);
+	border-top: 1px solid var(--bf-field-border, #e9ecef);
+}
+
+.bfp-order-table tfoot td {
+	padding: 12px 14px;
+}
+
+.bfp-total-label {
+	text-align: right;
+	font-weight: 600;
+	color: var(--bf-label-color, #374151);
+	font-size: 13px;
+}
+
+.bfp-total-value {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.bfp-grand-total {
+	font-size: 17px;
+	font-weight: 700;
+	color: var(--bf-button-bg, var(--bf-focus-color, #111827));
+}
+
+/* ─── Gateway Section ─────────────────────────────────────────────────────── */
+
+.bfp-gateway-ui {
+	margin-top: 4px;
+}
+
+/* The checkout block. Identical structure whether or not the form has an Order
+   Summary — with one it sits directly above the summary table, without one it
+   sits above the submit button. Order Summary is presentation, never a
+   prerequisite for being able to pay. */
+
+.bfp-checkout {
+	margin: 18px 0;
+}
+
+.bfp-checkout .bfp-gateway-ui {
+	margin-top: 0;
+}
+
+/* ─── Payment method selector ─────────────────────────────────────────────────
+   Rendered only when two or more gateways are available; a single gateway is
+   used automatically and the customer is never asked to choose it. */
+
+.bfp-gateway-selector {
+	margin-bottom: 16px;
+}
+
+.bfp-gateway-selector__title {
+	display: block;
+	font-weight: 600;
+	font-size: 14px;
+	color: var(--bf-label-color, #111827);
+	margin-bottom: 8px;
+}
+
+.bfp-gateway-options {
+	display: grid;
+	gap: 10px;
+}
+
+.bfp-gateway-option {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px 14px;
+	border: 1px solid var(--bf-field-border, #d1d5db);
+	border-radius: var(--bf-field-radius, 8px);
+	background: var(--bf-field-bg, #fff);
+	cursor: pointer;
+	transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.bfp-gateway-option.is-selected {
+	border-color: var(--bf-button-bg, #2563eb);
+	box-shadow: 0 0 0 1px var(--bf-button-bg, #2563eb);
+}
+
+/* The native radio is hidden and replaced by a drawn control, matching how Core
+   styles its own choice fields. It stays in the DOM and focusable so keyboard
+   and screen-reader users get a real radio group. */
+.bfp-gateway-option input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.bfp-gateway-option__control {
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+	margin-top: 2px;
+	border: 2px solid var(--bf-field-border, #d1d5db);
+	border-radius: 50%;
+	background: #fff;
+	position: relative;
+}
+
+.bfp-gateway-option.is-selected .bfp-gateway-option__control {
+	border-color: var(--bf-button-bg, #2563eb);
+}
+
+.bfp-gateway-option.is-selected .bfp-gateway-option__control::after {
+	content: "";
+	position: absolute;
+	inset: 3px;
+	border-radius: 50%;
+	background: var(--bf-button-bg, #2563eb);
+}
+
+.bfp-gateway-option input[type="radio"]:focus-visible + .bfp-gateway-option__control {
+	outline: 2px solid var(--bf-focus-color, #2563eb);
+	outline-offset: 2px;
+}
+
+.bfp-gateway-option__body {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.bfp-gateway-option__label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 600;
+	font-size: 14px;
+	color: var(--bf-field-text, #111827);
+}
+
+.bfp-gateway-option__label .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	color: var(--bf-button-bg, #2563eb);
+}
+
+.bfp-gateway-option__desc {
+	font-size: 12.5px;
+	color: var(--bf-hint-color, #6b7280);
+}
+
+/* Only the selected gateway's pane is in the layout. `hidden` is set by the
+   controller; this guards against a stylesheet elsewhere resetting display on
+   the attribute. */
+.bfp-gateway-pane[hidden] {
+	display: none !important;
+}
+
+/* ─── Stripe Elements ─────────────────────────────────────────────────────── */
+
+.bfp-stripe-elements {
+	padding: 14px;
+	border: 1px solid var(--bf-field-border, #d1d5db);
+	border-radius: var(--bf-field-radius, 8px);
+	background: var(--bf-field-bg, #fff);
+	min-height: 54px;
+}
+
+.bfp-stripe-elements iframe {
+	width: 100% !important;
+}
+
+/* ─── Payment Error ───────────────────────────────────────────────────────── */
+
+.bfp-payment-error {
+	margin-top: 10px;
+	padding: 10px 14px;
+	background: #fef2f2;
+	border: 1px solid var(--bf-error-color, #fca5a5);
+	border-radius: 6px;
+	color: var(--bf-error-color, #dc2626);
+	font-size: 13px;
+}
+
+/* ─── Payment Unavailable Notice ──────────────────────────────────────────── */
+
+.bfp-payment-notice {
+	margin-top: 4px;
+	padding: 12px 14px;
+	border-radius: 8px;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.bfp-payment-notice p {
+	margin: 0 0 6px;
+}
+
+.bfp-payment-notice p:last-child {
+	margin-bottom: 0;
+}
+
+/* Admin-only: actionable amber notice with a link to Payment Settings. */
+.bfp-payment-notice--admin {
+	background: #fffbeb;
+	border: 1px solid #fcd34d;
+	color: #92400e;
+}
+
+.bfp-payment-notice--admin a {
+	color: #92400e;
+	font-weight: 600;
+	text-decoration: underline;
+}
+
+.bfp-payment-notice__meta {
+	font-size: 11px;
+	opacity: 0.75;
+}
+
+/* Visitor-facing: neutral, non-alarming. */
+.bfp-payment-notice--visitor {
+	background: var(--bf-field-bg, #f9fafb);
+	border: 1px solid var(--bf-field-border, #e5e7eb);
+	color: var(--bf-label-color, #4b5563);
+}
+
+/* ─── PayPal Smart Buttons ────────────────────────────────────────────────── */
+
+.bfp-paypal-buttons {
+	margin-top: 8px;
+	min-height: 45px;
+}
+
+/* When the buttons render, JS hides the fallback notice + native submit; give the
+   button a little breathing room above whatever follows in the form. */
+.bfp-paypal-buttons:not(:empty) {
+	margin-bottom: 6px;
+}
+
+/* ─── PayPal Redirect Notice (fallback) ───────────────────────────────────── */
+
+.bfp-paypal-notice {
+	margin-top: 4px;
+	padding: 12px 14px;
+	border: 1px solid var(--bf-field-border, #e5e7eb);
+	border-radius: 8px;
+	background: var(--bf-field-bg, #f9fafb);
+	color: var(--bf-label-color, #4b5563);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.bfp-paypal-notice p {
+	margin: 0;
+}
+
+/* ─── Processing Spinner ──────────────────────────────────────────────────── */
+
+.boldform-payment-spinner {
+	width: 16px;
+	height: 16px;
+	border: 2px solid #d1d5db;
+	border-top-color: var(--bf-button-bg, var(--bf-focus-color, #2f80ed));
+	border-radius: 50%;
+	animation: bfp-spin .7s linear infinite;
+	display: inline-block;
+	vertical-align: middle;
+	margin-right: 6px;
+}
+
+@keyframes bfp-spin {
+	to { transform: rotate(360deg); }
+}
+
+/* ─── Product Field ───────────────────────────────────────────────────────── */
+
+.bfp-product-price {
+	font-weight: 600;
+	color: var(--bf-button-bg, var(--bf-focus-color, #0d9488));
+	white-space: nowrap;
+}
+
+/* ─── Custom Amount Field ─────────────────────────────────────────────────── */
+
+.bfp-amount-input-wrap,
+.boldform-amount-wrap {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	width: 100%;
+}
+
+.bfp-currency-symbol,
+.boldform-amount-symbol {
+	position: absolute;
+	left: 12px;
+	font-weight: 600;
+	color: var(--bf-field-text, #374151);
+	pointer-events: none;
+	font-size: 14px;
+	line-height: 1;
+	z-index: 1;
+}
+
+.bfp-amount-input,
+.boldform-amount-input {
+	padding-left: 28px !important;
+}
+
+/* "Minimum $10 · Maximum $500" — only rendered when Set Amount Limits is on, so
+   a free-amount field carries no helper text at all. */
+
+.boldform-amount-hint {
+	display: block;
+	margin-top: 6px;
+}

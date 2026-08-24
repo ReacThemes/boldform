@@ -1,0 +1,43 @@
+/**
+ * BoldForm — Payments, Entries-list surfaces.
+ *
+ * Styles the per-row payment pill appended after Core's status badge. Deliberately
+ * mirrors the approval pill's geometry and colour vocabulary so the two read as
+ * one system rather than two modules that each invented a badge.
+ *
+ * This became worth having when payment moved after the entry save: an abandoned
+ * checkout now leaves a real pending row, and a row nobody can see is no better
+ * than the charge-with-no-record it replaced.
+ */
+
+/* Sits on its own line under Core's status badge, tight to its own text — the
+   Status column is narrow, and an inline pill wraps and reads as indented. */
+.bfp-pay-pill {
+	display: block;
+	width: -moz-fit-content;
+	width: fit-content;
+	margin: 5px 0 0;
+	padding: 2px 9px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	white-space: nowrap;
+}
+
+.bfp-pay-pill--paid {
+	color: #08683a;
+	background: #d1fadf;
+}
+
+/* Amber, matching the Live-mode badge on the settings screen: money is expected
+   here and has not arrived. */
+.bfp-pay-pill--pending {
+	color: #92600a;
+	background: #fef3c7;
+}
+
+.bfp-pay-pill--failed {
+	color: #b42318;
+	background: #fee4e2;
+}
