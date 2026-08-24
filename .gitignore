@@ -25,3 +25,23 @@ Thumbs.db
 *.swp
 .idea/
 .vscode/
+
+# Build output.
+#
+# `npm run build` writes a minified twin beside every first-party stylesheet and
+# script. They are generated, so they are not tracked -- `npm run release` always
+# rebuilds them before packaging, and the runtime falls back to the readable
+# source whenever a twin is absent.
+*.min.js
+*.min.css
+
+# ...except the ones that are SOURCES, not build output: the vendored flatpickr
+# build ships pre-minified with no unminified twin in the tree, and third-party
+# code under any vendor/ directory is committed exactly as its author published
+# it. Without these negations a `composer update` would silently drop files.
+!assets/js/flatpickr.min.js
+!assets/css/flatpickr.min.css
+!vendor/**/*.min.js
+!vendor/**/*.min.css
+!modules/**/assets/vendor/**/*.min.js
+!modules/**/assets/vendor/**/*.min.css

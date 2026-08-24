@@ -9,7 +9,6 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-24T06:28:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: boldform\n"
@@ -4930,7 +4929,7 @@ msgstr ""
 #: includes/extended.php:990
 #: modules/multi-page/class-boldform-ext-multi-page.php:121
 #: modules/multi-page/class-boldform-ext-multi-page.php:177
-#: public/class-boldform-conversational.php:429
+#: public/class-boldform-conversational.php:433
 msgid "Next"
 msgstr ""
 
@@ -6507,41 +6506,46 @@ msgstr ""
 msgid "Please answer this question before continuing."
 msgstr ""
 
+#: public/class-boldform-conversational.php:316
+#: public/class-boldform-form-handler.php:1017
+msgid "Please solve the math captcha correctly."
+msgstr ""
+
 #. translators: 1: current question number, 2: total number of questions. Shown as the progress counter, e.g. "2 of 7".
-#: public/class-boldform-conversational.php:314
+#: public/class-boldform-conversational.php:318
 #, php-format
 msgid "%1$s of %2$s"
 msgstr ""
 
 #. translators: %s: completion percentage, e.g. "42". The doubled %% renders a literal percent sign.
-#: public/class-boldform-conversational.php:316
+#: public/class-boldform-conversational.php:320
 #, php-format
 msgid "%s%% completed"
 msgstr ""
 
-#: public/class-boldform-conversational.php:369
+#: public/class-boldform-conversational.php:373
 msgid "Form progress"
 msgstr ""
 
 #. translators: %s: the Enter key, shown as a styled key cap.
-#: public/class-boldform-conversational.php:396
+#: public/class-boldform-conversational.php:400
 #, php-format
 msgid "press %s"
 msgstr ""
 
-#: public/class-boldform-conversational.php:397
+#: public/class-boldform-conversational.php:401
 msgid "Enter"
 msgstr ""
 
-#: public/class-boldform-conversational.php:430
+#: public/class-boldform-conversational.php:434
 msgid "Back"
 msgstr ""
 
-#: public/class-boldform-conversational.php:431
+#: public/class-boldform-conversational.php:435
 msgid "Start"
 msgstr ""
 
-#: public/class-boldform-conversational.php:435
+#: public/class-boldform-conversational.php:439
 msgid "Let’s get started"
 msgstr ""
 
@@ -6769,10 +6773,6 @@ msgstr ""
 #: public/class-boldform-form-handler.php:999
 #: public/class-boldform-form-handler.php:1006
 msgid "Captcha verification failed. Please refresh the page and try again."
-msgstr ""
-
-#: public/class-boldform-form-handler.php:1017
-msgid "Please solve the math captcha correctly."
 msgstr ""
 
 #. translators: %s: field label

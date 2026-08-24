@@ -1,0 +1,28 @@
+# Keeps GitHub's auto-generated "Source code" archive -- the download attached to
+# every tag and release -- free of development-only files. `export-ignore` removes
+# the listed paths from `git archive` output, which is exactly what GitHub serves.
+# It does NOT affect this repository, its history, or the CodeCanyon zip.
+#
+# The CodeCanyon artifact is produced by `npm run build` and is gated by the
+# `files` array in package.json -- a completely separate list with a separate
+# consumer. Changing one does not change the other; keep both in mind.
+#
+# NOTE: this applies only to tags created from a commit that contains this file.
+# Commit it before tagging; existing tags are unaffected.
+
+# --- Build tooling and internal docs (tracked, must not leak) ---
+/.gitignore         export-ignore
+/.gitattributes     export-ignore
+/bin/               export-ignore
+/docs/              export-ignore
+/package.json       export-ignore
+/package-lock.json  export-ignore
+
+# --- Defensive: git-ignored today, but prevent a leak if ever tracked ---
+/.github/           export-ignore
+/.distignore        export-ignore
+/build/             export-ignore
+/node_modules/      export-ignore
+/tests/             export-ignore
+/phpcs.xml          export-ignore
+/.phpcs.xml         export-ignore

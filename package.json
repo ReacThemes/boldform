@@ -1,15 +1,29 @@
 {
 	"name": "boldform",
 	"version": "1.0.0",
-	"description": "BoldForm — drag-and-drop WordPress form builder.",
+	"description": "BoldForm — drag-and-drop WordPress form builder (build tooling; not part of the shipped plugin).",
 	"private": true,
 	"license": "GPL-2.0-or-later",
 	"author": "Themewant",
 	"scripts": {
-		"zip": "wp-scripts plugin-zip"
+		"assets": "node bin/build-assets.mjs",
+		"assets:check": "node bin/build-assets.mjs --check",
+		"assets:clean": "node bin/build-assets.mjs --clean",
+		"lint:js": "node bin/lint-js.mjs",
+		"lint:css": "wp-scripts lint-style \"assets/css/*.css\" \"modules/**/assets/*.css\" --ignore-pattern \"**/*.min.css\"",
+		"format": "wp-scripts format assets/js modules",
+		"makepot": "wp i18n make-pot . languages/boldform.pot --domain=boldform --slug=boldform --exclude=bin,build,node_modules,vendor,docs && sed -i.bak '/POT-Creation-Date/d' languages/boldform.pot && rm -f languages/boldform.pot.bak",
+		"preflight": "node bin/preflight.mjs",
+		"package": "node bin/package.mjs",
+		"verify": "node bin/verify-zip.mjs",
+		"build": "npm run makepot && npm run assets && npm run preflight && npm run package && npm run verify",
+		"release": "npm run makepot && node bin/release-guard.mjs && npm run build"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "^30.0.0"
+		"@wordpress/scripts": "^30.0.0",
+		"cssnano": "^7.0.0",
+		"postcss": "^8.4.0",
+		"terser": "^5.36.0"
 	},
 	"files": [
 		"admin",

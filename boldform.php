@@ -67,6 +67,18 @@ define( 'BOLDFORM_EXT_PATH', BOLDFORM_PATH );
 define( 'BOLDFORM_EXT_URL', BOLDFORM_URL );
 
 /*
+ * Serve built assets when they exist.
+ *
+ * `npm run build` writes a minified twin beside every first-party stylesheet and
+ * script; this registers the pair of filters that swap them in. Required here,
+ * before anything else loads, because it must be listening well before the first
+ * asset is enqueued. It is inert on an unbuilt tree.
+ */
+require_once BOLDFORM_PATH . 'includes/class-boldform-assets.php';
+
+BoldForm_Assets::init();
+
+/*
  * No licence system, by design (D-17).
  *
  * BoldForm is sold outright. The buyer has already paid before the plugin is ever
