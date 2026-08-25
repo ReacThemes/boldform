@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Themewant
+# Copyright (C) 2026 ReacThemes
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
@@ -38,17 +38,17 @@ msgstr ""
 
 #. Description of the plugin
 #: boldform.php
-msgid "Drag-and-drop form builder for WordPress — multi-page forms, payments, conditional logic, advanced fields, integrations and analytics."
+msgid "AI-powered drag-and-drop form builder — describe a form and let AI build it, plus payments, conditional logic, multi-page forms, integrations and analytics."
 msgstr ""
 
 #. Author of the plugin
 #: boldform.php
-msgid "Themewant"
+msgid "ReacThemes"
 msgstr ""
 
 #. Author URI of the plugin
 #: boldform.php
-msgid "https://themewant.com/"
+msgid "https://reactheme.com/"
 msgstr ""
 
 #: admin/admin-builder.php:13

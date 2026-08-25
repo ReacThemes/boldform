@@ -1,7 +1,7 @@
 # BoldForm
 
 A single commercial WordPress form-builder plugin — no free plugin required — sold on
-**CodeCanyon (Envato)** and on **wpboldform.com / themewant.com**.
+**CodeCanyon (Envato)** and on **wpboldform.com / reactheme.com**.
 
 **Status: building. The plugin composes, activates, and passes every assertion.**
 

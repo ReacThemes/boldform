@@ -80,7 +80,7 @@ unchanged. The only patch they needed was the store-item placeholder.
 
 Remaining:
 
-- ☐ **Envato purchase-code provider** and the themewant.com verification endpoint
+- ☐ **Envato purchase-code provider** and the reactheme.com verification endpoint
   (`LICENSING.md` §3). The token is server-side only and never ships in the plugin.
 - ☐ Real EDD item id (Phase 7, D-06)
 

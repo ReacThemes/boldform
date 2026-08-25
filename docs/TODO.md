@@ -126,7 +126,7 @@ buyer has already paid before the plugin is installed.
 - [x] Store constants removed; **zero licence words on any rendered admin screen**
 - [x] Assertion **A16** rewritten to assert the layer's *absence* — files, symbols and
       EDD API calls alike. Proven to fail by re-including the updater
-- [x] Verified: no outbound licensing traffic; the only `themewant.com` references left
+- [x] Verified: no outbound licensing traffic; the only `reactheme.com` references left
       are the Author URI, a User-Agent string and a support link
 - [x] Runtime parity re-run: removing all of it changed **nothing** about features —
       still 18/18 premium fields, 21/21 modules, 28 templates
@@ -219,7 +219,7 @@ these three are judgement calls I deliberately did **not** make on your behalf.
       a deviation from the guideline, and it is inherited from the free plugin's
       architecture, so fixing it is a real refactor rather than a patch.
 - [ ] 👤 **The public documentation still describes the two-plugin product.**
-      `documentation.themewant.com` is live and ungated (the requirement is met) but
+      `documentation.reactheme.com` is live and ungated (the requirement is met) but
       it says "BoldForm Lite" and gates features under a "Pro Features" heading. That
       is the URL a reviewer opens. The **bundled** `documentation/index.html` is
       already correct for the single product; the online one needs reconciling.

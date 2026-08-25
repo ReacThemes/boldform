@@ -36,7 +36,7 @@ Already built and shipping in Pro 1.1.5. Reuse it.
 
 | | |
 |---|---|
-| Store | `https://themewant.com` (EDD + Software Licensing) |
+| Store | `https://reactheme.com` (EDD + Software Licensing) |
 | Item | `BOLDFORM_PRO_ITEM_ID` = 11932 — **a new item ID is needed for the standalone** |
 | Updater | `boldform-pro/licenses/EDD_SL_Plugin_Updater.php` |
 | Manager | `boldform-pro/includes/class-boldform-pro-license.php` |
@@ -83,7 +83,7 @@ licence without knowing one exists.
 ### Endpoint contract — what the vendor must implement
 
 `BOLDFORM_ENVATO_VERIFY_URL` defaults to
-`https://themewant.com/wp-json/boldform/v1/envato/verify` and is overridable via
+`https://reactheme.com/wp-json/boldform/v1/envato/verify` and is overridable via
 `wp-config.php`, so a staging site can point at a staging verifier.
 
 **Request** — `POST`, form-encoded:
@@ -180,11 +180,11 @@ that true.
 
 ## 5. Updates — one endpoint
 
-Both providers resolve to the same update check on themewant.com. The request carries
+Both providers resolve to the same update check on reactheme.com. The request carries
 whichever credential the site has; the server decides eligibility.
 
 ```
-site ──▶ themewant.com update endpoint
+site ──▶ reactheme.com update endpoint
            credential: { type: "edd", key } | { type: "envato", code }
            ◀── package URL + version, or 304
 ```

@@ -1,5 +1,5 @@
 === BoldForm ===
-Contributors: themewant
+Contributors: reacthemes
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -7,13 +7,18 @@ Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Drag-and-drop form builder for WordPress. Multi-page forms, payments, conditional logic, advanced fields, integrations and analytics.
+AI-powered form builder for WordPress. Describe a form and let AI build it, plus payments, conditional logic, multi-page forms and analytics.
 
 == Description ==
 
-BoldForm builds forms by dragging fields onto a canvas. Every feature is included —
-there is no free tier to outgrow and nothing behind a paywall inside the plugin.
+BoldForm builds forms two ways: describe what you need in plain language and let AI
+generate it, or drag fields onto a canvas yourself. Every feature is included — there
+is no free tier to outgrow and nothing behind a paywall inside the plugin.
 
+* AI form generation — describe your form and BoldForm builds it, ready to edit.
+  Works with Anthropic, OpenAI, Google Gemini or OpenRouter using your own API key;
+  BoldForm ships no key and proxies nothing through our servers. The rest of the
+  plugin works fully without it.
 * Drag-and-drop builder with rows, columns and live preview
 * Multi-page forms with progress bars and per-step validation
 * Payments through Stripe and PayPal, with products, quantities and calculated totals

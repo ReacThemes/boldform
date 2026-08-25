@@ -110,14 +110,10 @@ Always confirm on a real page, in both a classic and a block theme.
 
 ## 6. Repos
 
-| | Lite | Pro |
-|---|---|---|
-| `origin` | `github.com/iamibrahimriaz/boldform-lite` | `github.com/iamibrahimriaz/boldform-pro` |
-| `upstream` | `github.com/Themewant/boldform-lite` | `github.com/Themewant/boldform-pro` |
-| Branch | `development` | `development` |
+One private repository: `github.com/ReacThemes/boldform`.
 
-The standalone gets a **third repo**, the `.compose/` tooling, holding only the build
-script, the overlay and the patch map — never a copy of Lite or Pro (`BUILD.md` §1).
+There is no Lite/Pro pair and no `.compose/` tooling any more — the plugin is a
+single self-contained tree, built with `npm run build` (see `BUILD.md`).
 
-**Releases are manual.** SVN to wordpress.org for Lite, EDD for the paid side. No
-GitHub Actions, no CI, by standing decision. The standalone follows the same rule.
+**Releases are manual**, by standing decision: build the zip, upload to CodeCanyon.
+No GitHub Actions, no CI.

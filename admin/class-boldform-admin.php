@@ -3119,7 +3119,7 @@ class BoldForm_Admin {
 				'desc'        => __( 'Run into an issue? Open a support ticket and our team will help you get back on track quickly.', 'boldform' ),
 				'btn_label'   => __( 'Get Support', 'boldform' ),
 				'btn_color'   => '#0ea5e9',
-				'url'         => 'https://themewant.com/support/',
+				'url'         => 'https://reactheme.com/support/',
 			),
 			array(
 				'icon'        => 'dashicons-groups',
@@ -3130,7 +3130,7 @@ class BoldForm_Admin {
 				'desc'        => __( 'Join the BoldForm community to share tips, ask questions, and connect with other users and developers.', 'boldform' ),
 				'btn_label'   => __( 'Join Community', 'boldform' ),
 				'btn_color'   => '#f59e0b',
-				'url'         => 'https://www.facebook.com/groups/themewant',
+				'url'         => 'https://www.facebook.com/groups/reactheme',
 			),
 			array(
 				'icon'        => 'dashicons-star-filled',

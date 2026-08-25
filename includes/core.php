@@ -41,10 +41,32 @@ register_activation_hook( BOLDFORM_FILE, array( 'BoldForm_Activator', 'activate'
  * linger. User data (tables/options) is preserved — only removed on uninstall
  * when the user has opted in.
  *
+ * Every hook this plugin schedules must be listed here. The recurring one
+ * matters most: `boldform_ext_save_resume_cleanup` is registered with
+ * wp_schedule_event(), so once the plugin is deactivated WP keeps firing it
+ * daily — finding no callbacks, and rescheduling it — forever. The dispatch
+ * hooks are one-shot wp_schedule_single_event() jobs, but a submission right
+ * before deactivation can leave one queued, so they are cleared too.
+ *
+ * Uses wp_unschedule_hook() rather than wp_clear_scheduled_hook(): the latter
+ * only removes events whose cron args match the ones passed to it, and every
+ * dispatch hook here is scheduled WITH arguments (connection id, payload,
+ * entry id). Calling wp_clear_scheduled_hook() without those exact args
+ * silently matches nothing and leaves the events queued.
+ *
  * @return void
  */
 function boldform_deactivate() {
-	wp_clear_scheduled_hook( 'boldform_integration_dispatch' );
+	$boldform_scheduled_hooks = array(
+		'boldform_integration_dispatch',
+		'boldform_webhook_dispatch',
+		'boldform_webhook_dispatch_retry',
+		'boldform_ext_save_resume_cleanup',
+	);
+
+	foreach ( $boldform_scheduled_hooks as $boldform_hook ) {
+		wp_unschedule_hook( $boldform_hook );
+	}
 }
 register_deactivation_hook( BOLDFORM_FILE, 'boldform_deactivate' );
 

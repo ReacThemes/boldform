@@ -2,12 +2,12 @@
 /**
  * Plugin Name: BoldForm
  * Plugin URI:  https://wpboldform.com/
- * Description: Drag-and-drop form builder for WordPress — multi-page forms, payments, conditional logic, advanced fields, integrations and analytics.
+ * Description: AI-powered drag-and-drop form builder — describe a form and let AI build it, plus payments, conditional logic, multi-page forms, integrations and analytics.
  * Version:     1.0.0
  * Requires at least: 6.5
  * Requires PHP: 7.4
- * Author:      Themewant
- * Author URI:  https://themewant.com/
+ * Author:      ReacThemes
+ * Author URI:  https://reactheme.com/
  * License:     GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: boldform

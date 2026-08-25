@@ -123,8 +123,8 @@ Every outbound call must be declared in the item description and documentation:
 | Mailchimp / Brevo / … | Integrations | User-configured keys |
 | Akismet | Spam module | User-configured key |
 | Google reCAPTCHA / Turnstile | Anti-spam | User-configured keys |
-| themewant.com | Licence + update check | Only when a licence is entered |
-| Envato API (via themewant.com) | Purchase-code verification | Never called directly by the plugin |
+| reactheme.com | Licence + update check | Only when a licence is entered |
+| Envato API (via reactheme.com) | Purchase-code verification | Never called directly by the plugin |
 | ~~Appsero~~ | — | **Removed** (D-05). No telemetry SDK ships — nothing to disclose |
 
 Cross-check this table against Lite's and Pro's `readme.txt` "External Services"

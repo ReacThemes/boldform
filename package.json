@@ -1,10 +1,10 @@
 {
 	"name": "boldform",
 	"version": "1.0.0",
-	"description": "BoldForm — drag-and-drop WordPress form builder (build tooling; not part of the shipped plugin).",
+	"description": "BoldForm — AI-powered WordPress form builder (build tooling; not part of the shipped plugin).",
 	"private": true,
 	"license": "GPL-2.0-or-later",
-	"author": "Themewant",
+	"author": "ReacThemes",
 	"scripts": {
 		"assets": "node bin/build-assets.mjs",
 		"assets:check": "node bin/build-assets.mjs --check",

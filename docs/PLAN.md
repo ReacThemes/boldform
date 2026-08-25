@@ -1,10 +1,10 @@
 # BoldForm Standalone — Plan of Record
 
 **Status:** Planning. No code written. Created 2026-08-19.
-**Owner:** Themewant
+**Owner:** ReacThemes
 **Goal:** Ship **BoldForm**, a single standalone commercial WordPress form-builder
 plugin with no dependency on any free plugin, sold on **CodeCanyon (Envato)** and on
-**wpboldform.com / themewant.com**.
+**wpboldform.com / reactheme.com**.
 
 ---
 

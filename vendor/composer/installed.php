@@ -1,6 +1,6 @@
 <?php return array(
     'root' => array(
-        'name' => 'themewant/boldform',
+        'name' => 'reacthemes/boldform',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
         'reference' => '93c2dbef2d57bd0633a26653a9dfc7478f708ac0',
@@ -64,7 +64,7 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
-        'themewant/boldform' => array(
+        'reacthemes/boldform' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
             'reference' => '93c2dbef2d57bd0633a26653a9dfc7478f708ac0',

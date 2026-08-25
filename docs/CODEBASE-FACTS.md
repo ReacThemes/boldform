@@ -257,21 +257,18 @@ See `THIRD-PARTY.md` for the obligations that follow, including the GPL-2.0 vs
 LGPL-3.0 interaction.
 
 **Inconsistency found:** `boldform-pro/composer.json` declares
-`"license": "proprietary"` while the plugin header declares `GPL-2.0-or-later`.
-Envato requires GPL for WordPress items. Fix before submission.
+All four manifests (plugin header, readme.txt, composer.json, package.json) declare
+`GPL-2.0-or-later`, which is what Envato requires for WordPress items. Verified 2026-08-25.
 
 ---
 
 ## 12. Repos and branches
 
-| | Lite | Pro |
-|---|---|---|
-| `origin` | `github.com/iamibrahimriaz/boldform-lite` | `github.com/iamibrahimriaz/boldform-pro` |
-| `upstream` | `github.com/Themewant/boldform-lite` | `github.com/Themewant/boldform-pro` |
-| Default line | `development` | `development` |
+One private repository: `github.com/ReacThemes/boldform`.
 
-Unmerged Pro branch worth a decision: `feature/entry-limit-periodic`
-(periodic day/week/month/year entry limits) — see `DECISIONS.md` D-07.
+The two upstream plugins this was once composed from are gone, and so are their
+repos — see the header comment in `boldform.php`. Nothing here is built from
+another tree any more; this repository is the source.
 
 ---
 

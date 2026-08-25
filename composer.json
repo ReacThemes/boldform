@@ -1,11 +1,11 @@
 {
-	"name": "themewant/boldform",
-	"description": "BoldForm — drag-and-drop WordPress form builder.",
+	"name": "reacthemes/boldform",
+	"description": "BoldForm — AI-powered WordPress form builder.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"authors": [
 		{
-			"name": "Themewant",
+			"name": "ReacThemes",
 			"homepage": "https://wpboldform.com/"
 		}
 	],

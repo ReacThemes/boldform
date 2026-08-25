@@ -40,7 +40,7 @@ class BoldForm_Ext_Integrations implements BoldForm_Ext_Module_Interface {
 	 * user-agent that wp_remote_*() sends. MailerLite is one such provider, so we
 	 * send our own identifiable UA, which the edge passes.
 	 */
-	const HTTP_USER_AGENT = 'BoldForm/' . BOLDFORM_EXT_VERSION . ' (+https://themewant.com)';
+	const HTTP_USER_AGENT = 'BoldForm/' . BOLDFORM_EXT_VERSION . ' (+https://reactheme.com)';
 
 	/**
 	 * Extended integration type slugs.
